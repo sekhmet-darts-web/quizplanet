@@ -9,3 +9,6 @@ test("venue controls and private answers",()=>{const settings={mode:"free",games
 
 import {RoomStore} from "./room-store.mjs";
 test("room lifecycle",()=>{const store=new RoomStore(),g={owner:"u",phase:"lobby",createdAt:0};store.create("123456",g,0);assert.throws(()=>store.create("123457",g,1));const r=store.read("123456");r.game.owner="v";assert.equal(store.read("123456").game.owner,"u");store.write("123456",0,g);assert.throws(()=>store.write("123456",0,g));assert.equal(store.sweep(900000),1);assert.equal(store.read("123456"),null);});
+
+import {RoomController} from "./room-controller.mjs";
+test("complete autonomous multiplayer room",()=>{let now=0;const c=new RoomController({store:new RoomStore(),questions,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2}),clock:()=>now});const {code}=c.create({uid:"u",name:"Alice",ids:["a"],seconds:10});assert.throws(()=>c.act(code,"u",{type:"start"}));c.act(code,"v",{type:"join",name:"Bob"});c.act(code,"u",{type:"start"});c.act(code,"u",{type:"answer",choice:1});c.act(code,"v",{type:"answer",choice:0});assert.throws(()=>c.act(code,"v",{type:"tick"}));now=10000;c.tick(code);assert.equal(c.read(code,"u").ranking[0].score,300);now=15000;c.tick(code);assert.equal(c.read(code,"v").phase,"finished");});
