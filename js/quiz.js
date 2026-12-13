@@ -69,7 +69,7 @@ function setup(){entry.replaceChildren();const c=input(entry,"Code à 6 chiffres
  if(role==="host"){function choice(label,values){const l=node("label",label,entry);const select=document.createElement("select");l.append(select);values.forEach(v=>{const o=node("option",String(v),select);o.value=v;});return select;}const category=choice("Catégorie ",["Toutes",...Object.keys(categories)]);const count=choice("Nombre de questions ",[10,5,15,20,30,40]);category.onchange=()=>{for(const o of count.options)o.disabled=category.value!=="Toutes"&&Number(o.value)>categoryIndices[category.value].length;if(count.selectedOptions[0].disabled)count.value="5";};const seconds=choice("Temps de réponse (secondes) ",[20,10,15,30,45,60]);button("Créer une partie",entry,()=>create("Administrateur",{category:category.value,count:Number(count.value),seconds:Number(seconds.value)}));}
 }
 async function init(){await auth.authStateReady();user=auth.currentUser||await loginPlayer();if(role==="host"&&!isAdmin(user))throw Error("Connectez-vous d’abord dans Administration.");
- const offsetRef=ref(db,".info/serverTimeOffset");offset=(await get(offsetRef)).val()||0;onValue(offsetRef,s=>offset=s.val()||0);
+ onValue(ref(db,".info/serverTimeOffset"),s=>offset=s.val()||0);
  onValue(settingsRef,s=>{settings=s.val();msg(allowed()?"Quiz disponible":"Quiz désactivé");if(room)render();},e=>msg("Paramètres : "+e.message));setup();
  clock=setInterval(()=>{const t=$("timer");if(t&&room){const left=Math.max(0,Math.ceil((room.deadline-now())/1000));t.textContent=left+" s";if(left===0)game.querySelectorAll("button").forEach(b=>{if(role==="player")b.disabled=true;});if(left===0&&host()&&role!=="tv"&&!busy){busy=true;advance("question").catch(e=>msg(e.message)).finally(()=>busy=false);}}},1000);
 }
