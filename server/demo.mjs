@@ -20,6 +20,7 @@ const identity=identities(process.env.QP_IDENTITY_SECRET||randomUUID());
 const server=createServer(async(req,res)=>{res.setHeader("Content-Type","application/json");res.setHeader("Cache-Control","no-store");try{
  const path=new URL(req.url,"http://localhost").pathname;
  if(req.method==="GET"&&path==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(await readFile(new URL("./demo.html",import.meta.url)));return;}
+ if(req.method==="GET"&&path==="/health"){res.end(JSON.stringify({ok:true}));return;}
  let result;
  if(req.method==="POST"&&path==="/identity"){result={token:identity.issue()};}
  else {const uid=identity.verify(req.headers.authorization?.replace(/^Bearer /,""));if(!uid){res.statusCode=401;throw Error("Identity required");}
@@ -30,5 +31,5 @@ const server=createServer(async(req,res)=>{res.setHeader("Content-Type","applica
  else {const match=path.match(/^\/rooms\/(\d{6})$/);if(!match)throw Error("Unknown endpoint");if(req.method==="GET")result=controller.read(match[1],uid);else if(req.method==="POST")result=controller.act(match[1],uid,body);else throw Error("Invalid method");}}
  res.end(JSON.stringify(result));
  }catch(e){if(res.statusCode===200)res.statusCode=400;res.end(JSON.stringify({error:e.message}));}});
-server.listen(8787,"127.0.0.1",()=>console.log("Local demo: http://127.0.0.1:8787"));
+const port=Number(process.env.PORT||8787);server.listen(port,"127.0.0.1",()=>console.log("Local demo port: "+port));
 server.on("close",()=>scheduler.stop());
