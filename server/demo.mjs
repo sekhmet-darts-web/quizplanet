@@ -6,10 +6,11 @@ import {createScheduler} from "./scheduler.mjs";
 import {identities} from "./demo-identity.mjs";
 import {randomUUID} from "node:crypto";
 // Local demonstration only: ephemeral identities, sample questions, no Firebase.
-const questions={a:{text:"Combien font 2 + 2 ?",options:["3","4","5","6"],correct:1,level:1},b:{text:"Quelle est la capitale du Portugal ?",options:["Madrid","Rome","Lisbonne","Athènes"],correct:2,level:2}};
+const sampleQuestions={a:{text:"Combien font 2 + 2 ?",options:["3","4","5","6"],correct:1,level:1},b:{text:"Quelle est la capitale du Portugal ?",options:["Madrid","Rome","Lisbonne","Athènes"],correct:2,level:2}};
 import {championship,periodBounds} from "./championship.mjs";
 import {HistoryStore} from "./history-store.mjs";
-const catalog=Object.entries(questions).map(([id,q])=>({id,category:"Culture générale",level:q.level}));
+import {loadPublicBank} from "./public-bank.mjs";
+const {questions,catalog}=process.env.QP_FULL_BANK==="1"?await loadPublicBank():{questions:sampleQuestions,catalog:Object.entries(sampleQuestions).map(([id,q])=>({id,category:"Culture générale",level:q.level}))};
 import {FileHistory} from "./file-history.mjs";
 const history=process.env.QP_HISTORY_FILE?new FileHistory(process.env.QP_HISTORY_FILE):new HistoryStore();
 import {FileRooms} from "./file-rooms.mjs";
@@ -25,7 +26,7 @@ const server=createServer(async(req,res)=>{res.setHeader("Content-Type","applica
  let body={};if(req.method==="POST"){let raw="";for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error("Request too large");}body=JSON.parse(raw||"{}");}
  if(req.method==="GET"&&path==="/identity")result={valid:true};
  else if(req.method==="GET"&&path==="/championship"){const period=new URL(req.url,"http://localhost").searchParams.get("period")||"week";result=championship(history.list(),periodBounds(period)).map(({uid,...p})=>p);}
- else if(req.method==="POST"&&path==="/rooms"){result=controller.create({uid,name:body.name,count:2,progressive:true,seconds:10});scheduler.track(result.code);}
+ else if(req.method==="POST"&&path==="/rooms"){result=controller.create({uid,name:body.name,count:process.env.QP_FULL_BANK==="1"?(body.count??10):2,category:process.env.QP_FULL_BANK==="1"?body.category:undefined,progressive:body.progressive!==false,seconds:body.seconds??10});scheduler.track(result.code);}
  else {const match=path.match(/^\/rooms\/(\d{6})$/);if(!match)throw Error("Unknown endpoint");if(req.method==="GET")result=controller.read(match[1],uid);else if(req.method==="POST")result=controller.act(match[1],uid,body);else throw Error("Invalid method");}}
  res.end(JSON.stringify(result));
  }catch(e){if(res.statusCode===200)res.statusCode=400;res.end(JSON.stringify({error:e.message}));}});
