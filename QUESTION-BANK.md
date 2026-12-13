@@ -22,3 +22,6 @@ Rotation de 50 % tous les 15 jours exactement, par catégorie et niveau, selon l
 
 ## Rotation adaptative
 Le taux de 50 % devient un plafond par catégorie et niveau. Une catégorie non utilisée ne subit aucune rotation. La simulation exclut également les questions sans apparition dans la période : quota = min(nombre de questions jouées, moitié du stock actif arrondie à l'entier inférieur). Cette extension préserve les questions inédites. Publication automatique toujours non implémentée.
+
+## Répartition validée des difficultés
+Pour chaque catégorie de 200 questions : 100 faciles (niveaux internes 1–2, 100 points), 60 intermédiaires (niveau 3, 200 points), 40 difficiles (niveaux 4–5, 300 points). Objectif global sur dix catégories : 1000/600/400. Les nouvelles questions comblent prioritairement les déficits de chaque catégorie et difficulté. Les remplacements tous les 15 jours conservent la difficulté et respectent le plafond de rotation déjà défini. Les questions difficiles doivent rester accessibles à un public de bar, sans spécialisation excessive.
