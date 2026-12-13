@@ -1,0 +1,19 @@
+import {db,auth} from "./firebase-config.js";
+import {isAdmin,watchAuth} from "./auth.js";
+import {ref,get} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+import {bank,categoryIndices,difficulty} from "./questions-v2.js";
+const $=id=>document.getElementById(id);
+const month=$("month"),out=$("stats"),status=$("status"),load=$("load");
+month.value=new Date().toISOString().slice(0,7);
+const categories=Object.entries(categoryIndices);
+function node(tag,t,parent){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n;}
+let generation=0;
+watchAuth(u=>{generation++;out.replaceChildren();load.disabled=!isAdmin(u);status.textContent=isAdmin(u)?"Choisissez un mois puis affichez les statistiques.":"Connectez-vous dans Administration.";});
+load.onclick=async()=>{if(!isAdmin()||!/^\d{4}-\d{2}$/.test(month.value))return;const token=++generation;load.disabled=true;out.replaceChildren();status.textContent="Chargement…";try{
+const start=Date.parse(month.value+"-01T00:00:00Z");const end=new Date(start);end.setUTCMonth(end.getUTCMonth()+1);
+const snap=await get(ref(db,"establishments/sekhmet-rochefort/rooms"));if(token!==generation||!isAdmin())return;
+const counts=new Map();let total=0,rooms=0;
+snap.forEach(s=>{const seen=new Set();for(const a of Object.values(s.val().appearances||{})){if(!Number.isInteger(a.questionId)||!bank[a.questionId]||!Number.isFinite(a.at)||a.at<start||a.at>=end.getTime()||seen.has(a.questionId))continue;seen.add(a.questionId);counts.set(a.questionId,(counts.get(a.questionId)||0)+1);total++;}if(seen.size)rooms++;});
+status.textContent=rooms+" parties · "+total+" apparitions enregistrées (UTC)";
+for(const [name,ids] of categories){const section=node("section","",out);section.className="panel";node("h2",name,section);for(let level=1;level<=5;level++){const list=ids.filter(id=>difficulty[id]===level).sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0)||a-b);if(!list.length)continue;const details=node("details","",section);node("summary","Niveau "+level+" — "+list.length+" questions",details);const ol=node("ol","",details);for(const id of list)node("li",bank[id][0]+" — "+(counts.get(id)||0)+" apparition(s)",ol);}}
+}catch(e){if(token===generation)status.textContent=e.message;}finally{if(token===generation)load.disabled=!isAdmin();}};
