@@ -6,3 +6,6 @@ test("lobby registration and minimum players",()=>{let g=createGame({ids:["a"],q
 
 import {newSession,command,view} from "./session-service.mjs";
 test("venue controls and private answers",()=>{const settings={mode:"free",games:{quiz:true},minimumPlayers:1};const args={settings,questions,ids:["a"],uid:"u",name:"Alice",seconds:10,now:0};assert.throws(()=>newSession({...args,settings:{...settings,approvalRequired:true}}));let g=newSession(args);assert.throws(()=>command(g,{type:"start",uid:"v"},settings,questions,0));g=command(g,{type:"start",uid:"u"},settings,questions,0);g=command(g,{type:"answer",uid:"u",choice:1},settings,questions,100);assert.equal(view(g,questions,"v").myAnswer,null);assert.equal(view(g,questions,"u").myAnswer,1);assert.equal(view(g,questions,"v").answers,undefined);g=command(g,{type:"tick"},{...settings,mode:"closed"},questions,200);assert.equal(g.phase,"finished");});
+
+import {RoomStore} from "./room-store.mjs";
+test("room lifecycle",()=>{const store=new RoomStore(),g={owner:"u",phase:"lobby",createdAt:0};store.create("123456",g,0);assert.throws(()=>store.create("123457",g,1));const r=store.read("123456");r.game.owner="v";assert.equal(store.read("123456").game.owner,"u");store.write("123456",0,g);assert.throws(()=>store.write("123456",0,g));assert.equal(store.sweep(900000),1);assert.equal(store.read("123456"),null);});
