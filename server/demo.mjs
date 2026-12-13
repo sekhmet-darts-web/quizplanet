@@ -9,7 +9,8 @@ const questions={a:{text:"Combien font 2 + 2 ?",options:["3","4","5","6"],correc
 import {championship,periodBounds} from "./championship.mjs";
 import {HistoryStore} from "./history-store.mjs";
 const catalog=Object.entries(questions).map(([id,q])=>({id,category:"Culture générale",level:q.level}));
-const history=new HistoryStore();
+import {FileHistory} from "./file-history.mjs";
+const history=process.env.QP_HISTORY_FILE?new FileHistory(process.env.QP_HISTORY_FILE):new HistoryStore();
 const store=new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
 const scheduler=createScheduler({controller,store});scheduler.start();
 const tokens=new Set();
