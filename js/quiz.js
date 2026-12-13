@@ -49,7 +49,7 @@ async function create(name){
 async function join(c,name){if(!/^\d{6}$/.test(c))throw Error("Code à 6 chiffres requis.");if(!name.trim())throw Error("Pseudo obligatoire.");if(!allowed())throw Error("Quiz indisponible.");
  const r=ref(db,root+"/rooms/"+c);const snap=await get(r);if(!snap.exists())throw Error("Salle introuvable.");if(snap.val().players?.[user.uid]){watch(c);return;}if(snap.val().phase!=="lobby")throw Error("Salle fermée.");
  await set(ref(db,root+"/rooms/"+c+"/players/"+user.uid),{name:name.trim()});watch(c);}
-async function answer(choice){if(!allowed()||room.phase!=="question"||now()>=room.deadline)throw Error("Réponses fermées.");const r=await runTransaction(ref(db,root+"/rooms/"+code+"/answers/"+room.index+"/"+user.uid),old=>old?undefined:{choice,at:serverTimestamp()});if(!r.committed)throw Error("Réponse déjà envoyée.");}
+async function answer(choice){if(!allowed()||room.phase!=="question"||now()>=room.deadline)throw Error("Réponses fermées.");if(room.answers?.[room.index]?.[user.uid])throw Error("Réponse déjà envoyée.");await set(ref(db,root+"/rooms/"+code+"/answers/"+room.index+"/"+user.uid),{choice,at:serverTimestamp()});msg("Réponse enregistrée");}
 function question(i,r){const q=bank[r.order?.[i]??i];return {text:q[0],options:q[1]};}
 async function advance(expected){if(!host())throw Error("Hôte requis.");const result=await runTransaction(roomRef(),r=>{
  if(!r||r.host!==user.uid||r.phase==="finished")return;
