@@ -3,6 +3,7 @@ import {loginPlayer,isAdmin} from "./auth.js";
 import {ref,get,onValue,runTransaction,set,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
 const role=document.body.dataset.role,$=id=>document.getElementById(id),entry=$("entry"),game=$("game"),notice=$("notice");
 const bank=[["Quelle est la capitale du Portugal ?",["Porto","Lisbonne","Madrid","Faro"],1],["Combien de côtés possède un hexagone ?",["5","6","7","8"],1],["Quel est le plus grand océan ?",["Atlantique","Indien","Pacifique","Arctique"],2],["Qui a peint La Joconde ?",["Monet","Picasso","Van Gogh","Léonard de Vinci"],3],["Quel élément a pour symbole Fe ?",["Fer","Fluor","Francium","Phosphore"],0],["Dans quel pays se trouve Kyoto ?",["Chine","Japon","Corée du Sud","Vietnam"],1],["Combien de points vaut le centre rouge d'une cible de fléchettes standard ?",["25","40","50","60"],2],["Quelle planète est surnommée la planète rouge ?",["Vénus","Mars","Jupiter","Mercure"],1],["Quel animal est le plus grand mammifère vivant ?",["Éléphant","Orque","Baleine bleue","Girafe"],2],["Quel est le résultat de 12 × 8 ?",["84","88","96","108"],2]];
+bank.push(...[["Quelle est la capitale de la Belgique ?",["Bruges","Bruxelles","Liège","Anvers"],1],["Combien de joueurs composent une équipe de football sur le terrain ?",["9","10","11","12"],2],["Quel pays a pour capitale Oslo ?",["Suède","Finlande","Norvège","Danemark"],2],["Qui a écrit Les Misérables ?",["Victor Hugo","Émile Zola","Molière","Jules Verne"],0],["Quel instrument possède généralement 88 touches ?",["Guitare","Piano","Violon","Trompette"],1],["Quel gaz est majoritaire dans l’air ?",["Oxygène","Azote","Hydrogène","Hélium"],1],["Combien de minutes dure une heure et demie ?",["60","75","90","120"],2],["Quel pays est associé au flamenco ?",["Italie","Espagne","Portugal","Grèce"],1],["Quel est le satellite naturel de la Terre ?",["Mars","Titan","La Lune","Europe"],2],["Quelle ville accueille la tour Eiffel ?",["Lyon","Paris","Lille","Nantes"],1]]);
 const root="establishments/sekhmet-rochefort", settingsRef=ref(db,root+"/settings");
 let user,settings,room,code,unsub,clock,offset=0,busy=false;
 const now=()=>Date.now()+offset;
@@ -21,10 +22,10 @@ function render(){
  const players=Object.values(room.players||{});
  if(room.phase==="lobby"){
  node("p",players.length+" joueur(s) connecté(s)",game);players.forEach(p=>node("p",p.name,game));
- if(role==="host"||role==="tv"){const link=new URL("play.html",location.href);link.searchParams.set("code",code);node("p",link.href,game);button("Copier le lien",game,()=>navigator.clipboard.writeText(link.href));if(role==="host"){const tv=new URL("tv.html",location.href);tv.searchParams.set("code",code);const a=node("a","Ouvrir l’écran TV",game);a.href=tv.href;a.target="_blank";a.rel="noopener";}}
+ if(role==="host"||role==="tv"){const link=new URL("play.html",location.href);link.searchParams.set("code",code);const joinLink=node("a",link.href,game);joinLink.href=link.href;button("Copier le lien",game,()=>navigator.clipboard.writeText(link.href));if(role==="host"){const tv=new URL("tv.html",location.href);tv.searchParams.set("code",code);const a=node("a","Ouvrir l’écran TV",game);a.href=tv.href;a.target="_blank";a.rel="noopener";}}
  if(host()&&role!=="tv")button("Démarrer",game,()=>advance("lobby"));
  }else if(room.phase==="question"){
- node("p","Question "+(room.index+1)+" / "+bank.length,game);node("h2",room.question.text,game);const timer=node("p","",game);timer.id="timer";
+ node("p","Question "+(room.index+1)+" / "+(room.order?.length||10),game);node("h2",room.question.text,game);const timer=node("p","",game);timer.id="timer";
  room.question.options.forEach((v,i)=>{if(role==="player"&&room.players?.[user.uid]&&!room.answers?.[room.index]?.[user.uid]&&now()<room.deadline)button(v,game,()=>answer(i));else node("p",v,game);});
  if(room.answers?.[room.index]?.[user.uid])node("p","Réponse enregistrée",game);
  if(host()&&role!=="tv")button("Afficher la correction",game,()=>advance("question"));
@@ -36,11 +37,12 @@ function render(){
  if(role==="player"&&room.phase==="finished")button("Rejoindre une autre partie",game,()=>{unsub?.();room=null;code=null;game.replaceChildren();entry.hidden=false;history.replaceState(null,"",location.pathname);setup();});if(host()&&role!=="tv"&&room.phase!=="finished")button("Terminer la partie",game,()=>advance("stop"));
 }
 function watch(c){code=c;unsub?.();unsub=onValue(roomRef(),s=>{room=s.val();if(!room){msg("Partie introuvable.");game.replaceChildren();return;}msg("Partie connectée");if(role==="player"&&room.players?.[user.uid]){const u=new URL(location.href);u.searchParams.set("code",code);history.replaceState(null,"",u);entry.hidden=true;}render();},e=>msg(e.message));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
 async function create(name){
  if(!canHost())throw Error("Création non autorisée par les paramètres.");
  if(!name.trim())throw Error("Pseudo obligatoire.");
  for(let i=0;i<5;i++){code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
- const result=await runTransaction(roomRef(),old=>old?undefined:{host:user.uid,phase:"lobby",index:0,createdAt:now(),players:role==="player"?{[user.uid]:{name:name.trim()}}:{}});
+ const result=await runTransaction(roomRef(),old=>old?undefined:{host:user.uid,phase:"lobby",index:0,order:shuffle(bank.map((_,i)=>i)).slice(0,10),createdAt:now(),players:role==="player"?{[user.uid]:{name:name.trim()}}:{}});
  if(result.committed){watch(code);return;}}
  throw Error("Impossible de créer un code.");
 }
@@ -48,15 +50,15 @@ async function join(c,name){if(!/^\d{6}$/.test(c))throw Error("Code à 6 chiffre
  const r=ref(db,root+"/rooms/"+c);const snap=await get(r);if(!snap.exists())throw Error("Salle introuvable.");if(snap.val().players?.[user.uid]){watch(c);return;}if(snap.val().phase!=="lobby")throw Error("Salle fermée.");
  await set(ref(db,root+"/rooms/"+c+"/players/"+user.uid),{name:name.trim()});watch(c);}
 async function answer(choice){if(!allowed()||room.phase!=="question"||now()>=room.deadline)throw Error("Réponses fermées.");const r=await runTransaction(ref(db,root+"/rooms/"+code+"/answers/"+room.index+"/"+user.uid),old=>old?undefined:{choice,at:serverTimestamp()});if(!r.committed)throw Error("Réponse déjà envoyée.");}
-function question(i){return {text:bank[i][0],options:bank[i][1]};}
+function question(i,r){const q=bank[r.order?.[i]??i];return {text:q[0],options:q[1]};}
 async function advance(expected){if(!host())throw Error("Hôte requis.");const result=await runTransaction(roomRef(),r=>{
  if(!r||r.host!==user.uid||r.phase==="finished")return;
  if(expected==="stop")return {...r,phase:"finished"};
  if(!canHost()||r.phase!==expected)return; if(r.startedAt&&settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000)return {...r,phase:"finished"};
- if(expected==="lobby"){if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))return;return {...r,phase:"question",index:0,question:question(0),startedAt:now(),deadline:now()+20000};}
- if(expected==="question"){if(now()<r.deadline)return;return {...r,phase:"result",results:{...r.results,[r.index]:{correct:bank[r.index][2]}}};}
- if(r.index+1>=bank.length||(settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000))return {...r,phase:"finished"};
- return {...r,phase:"question",index:r.index+1,question:question(r.index+1),deadline:now()+20000};
+ if(expected==="lobby"){if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))return;return {...r,phase:"question",index:0,question:question(0,r),startedAt:now(),deadline:now()+20000};}
+ if(expected==="question"){if(now()<r.deadline)return;return {...r,phase:"result",results:{...r.results,[r.index]:{correct:bank[r.order?.[r.index]??r.index][2]}}};}
+ if(r.index+1>=(r.order?.length||10)||(settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000))return {...r,phase:"finished"};
+ return {...r,phase:"question",index:r.index+1,question:question(r.index+1,r),deadline:now()+20000};
  });if(!result.committed)throw Error("Action indisponible : vérifiez le nombre de joueurs, le délai ou les autorisations.");}
 function setup(){entry.replaceChildren();const c=input(entry,"Code à 6 chiffres",6);c.inputMode="numeric";c.value=new URLSearchParams(location.search).get("code")||"";
  if(role==="tv"){button("Afficher la partie",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});if(/^\d{6}$/.test(c.value))watch(c.value);return;}
