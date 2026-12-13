@@ -1,2 +1,7 @@
 import test from "node:test";import assert from "node:assert/strict";import {completedRecord} from "./history.mjs";
 test("history contains corrected questions and scores only",()=>{const g={phase:"finished",createdAt:0,startedAt:1,finishedAt:100,ids:["a","b"],players:{u:{name:"Alice"}},answers:{0:{u:{choice:1}}},results:{0:{correct:1,points:100}}};const r=completedRecord("session-1",g);assert.equal(r.ranking[0].score,100);assert.deepEqual(r.questions,[{index:0,questionId:"a"}]);assert.equal(r.answers,undefined);assert.throws(()=>completedRecord("session-1",{...g,phase:"lobby"}));});
+
+import {HistoryStore} from "./history-store.mjs";
+import {RoomController} from "./room-controller.mjs";
+import {RoomStore} from "./room-store.mjs";
+test("interrupted question is archived once",()=>{let now=0;let settings={mode:"free",games:{quiz:true},minimumPlayers:1};const history=new HistoryStore();const c=new RoomController({store:new RoomStore(),history,questions:{a:{text:"A",options:["a","b","c","d"],correct:0,level:1}},getSettings:()=>settings,clock:()=>now});const {code}=c.create({uid:"u",name:"Alice",ids:["a"],seconds:10});c.act(code,"u",{type:"start"});now=100;settings={...settings,mode:"closed"};c.tick(code);c.tick(code);assert.equal(history.list().length,1);assert.deepEqual(history.list()[0].appearances,[{index:0,questionId:"a",at:0}]);assert.equal(history.list()[0].correctedCount,0);});
