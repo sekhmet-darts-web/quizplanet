@@ -9,10 +9,10 @@ export function join(g,uid,name){if(g.phase!=="lobby"||typeof uid!=="string"||!u
 export function start(g,now){if(g.phase!=="lobby"||Object.keys(g.players).length<g.minPlayers)throw Error("Cannot start");return {...g,phase:"question",startedAt:now,appearances:{0:now},deadline:now+g.seconds*1000};}
 export function answer(g,uid,choice,now){if(g.phase!=="question"||now>=g.deadline||!Object.hasOwn(g.players,uid)||!Number.isInteger(choice)||choice<0||choice>3||Object.hasOwn(g.answers[g.index]||{},uid))throw Error("Answer rejected");return {...g,answers:{...g.answers,[g.index]:{...g.answers[g.index],[uid]:{choice,at:now}}}};}
 export function advance(g,questions,now){if(!["question","result"].includes(g.phase)||now<g.deadline)return g;
- if(g.phase==="question"){const q=questions[g.ids[g.index]];return {...g,phase:"result",deadline:now+g.correctionSeconds*1000,results:{...g.results,[g.index]:{correct:q.correct,points:q.level*100}}};}
+ if(g.phase==="question"){const q=questions[g.ids[g.index]];return {...g,phase:"result",deadline:now+g.correctionSeconds*1000,results:{...g.results,[g.index]:{correct:q.correct,points:(q.level<=2?100:q.level===3?200:300)}}};}
  if(g.index+1>=g.ids.length||(g.maximumDuration>0&&now-g.startedAt>=g.maximumDuration*60000))return {...g,phase:"finished",finishedAt:now};
  return {...g,phase:"question",index:g.index+1,appearances:{...g.appearances,[g.index+1]:now},deadline:now+g.seconds*1000};
 }
 export function stop(g,now){return g.phase==="finished"?g:{...g,phase:"finished",finishedAt:now};}
-export function publicView(g,questions){const {ids,answers,appearances,...rest}=g;const q=questions[ids[g.index]];return {...rest,ranking:ranking(g),count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:q.level*100}:null};}
+export function publicView(g,questions){const {ids,answers,appearances,...rest}=g;const q=questions[ids[g.index]];return {...rest,ranking:ranking(g),count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:(q.level<=2?100:q.level===3?200:300)}:null};}
 export function ranking(g){return Object.entries(g.players).map(([uid,p])=>({uid,name:p.name,score:Object.entries(g.results).reduce((s,[i,r])=>s+(g.answers[i]?.[uid]?.choice===r.correct?r.points:0),0)})).sort((a,b)=>b.score-a.score);}
