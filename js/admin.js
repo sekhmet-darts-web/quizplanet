@@ -7,6 +7,17 @@ const path=ref(db,"establishments/sekhmet-rochefort/settings");
 const defaults={name:"Sekhmet Rochefort",mode:"private",games:getDefaultGames(),silentMode:false,silentUntil:0,minimumPlayers:2,maximumDuration:20,approvalRequired:false};
 let settings=defaults, generation=0, ready=false;
 const status=t=>{$("status").textContent=t;};
+const saveNotice=document.createElement("p");
+saveNotice.setAttribute("role","status");
+saveNotice.setAttribute("aria-live","polite");
+saveNotice.style.cssText="margin:12px 0 0;text-align:center;overflow-wrap:anywhere;";
+$("save-button").after(saveNotice);
+let lastSaved=null;
+function saveFeedback(message,type){
+ saveNotice.style.color=type==="success"?"#86efac":type==="error"?"#fca5a5":"#e0e0ef";
+ saveNotice.textContent=message+(lastSaved?" — Dernière sauvegarde : "+lastSaved.toLocaleTimeString("fr-FR"):"");
+}
+$("settings-form").addEventListener("input",()=>saveFeedback("Modifications non enregistrées.","pending"));
 function render(){
  $("establishment-name").value=settings.name;
  document.querySelectorAll('input[name="mode"]').forEach(e=>e.checked=e.value===settings.mode);
@@ -26,7 +37,7 @@ function render(){
 $("login-form").addEventListener("submit",async e=>{e.preventDefault();try{await loginAdmin($("email").value,$("password").value);$("password").value="";}catch(err){status(getAuthError(err));}});
 $("logout-button").addEventListener("click",async()=>{try{await logout();}catch(err){status(getAuthError(err));}});
 watchAuth(async user=>{
- const token=++generation;ready=false;
+ const token=++generation;ready=false;lastSaved=null;saveNotice.textContent="";
  $("dashboard").hidden=true;$("login-panel").hidden=isAdmin(user);
  if(!isAdmin(user)){status("Connectez-vous pour administrer QuizPlanet.");return;}
  status("Chargement des paramètres...");
@@ -37,8 +48,8 @@ watchAuth(async user=>{
 });
 $("settings-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!ready||!isAdmin())return;
- const button=$("save-button");button.disabled=true;
+ const button=$("save-button");button.disabled=true;button.textContent="Enregistrement en cours…";saveFeedback("Sauvegarde en cours…","pending");
  const silent=$("silent-mode").checked,duration=$("restriction-duration").value;
  const next={name:$("establishment-name").value.trim(),mode:document.querySelector('input[name="mode"]:checked')?.value||"private",games:Object.fromEntries([...document.querySelectorAll("[data-game]")].map(x=>[x.dataset.game,x.checked])),silentMode:silent,silentUntil:!silent?0:duration==="keep"?(isSilentMode(settings)?settings.silentUntil:0):Number(duration)===0?0:Date.now()+Number(duration)*60000,minimumPlayers:Number($("minimum-players").value),maximumDuration:Number($("maximum-duration").value),approvalRequired:$("approval-required").checked};
- try{if(!next.name)throw new Error("Nom obligatoire.");await update(path,next);settings=next;render();status("Paramètres enregistrés.");}catch(err){status("Enregistrement impossible : "+err.message);}finally{button.disabled=false;}
+ try{if(!next.name)throw new Error("Nom obligatoire.");await update(path,next);settings=next;render();lastSaved=new Date();saveFeedback("✓ Paramètres enregistrés.","success");status("Paramètres enregistrés.");}catch(err){saveFeedback("Enregistrement impossible : "+err.message,"error");status("Enregistrement impossible : "+err.message);}finally{button.disabled=false;button.textContent="Enregistrer les paramètres";}
 });
