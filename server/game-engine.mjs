@@ -1,0 +1,15 @@
+// Pure authoritative game engine; no browser or Firebase dependency.
+export function createGame({ids,questions,seconds=20,correctionSeconds=5,minPlayers=2,maximumDuration=20},now){
+ if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!questions[id]))throw Error("Invalid question selection");
+ if(![10,15,20,30,45,60].includes(seconds)||![3,5,8,10,15,20].includes(correctionSeconds))throw Error("Invalid timing");
+ return {ids:[...ids],seconds,correctionSeconds,minPlayers,maximumDuration,phase:"lobby",index:0,players:{},answers:{},results:{},createdAt:now};
+}
+export function start(g,now){if(g.phase!=="lobby"||Object.keys(g.players).length<g.minPlayers)throw Error("Cannot start");return {...g,phase:"question",startedAt:now,deadline:now+g.seconds*1000};}
+export function answer(g,uid,choice,now){if(g.phase!=="question"||now>=g.deadline||!Object.hasOwn(g.players,uid)||!Number.isInteger(choice)||choice<0||choice>3||Object.hasOwn(g.answers[g.index]||{},uid))throw Error("Answer rejected");return {...g,answers:{...g.answers,[g.index]:{...g.answers[g.index],[uid]:{choice,at:now}}}};}
+export function advance(g,questions,now){if(!["question","result"].includes(g.phase)||now<g.deadline)return g;
+ if(g.phase==="question"){const q=questions[g.ids[g.index]];return {...g,phase:"result",deadline:now+g.correctionSeconds*1000,results:{...g.results,[g.index]:{correct:q.correct,points:q.level*100}}};}
+ if(g.index+1>=g.ids.length||(g.maximumDuration>0&&now-g.startedAt>=g.maximumDuration*60000))return {...g,phase:"finished",finishedAt:now};
+ return {...g,phase:"question",index:g.index+1,deadline:now+g.seconds*1000};
+}
+export function publicView(g,questions){const {ids,answers,...rest}=g;const q=questions[ids[g.index]];return {...rest,count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:q.level*100}:null};}
+export function ranking(g){return Object.entries(g.players).map(([uid,p])=>({uid,name:p.name,score:Object.entries(g.results).reduce((s,[i,r])=>s+(g.answers[i]?.[uid]?.choice===r.correct?r.points:0),0)})).sort((a,b)=>b.score-a.score);}
