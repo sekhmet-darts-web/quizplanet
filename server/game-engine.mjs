@@ -1,6 +1,7 @@
 // Pure authoritative game engine; no browser or Firebase dependency.
 export function createGame({ids,questions,seconds=20,correctionSeconds=5,minPlayers=2,maximumDuration=20},now){
  if(!Array.isArray(ids)||!ids.length||new Set(ids).size!==ids.length||ids.some(id=>!questions[id]))throw Error("Invalid question selection");
+ if(!Number.isInteger(minPlayers)||minPlayers<1||minPlayers>100||!Number.isInteger(maximumDuration)||maximumDuration<0||maximumDuration>180)throw Error("Invalid limits");
  if(![10,15,20,30,45,60].includes(seconds)||![3,5,8,10,15,20].includes(correctionSeconds))throw Error("Invalid timing");
  return {ids:[...ids],seconds,correctionSeconds,minPlayers,maximumDuration,phase:"lobby",index:0,players:{},answers:{},results:{},createdAt:now};
 }
@@ -12,5 +13,6 @@ export function advance(g,questions,now){if(!["question","result"].includes(g.ph
  if(g.index+1>=g.ids.length||(g.maximumDuration>0&&now-g.startedAt>=g.maximumDuration*60000))return {...g,phase:"finished",finishedAt:now};
  return {...g,phase:"question",index:g.index+1,deadline:now+g.seconds*1000};
 }
-export function publicView(g,questions){const {ids,answers,...rest}=g;const q=questions[ids[g.index]];return {...rest,count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:q.level*100}:null};}
+export function stop(g,now){return g.phase==="finished"?g:{...g,phase:"finished",finishedAt:now};}
+export function publicView(g,questions){const {ids,answers,...rest}=g;const q=questions[ids[g.index]];return {...rest,ranking:ranking(g),count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:q.level*100}:null};}
 export function ranking(g){return Object.entries(g.players).map(([uid,p])=>({uid,name:p.name,score:Object.entries(g.results).reduce((s,[i,r])=>s+(g.answers[i]?.[uid]?.choice===r.correct?r.points:0),0)})).sort((a,b)=>b.score-a.score);}
