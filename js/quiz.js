@@ -38,11 +38,11 @@ function render(){
 }
 function watch(c){code=c;unsub?.();unsub=onValue(roomRef(),s=>{room=s.val();if(!room){msg("Partie introuvable.");game.replaceChildren();return;}msg("Partie connectée");if(role==="player"&&room.players?.[user.uid]){const u=new URL(location.href);u.searchParams.set("code",code);history.replaceState(null,"",u);entry.hidden=true;}render();},e=>msg(e.message));}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
-async function create(name){
+async function create(name,options={}){
  if(!canHost())throw Error("Création non autorisée par les paramètres.");
  if(!name.trim())throw Error("Pseudo obligatoire.");
  for(let i=0;i<5;i++){code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
- const result=await runTransaction(roomRef(),old=>old?undefined:{host:user.uid,phase:"lobby",index:0,order:shuffle(bank.map((_,i)=>i)).slice(0,10),createdAt:now(),players:role==="player"?{[user.uid]:{name:name.trim()}}:{}});
+ const result=await runTransaction(roomRef(),old=>old?undefined:{host:user.uid,phase:"lobby",index:0,order:shuffle(bank.map((_,i)=>i)).slice(0,options.count||10),seconds:options.seconds||20,createdAt:now(),players:role==="player"?{[user.uid]:{name:name.trim()}}:{}});
  if(result.committed){watch(code);return;}}
  throw Error("Impossible de créer un code.");
 }
@@ -55,17 +55,17 @@ async function advance(expected){if(!host())throw Error("Hôte requis.");const r
  if(!r||r.host!==user.uid||r.phase==="finished")return;
  if(expected==="stop")return {...r,phase:"finished"};
  if(!canHost()||r.phase!==expected)return; if(r.startedAt&&settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000)return {...r,phase:"finished"};
- if(expected==="lobby"){if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))return;return {...r,phase:"question",index:0,question:question(0,r),startedAt:now(),deadline:now()+20000};}
+ if(expected==="lobby"){if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))return;return {...r,phase:"question",index:0,question:question(0,r),startedAt:now(),deadline:now()+(r.seconds||20)*1000};}
  if(expected==="question"){if(now()<r.deadline)return;return {...r,phase:"result",results:{...r.results,[r.index]:{correct:bank[r.order?.[r.index]??r.index][2]}}};}
  if(r.index+1>=(r.order?.length||10)||(settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000))return {...r,phase:"finished"};
- return {...r,phase:"question",index:r.index+1,question:question(r.index+1,r),deadline:now()+20000};
+ return {...r,phase:"question",index:r.index+1,question:question(r.index+1,r),deadline:now()+(r.seconds||20)*1000};
  });if(!result.committed)throw Error("Action indisponible : vérifiez le nombre de joueurs, le délai ou les autorisations.");}
 function setup(){entry.replaceChildren();const c=input(entry,"Code à 6 chiffres",6);c.inputMode="numeric";c.value=new URLSearchParams(location.search).get("code")||"";
  if(role==="tv"){button("Afficher la partie",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});if(/^\d{6}$/.test(c.value))watch(c.value);return;}
  const name=role==="player"?input(entry,"Votre pseudo",30):null;
  if(role==="player"){button("Rejoindre",entry,()=>join(c.value,name.value));if(/^\d{6}$/.test(c.value)){const resume=c.value;get(ref(db,root+"/rooms/"+resume+"/players/"+user.uid)).then(s=>{if(s.exists()&&!code)watch(resume);}).catch(()=>{});}}
  if(role==="host")button("Afficher une partie existante",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});
- if(role==="host")button("Créer une partie",entry,()=>create("Administrateur"));
+ if(role==="host"){function choice(label,values){const l=node("label",label,entry);const select=document.createElement("select");l.append(select);values.forEach(v=>{const o=node("option",String(v),select);o.value=v;});return select;}const count=choice("Nombre de questions ",[10,5,15,20]);const seconds=choice("Temps de réponse (secondes) ",[20,10,15,30,45,60]);button("Créer une partie",entry,()=>create("Administrateur",{count:Number(count.value),seconds:Number(seconds.value)}));}
 }
 async function init(){await auth.authStateReady();user=auth.currentUser||await loginPlayer();if(role==="host"&&!isAdmin(user))throw Error("Connectez-vous d’abord dans Administration.");
  onValue(ref(db,".info/serverTimeOffset"),s=>offset=s.val()||0);
