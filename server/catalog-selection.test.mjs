@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {selectQuestions} from "./catalog-selection.mjs";
+const catalog=Array.from({length:10},(_,i)=>({id:String(i),category:"Sport",level:i%5+1}));catalog.push({id:"archived",category:"Sport",level:1,archived:true});
+test("prefer unseen questions and exclude archived items",()=>{const records=[{appearances:[{questionId:"0",at:10},{questionId:"1",at:20}]}];const ids=selectQuestions(catalog,records,{category:"Sport",count:8,now:30,random:()=>0});assert.equal(new Set(ids).size,8);assert.ok(!ids.includes("0")&&!ids.includes("1")&&!ids.includes("archived"));});
+test("progressive levels and insufficient pool",()=>{const ids=selectQuestions(catalog,[],{count:5,progressive:true,random:()=>0});assert.deepEqual(ids.map(id=>catalog.find(q=>q.id===id).level),[1,2,3,4,5]);assert.throws(()=>selectQuestions(catalog,[],{count:11}));});
