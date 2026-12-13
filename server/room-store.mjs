@@ -2,6 +2,9 @@
 export class RoomStore {
  #rooms=new Map();
  #last=new Map();
+ constructor(snapshot){if(snapshot){this.#rooms=new Map(snapshot.rooms);this.#last=new Map(snapshot.last);}}
+ snapshot(){return structuredClone({rooms:[...this.#rooms],last:[...this.#last]});}
+ codes(){return [...this.#rooms.keys()];}
  create(code,game,now){
   if(!/^\d{6}$/.test(code)||this.#rooms.has(code))throw Error("Invalid or occupied code");
   if([...this.#rooms.values()].some(r=>r.game.owner===game.owner&&r.game.phase!=="finished"))throw Error("Active room exists");
