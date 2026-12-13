@@ -16,3 +16,6 @@ V0.2.15 : catalogue versionné et barème enregistré par partie. Rotation et va
 
 ## Priorité de rotation validée
 Dans chaque catégorie et niveau, retirer en priorité les 20 questions actives les plus affichées pendant le mois civil précédent (50 % du stock cible). Compter une apparition par partie et question effectivement lancée, jamais par joueur, rechargement ou question seulement sélectionnée. Dédupliquer par identifiant de partie et de question. En cas d'égalité, privilégier les questions actives depuis le plus longtemps, puis l'identifiant stable. Conserver les questions peu jouées. Les statistiques globales servent à la rotation; un historique par établissement pourra limiter les répétitions locales. Fuseau de référence proposé : UTC. Les compteurs et leur collecte fiable restent à implémenter.
+
+## Décision du 13 décembre 2026 — remplace la cadence mensuelle
+Rotation de 50 % tous les 15 jours exactement, par catégorie et niveau, selon les apparitions des 15 jours précédents. Fenêtres consécutives de 15 jours en UTC, ancrage à la première publication effective. Maintenir le délai de six mois avant réintroduction et bloquer la publication si le stock validé est insuffisant. Les rapports mensuels peuvent rester disponibles en complément. Le calendrier automatique reste à implémenter.
