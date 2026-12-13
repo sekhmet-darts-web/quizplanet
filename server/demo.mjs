@@ -14,7 +14,9 @@ const {questions,catalog}=process.env.QP_FULL_BANK==="1"?await loadPublicBank():
 import {FileHistory} from "./file-history.mjs";
 const history=process.env.QP_HISTORY_FILE?new FileHistory(process.env.QP_HISTORY_FILE):new HistoryStore();
 import {FileRooms} from "./file-rooms.mjs";
-const store=process.env.QP_ROOMS_FILE?new FileRooms(process.env.QP_ROOMS_FILE):new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
+import {connectFirebase} from "./firebase-runtime.mjs";
+const firebase=process.env.QP_FIREBASE==="1"?await connectFirebase(process.env.QP_ESTABLISHMENT):null;
+const store=process.env.QP_ROOMS_FILE?new FileRooms(process.env.QP_ROOMS_FILE):new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:firebase?firebase.getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
 const scheduler=createScheduler({controller,store});for(const code of store.codes())scheduler.track(code);scheduler.start();
 const identity=identities(process.env.QP_IDENTITY_SECRET||randomUUID());
 import {rateLimiter} from "./rate-limit.mjs";
@@ -25,8 +27,8 @@ const server=createServer(async(req,res)=>{res.setHeader("Content-Type","applica
  if(req.method==="GET"&&path==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(await readFile(new URL("./demo.html",import.meta.url)));return;}
  if(req.method==="GET"&&path==="/health"){res.end(JSON.stringify({ok:true}));return;}
  let result;
- if(req.method==="POST"&&path==="/identity"){if(!issuance.allow(ip)){res.statusCode=429;throw Error("Too many identities");}result={token:identity.issue()};}
- else {const uid=identity.verify(req.headers.authorization?.replace(/^Bearer /,""));if(!uid){res.statusCode=401;throw Error("Identity required");}
+ if(req.method==="POST"&&path==="/identity"){if(firebase){res.statusCode=403;throw Error("Use Firebase sign-in");}if(!issuance.allow(ip)){res.statusCode=429;throw Error("Too many identities");}result={token:identity.issue()};}
+ else {let uid;try{uid=firebase?(await firebase.authenticate(req.headers.authorization)).uid:identity.verify(req.headers.authorization?.replace(/^Bearer /,""));}catch{res.statusCode=401;throw Error("Identity required");}if(!uid){res.statusCode=401;throw Error("Identity required");}
  let body={};if(req.method==="POST"){let raw="";for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error("Request too large");}body=JSON.parse(raw||"{}");}
  if(req.method==="GET"&&path==="/identity")result={valid:true};
  else if(req.method==="GET"&&path==="/championship"){const period=new URL(req.url,"http://localhost").searchParams.get("period")||"week";result=championship(history.list(),periodBounds(period)).map(({uid,...p})=>p);}
@@ -36,4 +38,4 @@ const server=createServer(async(req,res)=>{res.setHeader("Content-Type","applica
  }catch(e){if(res.statusCode===200)res.statusCode=400;res.end(JSON.stringify({error:e.message}));}});
 const port=Number(process.env.PORT||8787);server.requestTimeout=15000;server.headersTimeout=10000;
 server.listen(port,"127.0.0.1",()=>console.log("Local demo port: "+port));
-server.on("close",()=>scheduler.stop());
+server.on("close",()=>{scheduler.stop();firebase?.close();});
