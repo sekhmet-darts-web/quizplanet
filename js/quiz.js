@@ -21,7 +21,7 @@ function render(){
  node("h2","Partie "+code,game); if(!allowed())node("p","Quiz désactivé par l’établissement.",game);
  const players=Object.values(room.players||{});
  if(room.phase==="lobby"){
- node("p",players.length+" joueur(s) connecté(s)",game);players.forEach(p=>node("p",p.name,game));
+ node("p",players.length+" joueur(s) connecté(s)",game);if(role==="host"||role==="tv"){const join=new URL("play.html",location.href);join.searchParams.set("code",code);const qr=node("img","",game);qr.alt="QR code pour rejoindre la partie";qr.width=180;qr.height=180;qr.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(join.href);qr.style.cssText="display:block;margin:16px auto;background:white;padding:8px;border-radius:8px";qr.onerror=()=>qr.remove();}players.forEach(p=>node("p",p.name,game));
  if(role==="host"||role==="tv"){const link=new URL("play.html",location.href);link.searchParams.set("code",code);const joinLink=node("a",link.href,game);joinLink.href=link.href;button("Copier le lien",game,()=>navigator.clipboard.writeText(link.href));if(role==="host"){const tv=new URL("tv.html",location.href);tv.searchParams.set("code",code);const a=node("a","Ouvrir l’écran TV",game);a.href=tv.href;a.target="_blank";a.rel="noopener";}}
  if(host()&&role!=="tv")button("Démarrer",game,()=>advance("lobby"));
  }else if(room.phase==="question"){
