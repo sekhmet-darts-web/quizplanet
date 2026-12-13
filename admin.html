@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101020">
+    <title>QuizPlanet - Administration</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="background-glow"></div>
+
+    <header class="main-header">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">Q</span>
+            <span>Quiz<span class="brand-accent">Planet</span></span>
+        </a>
+        <span class="version">V0.1</span>
+    </header>
+
+    <main class="admin-container">
+
+        <p id="status" role="status" aria-live="polite">
+            Initialisation...
+        </p>
+
+        <section id="login-panel" class="panel" hidden>
+
+            <h1>Administration</h1>
+            <p class="muted">
+                Connectez-vous pour gérer votre établissement.
+            </p>
+
+            <form id="login-form">
+
+                <label for="email">Adresse e-mail</label>
+                <input
+                    type="email"
+                    id="email"
+                    autocomplete="username"
+                    required
+                >
+
+                <label for="password">Mot de passe</label>
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button type="submit" class="primary-button">
+                    Se connecter
+                </button>
+
+            </form>
+
+        </section>
+
+        <section id="dashboard" hidden>
+
+            <div class="dashboard-header">
+
+                <div>
+                    <h1>Tableau de bord</h1>
+                    <p class="muted" id="account-email"></p>
+                </div>
+
+                <button id="logout-button" class="secondary-button">
+                    Déconnexion
+                </button>
+
+            </div>
+
+            <form id="settings-form">
+
+                <section class="panel">
+
+                    <h2>Mon établissement</h2>
+
+                    <label for="establishment-name">
+                        Nom de l'établissement
+                    </label>
+
+                    <input
+                        type="text"
+                        id="establishment-name"
+                        maxlength="80"
+                        required
+                    >
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Mode de fonctionnement</h2>
+
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="free">
+                        <span>
+                            <strong>🟢 Mode libre</strong>
+                            <small>
+                                Les clients peuvent lancer leurs parties.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="private">
+                        <span>
+                            <strong>🔒 Mode privé</strong>
+                            <small>
+                                Seul l'administrateur lance les parties.
+                            </small>
+                        </span>
+                    </label>
+
+                    <label class="mode-option">
+                        <input type="radio" name="mode" value="closed">
+                        <span>
+                            <strong>🔴 Mode fermé</strong>
+                            <small>
+                                Les jeux sont indisponibles.
+                            </small>
+                        </span>
+                    </label>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Jeux autorisés</h2>
+
+                    <p class="muted">
+                        Sélectionnez les jeux accessibles aux clients.
+                    </p>
+
+                    <div id="games-list"></div>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Restrictions temporaires</h2>
+
+                    <label class="switch-row">
+                        <span>🔇 Désactiver les jeux sonores</span>
+                        <input type="checkbox" id="silent-mode">
+                    </label>
+
+                    <label for="restriction-duration">
+                        Durée du mode silencieux
+                    </label>
+
+                    <select id="restriction-duration">
+                        <option value="keep">
+                            Conserver la durée actuelle
+                        </option>
+                        <option value="60">1 heure</option>
+                        <option value="120">2 heures</option>
+                        <option value="240">4 heures</option>
+                        <option value="0">
+                            Jusqu'à réactivation manuelle
+                        </option>
+                    </select>
+
+                    <p id="restriction-info" class="muted"></p>
+
+                </section>
+
+                <section class="panel">
+
+                    <h2>Paramètres des parties libres</h2>
+
+                    <label for="minimum-players">
+                        Nombre minimum de joueurs
+                    </label>
+
+                    <select id="minimum-players">
+                        <option value="1">1 joueur</option>
+                        <option value="2">2 joueurs</option>
+                        <option value="3">3 joueurs</option>
+                        <option value="4">4 joueurs</option>
+                        <option value="5">5 joueurs</option>
+                    </select>
+
+                    <label for="maximum-duration">
+                        Durée maximale d'une partie
+                    </label>
+
+                    <select id="maximum-duration">
+                        <option value="10">10 minutes</option>
+                        <option value="15">15 minutes</option>
+                        <option value="20">20 minutes</option>
+                        <option value="30">30 minutes</option>
+                        <option value="0">Sans limite</option>
+                    </select>
+
+                    <label class="switch-row">
+                        <span>Autorisation avant chaque partie</span>
+                        <input type="checkbox" id="approval-required">
+                    </label>
+
+                </section>
+
+                <button
+                    type="submit"
+                    id="save-button"
+                    class="primary-button"
+                >
+                    Enregistrer les paramètres
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>QuizPlanet © 2026</p>
+        <p>Espace administration</p>
+    </footer>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+</html>
