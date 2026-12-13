@@ -1,0 +1,2 @@
+import {createHmac,randomUUID,timingSafeEqual} from "node:crypto";
+export function identities(secret){if(typeof secret!=="string"||secret.length<32)throw Error("Identity secret must contain at least 32 characters");const sign=id=>createHmac("sha256",secret).update(id).digest("hex");return {issue(){const id=randomUUID();return id+"."+sign(id);},verify(token){if(typeof token!=="string"||! /^[0-9a-f-]{36}\.[0-9a-f]{64}$/.test(token))return null;const [id,sig]=token.split(".");return timingSafeEqual(Buffer.from(sig,"hex"),Buffer.from(sign(id),"hex"))?id:null;}};}
