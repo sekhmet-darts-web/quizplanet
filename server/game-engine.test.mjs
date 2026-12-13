@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {createGame,start,answer,advance,ranking,publicView} from "./game-engine.mjs";
+const questions={a:{text:"A",options:["a","b","c","d"],correct:1,level:3}};
+test("server deadlines and weighted scoring",()=>{let g=createGame({ids:["a"],questions,minPlayers:1,seconds:10},0);g.players.u={name:"Test"};g=start(g,0);assert.equal(publicView(g,questions).question.correct,undefined);assert.equal(advance(g,questions,9999),g);g=answer(g,"u",1,500);assert.throws(()=>answer(g,"u",2,600));assert.throws(()=>answer(g,"other",1,600));assert.throws(()=>answer(g,"u",1,10000));g=advance(g,questions,10000);assert.equal(ranking(g)[0].score,300);g=advance(g,questions,15000);assert.equal(g.phase,"finished");});
