@@ -1,3 +1,4 @@
+import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import {RoomStore} from "./room-store.mjs";
 import {RoomController} from "./room-controller.mjs";
@@ -12,6 +13,7 @@ const scheduler=createScheduler({controller,store});scheduler.start();
 const tokens=new Set();
 const server=createServer(async(req,res)=>{res.setHeader("Content-Type","application/json");res.setHeader("Cache-Control","no-store");try{
  const path=new URL(req.url,"http://localhost").pathname;
+ if(req.method==="GET"&&path==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(await readFile(new URL("./demo.html",import.meta.url)));return;}
  let result;
  if(req.method==="POST"&&path==="/identity"){if(tokens.size>=1000)throw Error("Demo capacity reached");const uid=randomUUID();tokens.add(uid);result={token:uid};}
  else {const uid=req.headers.authorization?.replace(/^Bearer /,"");if(!tokens.has(uid)){res.statusCode=401;throw Error("Identity required");}
