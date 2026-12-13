@@ -17,12 +17,15 @@ import {FileRooms} from "./file-rooms.mjs";
 const store=process.env.QP_ROOMS_FILE?new FileRooms(process.env.QP_ROOMS_FILE):new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
 const scheduler=createScheduler({controller,store});for(const code of store.codes())scheduler.track(code);scheduler.start();
 const identity=identities(process.env.QP_IDENTITY_SECRET||randomUUID());
+import {rateLimiter} from "./rate-limit.mjs";
+const requests=rateLimiter({limit:240}),issuance=rateLimiter({limit:20});
 const server=createServer(async(req,res)=>{res.setHeader("Content-Type","application/json");res.setHeader("Cache-Control","no-store");try{
+ const ip=req.socket.remoteAddress||"unknown";if(!requests.allow(ip)){res.statusCode=429;throw Error("Too many requests");}
  const path=new URL(req.url,"http://localhost").pathname;
  if(req.method==="GET"&&path==="/"){res.setHeader("Content-Type","text/html; charset=utf-8");res.end(await readFile(new URL("./demo.html",import.meta.url)));return;}
  if(req.method==="GET"&&path==="/health"){res.end(JSON.stringify({ok:true}));return;}
  let result;
- if(req.method==="POST"&&path==="/identity"){result={token:identity.issue()};}
+ if(req.method==="POST"&&path==="/identity"){if(!issuance.allow(ip)){res.statusCode=429;throw Error("Too many identities");}result={token:identity.issue()};}
  else {const uid=identity.verify(req.headers.authorization?.replace(/^Bearer /,""));if(!uid){res.statusCode=401;throw Error("Identity required");}
  let body={};if(req.method==="POST"){let raw="";for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error("Request too large");}body=JSON.parse(raw||"{}");}
  if(req.method==="GET"&&path==="/identity")result={valid:true};
@@ -31,5 +34,6 @@ const server=createServer(async(req,res)=>{res.setHeader("Content-Type","applica
  else {const match=path.match(/^\/rooms\/(\d{6})$/);if(!match)throw Error("Unknown endpoint");if(req.method==="GET")result=controller.read(match[1],uid);else if(req.method==="POST")result=controller.act(match[1],uid,body);else throw Error("Invalid method");}}
  res.end(JSON.stringify(result));
  }catch(e){if(res.statusCode===200)res.statusCode=400;res.end(JSON.stringify({error:e.message}));}});
-const port=Number(process.env.PORT||8787);server.listen(port,"127.0.0.1",()=>console.log("Local demo port: "+port));
+const port=Number(process.env.PORT||8787);server.requestTimeout=15000;server.headersTimeout=10000;
+server.listen(port,"127.0.0.1",()=>console.log("Local demo port: "+port));
 server.on("close",()=>scheduler.stop());
