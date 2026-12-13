@@ -1,0 +1,2 @@
+import {readFile} from "node:fs/promises";
+export async function loadPublicBank(){const source=await readFile(new URL("../js/questions-v2.js",import.meta.url),"utf8");const {bank,categoryIndices,difficulty}=await import("data:text/javascript;base64,"+Buffer.from(source).toString("base64"));const questions=Object.fromEntries(bank.map(([text,options,correct],i)=>[String(i),{text,options,correct,level:difficulty[i]}]));const catalog=Object.entries(categoryIndices).flatMap(([category,ids])=>ids.map(i=>({id:String(i),category,level:difficulty[i]})));return {questions,catalog};}
