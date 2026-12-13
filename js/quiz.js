@@ -12,7 +12,7 @@ function button(text,parent,fn){const b=node("button",text,parent);b.className="
 function input(parent,placeholder,max){const n=document.createElement("input");n.placeholder=placeholder;n.setAttribute("aria-label",placeholder);n.maxLength=max;parent.append(n);return n;}
 const roomRef=()=>ref(db,root+"/rooms/"+code);
 function allowed(){return settings&&settings.mode!=="closed"&&settings.games?.quiz===true;}
-function canHost(){return allowed()&&(isAdmin(user)||(settings.mode==="free"&&!settings.approvalRequired));}
+function canHost(){return allowed()&&isAdmin(user);}
 function host(){return room&&room.host===user.uid;}
 function ranking(){const scores=Object.entries(room.players||{}).map(([uid,p])=>({name:p.name,score:Object.entries(room.results||{}).reduce((sum,[i,r])=>sum+(room.answers?.[i]?.[uid]?.choice===r.correct?100:0),0)}));return scores.sort((a,b)=>b.score-a.score);}
 function render(){
@@ -25,7 +25,7 @@ function render(){
  if(host()&&role!=="tv")button("Démarrer",game,()=>advance("lobby"));
  }else if(room.phase==="question"){
  node("h2",room.question.text,game);const timer=node("p","",game);timer.id="timer";
- room.question.options.forEach((v,i)=>{if(role==="player"&&room.players?.[user.uid]&&!room.answers?.[room.index]?.[user.uid])button(v,game,()=>answer(i));else node("p",v,game);});
+ room.question.options.forEach((v,i)=>{if(role==="player"&&room.players?.[user.uid]&&!room.answers?.[room.index]?.[user.uid]&&now()<room.deadline)button(v,game,()=>answer(i));else node("p",v,game);});
  if(room.answers?.[room.index]?.[user.uid])node("p","Réponse enregistrée",game);
  if(host()&&role!=="tv")button("Afficher la correction",game,()=>advance("question"));
  }else if(room.phase==="result"||room.phase==="finished"){
@@ -52,7 +52,7 @@ function question(i){return {text:bank[i][0],options:bank[i][1]};}
 async function advance(expected){if(!host())throw Error("Hôte requis.");const result=await runTransaction(roomRef(),r=>{
  if(!r||r.host!==user.uid||r.phase==="finished")return;
  if(expected==="stop")return {...r,phase:"finished"};
- if(!canHost()||r.phase!==expected)return;
+ if(!canHost()||r.phase!==expected)return; if(r.startedAt&&settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000)return {...r,phase:"finished"};
  if(expected==="lobby"){if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))return;return {...r,phase:"question",index:0,question:question(0),startedAt:now(),deadline:now()+20000};}
  if(expected==="question"){if(now()<r.deadline)return;return {...r,phase:"result",results:{...r.results,[r.index]:{correct:bank[r.index][2]}}};}
  if(r.index+1>=bank.length||(settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000))return {...r,phase:"finished"};
@@ -63,7 +63,7 @@ function setup(){entry.replaceChildren();const c=input(entry,"Code à 6 chiffres
  const name=input(entry,"Votre pseudo",30);
  if(role==="player")button("Rejoindre",entry,()=>join(c.value,name.value));
  if(role==="host")button("Afficher une partie existante",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});
- button("Créer une partie",entry,()=>create(role==="host"?"Administrateur":name.value));
+ if(role==="host")button("Créer une partie",entry,()=>create("Administrateur"));
 }
 async function init(){await auth.authStateReady();user=auth.currentUser||await loginPlayer();if(role==="host"&&!isAdmin(user))throw Error("Connectez-vous d’abord dans Administration.");
  onValue(ref(db,".info/serverTimeOffset"),s=>offset=s.val()||0);

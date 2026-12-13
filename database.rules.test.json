@@ -1,0 +1,53 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "system": {
+      ".read": "auth != null && auth.uid === '9hDJ9rlYbTZO3cmVEJE5IhXd4at2' && auth.token.firebase.sign_in_provider !== 'anonymous'",
+      ".write": false
+    },
+    "establishments": {
+      ".read": "auth != null && auth.uid === '9hDJ9rlYbTZO3cmVEJE5IhXd4at2' && auth.token.firebase.sign_in_provider !== 'anonymous'",
+      ".write": "auth != null && auth.uid === '9hDJ9rlYbTZO3cmVEJE5IhXd4at2' && auth.token.firebase.sign_in_provider !== 'anonymous'",
+      "sekhmet-rochefort": {
+        "settings": {
+          ".read": "auth != null"
+        },
+        "rooms": {
+          "$code": {
+            ".read": "auth != null && $code.matches(/^[0-9]{6}$/)",
+            "players": {
+              "$uid": {
+                ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && $code.matches(/^[0-9]{6}$/) && root.child('establishments/sekhmet-rochefort/rooms').child($code).child('phase').val() === 'lobby' && root.child('establishments/sekhmet-rochefort/settings/mode').val() !== 'closed' && root.child('establishments/sekhmet-rochefort/settings/games/quiz').val() === true",
+                ".validate": "newData.hasChildren(['name'])",
+                "name": {
+                  ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 30"
+                },
+                "$other": {
+                  ".validate": false
+                }
+              }
+            },
+            "answers": {
+              "$index": {
+                "$uid": {
+                  ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.exists() && root.child('establishments/sekhmet-rochefort/rooms').child($code).child('players').child($uid).exists() && root.child('establishments/sekhmet-rochefort/rooms').child($code).child('phase').val() === 'question' && root.child('establishments/sekhmet-rochefort/rooms').child($code).child('index').val() + '' === $index && now < root.child('establishments/sekhmet-rochefort/rooms').child($code).child('deadline').val() && root.child('establishments/sekhmet-rochefort/settings/mode').val() !== 'closed' && root.child('establishments/sekhmet-rochefort/settings/games/quiz').val() === true",
+                  ".validate": "newData.hasChildren(['choice','at'])",
+                  "choice": {
+                    ".validate": "newData.isNumber() && (newData.val() === 0 || newData.val() === 1 || newData.val() === 2 || newData.val() === 3)"
+                  },
+                  "at": {
+                    ".validate": "newData.isNumber() && newData.val() <= now && newData.val() >= now - 10000"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

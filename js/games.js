@@ -5,7 +5,7 @@ const GAMES = [
         name: "Quiz classique",
         icon: "🧠",
         sound: false,
-        available: false
+        available: true
     },
     {
         id: "blindtest",
