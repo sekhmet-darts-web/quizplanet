@@ -1,0 +1,96 @@
+import {db,auth} from "./firebase-config.js";
+import {loginPlayer,isAdmin} from "./auth.js";
+import {ref,get,onValue,runTransaction,set,update,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+const role=document.body.dataset.role,$=id=>document.getElementById(id),entry=$("entry"),game=$("game"),notice=$("notice");
+import {bank,categories,categoryIndices,difficulty} from "./questions-v2.js";
+const root="establishments/sekhmet-rochefort", settingsRef=ref(db,root+"/settings");
+let user,settings,room,code,unsub,clock,offset=0,busy=false;
+const now=()=>Date.now()+offset;
+const msg=t=>notice.textContent=t;
+function node(tag,text,parent){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+function button(text,parent,fn){const b=node("button",text,parent);b.className="primary-button";b.onclick=async()=>{if(busy){msg("Action en cours, réessayez dans un instant.");return;}busy=true;b.disabled=true;try{await fn();}catch(e){msg(e.message);}finally{busy=false;b.disabled=false;}};return b;}
+function input(parent,placeholder,max){const n=document.createElement("input");n.placeholder=placeholder;n.setAttribute("aria-label",placeholder);n.maxLength=max;parent.append(n);return n;}
+const roomRef=()=>ref(db,root+"/rooms/"+code);
+function allowed(){return settings&&settings.mode!=="closed"&&settings.games?.quiz===true;}
+function canHost(){return allowed()&&isAdmin(user);}
+function host(){return room&&room.host===user.uid;}
+const labels=["Très facile","Facile","Intermédiaire","Difficile","Expert"];
+function points(i,r){return r.results?.[i]?.points??r.pointValues?.[i]??100;}
+function ranking(){const scores=Object.entries(room.players||{}).map(([uid,p])=>({name:p.name,score:Object.entries(room.results||{}).reduce((sum,[i,r])=>sum+(room.answers?.[i]?.[uid]?.choice===r.correct?points(i,room):0),0)}));return scores.sort((a,b)=>b.score-a.score);}
+function render(){
+ game.replaceChildren();if(!room)return;
+ node("h2","Partie "+code,game); if(!allowed())node("p","Quiz désactivé par l’établissement.",game);
+ const players=Object.values(room.players||{});
+ if(room.phase==="lobby"){
+ node("p",room.automatic?"Mode automatique — garder cet écran animateur ouvert":"Mode manuel",game);node("p",(room.order?.length||10)+" questions · "+(room.seconds||20)+" secondes par question",game);node("p",players.length+" joueur(s) connecté(s)",game);if(role==="host"||role==="tv"){const join=new URL("play.html",location.href);join.searchParams.set("code",code);const qr=node("img","",game);qr.alt="QR code pour rejoindre la partie";qr.width=180;qr.height=180;qr.src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data="+encodeURIComponent(join.href);qr.style.cssText="display:block;margin:16px auto;background:white;padding:8px;border-radius:8px";qr.onerror=()=>qr.remove();}players.forEach(p=>node("p",p.name,game));
+ if(role==="host"||role==="tv"){const link=new URL("play.html",location.href);link.searchParams.set("code",code);const joinLink=node("a",link.href,game);joinLink.href=link.href;button("Copier le lien",game,()=>navigator.clipboard.writeText(link.href));if(role==="host"){const tv=new URL("tv.html",location.href);tv.searchParams.set("code",code);const a=node("a","Ouvrir l’écran TV",game);a.href=tv.href;a.target="_blank";a.rel="noopener";}}
+ if(host()&&role!=="tv")button("Démarrer",game,()=>advance("lobby"));
+ }else if(room.phase==="question"){
+ node("p","Question "+(room.index+1)+" / "+(room.order?.length||10),game);node("p",(room.question.level?labels[room.question.level-1]+" · ":"")+points(room.index,room)+" points possibles",game);node("h2",room.question.text,game);const timer=node("p",Math.max(0,Math.ceil((room.deadline-now())/1000))+" s",game);timer.id="timer";
+ room.question.options.forEach((v,i)=>{if(role==="player"&&room.players?.[user.uid]&&!room.answers?.[room.index]?.[user.uid]&&now()<room.deadline)button(v,game,()=>answer(i));else node("p",v,game);});
+ if(room.answers?.[room.index]?.[user.uid])node("p","Réponse enregistrée",game);
+ if(host()&&role!=="tv")button("Afficher la correction",game,()=>advance("question"));
+ }else if(room.phase==="result"||room.phase==="finished"){
+ if(room.phase==="result"&&room.automatic){const t=node("p","",game);t.id="resultTimer";}if(room.phase==="result"){node("p","Question "+(room.index+1)+" / "+(room.order?.length||10),game);node("h2","Bonne réponse : "+room.question.options[room.results[room.index].correct],game);}
+ if(role==="player"&&room.players?.[user.uid]){
+ const indices=room.phase==="finished"?Object.keys(room.results||{}).map(Number).sort((a,b)=>a-b):[room.index];
+ const recap=node("section","",game);node("h2",room.phase==="finished"?"Votre récapitulatif":"Votre réponse",recap);
+ let good=0,bad=0,missing=0,earned=0,possible=0;
+ for(const i of indices){const result=room.results?.[i];if(!result)continue;const q=question(i,room);const choice=room.answers?.[i]?.[user.uid]?.choice;const correct=choice===result.correct;const value=points(i,room);possible+=value;if(correct)earned+=value;if(choice==null)missing++;else if(correct)good++;else bad++;
+ const item=node("section","",recap);item.style.cssText="padding:12px;margin:12px 0;border:1px solid #555;border-radius:10px";
+ node("h3",(i+1)+". "+q.text,item);node("p","Votre réponse : "+(choice==null?"Sans réponse":q.options[choice]),item);node("p","Bonne réponse : "+q.options[result.correct],item);const verdict=node("p",(correct?"✓ Bonne réponse":choice==null?"Sans réponse":"✗ Mauvaise réponse")+" · "+(correct?value:0)+" / "+value+" pts",item);verdict.style.color=correct?"#86efac":choice==null?"#facc15":"#fca5a5";
+ }
+ if(room.phase==="finished")node("p",good+" bonnes · "+bad+" mauvaises · "+missing+" sans réponse · "+earned+" / "+possible+" points",recap);
+ }
+ node("h2",room.phase==="finished"?"Classement final":"Classement",game);ranking().forEach((p,i)=>node("p",(i+1)+". "+p.name+" — "+p.score+" pts",game));
+ if(host()&&role!=="tv"&&room.phase==="result"&&!room.automatic)button(room.index+1>=(room.order?.length||10)?"Classement final":"Question suivante",game,()=>advance("result"));
+ }
+ if(role==="player"&&room.phase==="finished")button("Rejoindre une autre partie",game,()=>{unsub?.();room=null;code=null;game.replaceChildren();entry.hidden=false;history.replaceState(null,"",location.pathname);setup();});if(host()&&role!=="tv"&&room.phase!=="finished")button("Terminer la partie",game,()=>advance("stop"));
+}
+function watch(c){code=c;unsub?.();unsub=onValue(roomRef(),s=>{room=s.val();if(!room){msg("Partie introuvable.");game.replaceChildren();return;}msg("Partie connectée");if(role==="player"&&room.players?.[user.uid]){const u=new URL(location.href);u.searchParams.set("code",code);history.replaceState(null,"",u);entry.hidden=true;}render();},e=>msg(e.message));}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=crypto.getRandomValues(new Uint32Array(1))[0]%(i+1);[a[i],a[j]]=[a[j],a[i]];}return a;}
+async function create(name,options={}){
+ if(!canHost())throw Error("Création non autorisée par les paramètres.");
+ if(!name.trim())throw Error("Pseudo obligatoire.");
+ for(let i=0;i<5;i++){code=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);
+ const pool=shuffle([...(categoryIndices[options.category]||bank.map((_,i)=>i))]);const count=Math.min(options.count||10,pool.length);let order=pool.slice(0,count);if(options.progressive){const groups=Array.from({length:5},(_,i)=>pool.filter(id=>difficulty[id]===i+1));order=[];for(let i=0;i<count;i++){const target=count===1?0:Math.round(i*4/(count-1));const available=groups.map((g,k)=>({g,k})).filter(x=>x.g.length).sort((a,b)=>Math.abs(a.k-target)-Math.abs(b.k-target));order.push(available[0].g.shift());}order.sort((a,b)=>difficulty[a]-difficulty[b]);}const result=await runTransaction(roomRef(),old=>old?undefined:{host:user.uid,phase:"lobby",index:0,order,pointValues:order.map(id=>100*(difficulty[id]||1)),seconds:Number(options.seconds)||20,automatic:options.automatic===true,correctionSeconds:Number(options.correctionSeconds)||8,createdAt:now(),players:role==="player"?{[user.uid]:{name:name.trim()}}:{}});
+ if(result.committed){watch(code);return;}}
+ throw Error("Impossible de créer un code.");
+}
+async function join(c,name){if(!/^\d{6}$/.test(c))throw Error("Code à 6 chiffres requis.");if(!name.trim())throw Error("Pseudo obligatoire.");if(!allowed())throw Error("Quiz indisponible.");
+ const r=ref(db,root+"/rooms/"+c);const snap=await get(r);if(!snap.exists())throw Error("Salle introuvable.");if(snap.val().players?.[user.uid]){watch(c);return;}if(snap.val().phase!=="lobby")throw Error("Salle fermée.");
+ await set(ref(db,root+"/rooms/"+c+"/players/"+user.uid),{name:name.trim()});watch(c);}
+async function answer(choice){if(!allowed()||room.phase!=="question"||now()>=room.deadline)throw Error("Réponses fermées.");if(room.answers?.[room.index]?.[user.uid])throw Error("Réponse déjà envoyée.");await set(ref(db,root+"/rooms/"+code+"/answers/"+room.index+"/"+user.uid),{choice,at:serverTimestamp()});msg("Réponse enregistrée");}
+function question(i,r){const q=bank[r.order?.[i]??i];return {text:q[0],options:q[1],level:r.pointValues?Math.round(points(i,r)/100):null};}
+async function advance(expected){
+ const target=roomRef();const r=(await get(target)).val();
+ if(!r||r.host!==user.uid)throw Error("Hôte requis.");
+ if(r.phase==="finished")return;
+ if(expected==="stop"){await update(target,{phase:"finished"});return;}
+ if(!canHost()||r.phase!==expected)throw Error("Action indisponible.");
+ const seconds=Number(r.seconds)||20;
+ if(expected==="lobby"){
+ if(Object.keys(r.players||{}).length<(settings.minimumPlayers||2))throw Error("Nombre de joueurs insuffisant.");
+ await update(target,{phase:"question",index:0,question:question(0,r),startedAt:serverTimestamp(),"appearances/0":{questionId:r.order?.[0]??0,at:serverTimestamp()},deadline:now()+seconds*1000});return;
+ }
+ if(expected==="question"){
+ if(now()<r.deadline)return;
+ await update(target,{phase:"result",resultDeadline:now()+(r.correctionSeconds||8)*1000,["results/"+r.index]:{correct:bank[r.order?.[r.index]??r.index][2],points:points(r.index,r)}});return;
+ }
+ if(r.automatic&&now()<r.resultDeadline)return;
+ if(r.index+1>=(r.order?.length||10)||(settings.maximumDuration>0&&now()-r.startedAt>=settings.maximumDuration*60000)){await update(target,{phase:"finished"});return;}
+ await update(target,{phase:"question",index:r.index+1,question:question(r.index+1,r),["appearances/"+(r.index+1)]:{questionId:r.order?.[r.index+1]??r.index+1,at:serverTimestamp()},deadline:now()+seconds*1000});
+}
+function setup(){entry.replaceChildren();const c=input(entry,"Code à 6 chiffres",6);c.inputMode="numeric";c.value=new URLSearchParams(location.search).get("code")||"";
+ if(role==="tv"){button("Afficher la partie",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});if(/^\d{6}$/.test(c.value))watch(c.value);return;}
+ const name=role==="player"?input(entry,"Votre pseudo",30):null;
+ if(role==="player"){button("Rejoindre",entry,()=>join(c.value,name.value));if(/^\d{6}$/.test(c.value)){const resume=c.value;get(ref(db,root+"/rooms/"+resume+"/players/"+user.uid)).then(s=>{if(s.exists()&&!code)watch(resume);}).catch(()=>{});}}
+ if(role==="host")button("Afficher une partie existante",entry,()=>{if(!/^\d{6}$/.test(c.value))throw Error("Code invalide");watch(c.value);});
+ if(role==="host"){function choice(label,values){const l=node("label",label,entry);const select=document.createElement("select");l.append(select);values.forEach(v=>{const o=node("option",String(v),select);o.value=v;});return select;}const category=choice("Catégorie ",["Toutes",...Object.keys(categories)]);const count=choice("Nombre de questions ",[10,5,15,20,30,40]);category.onchange=()=>{for(const o of count.options)o.disabled=category.value!=="Toutes"&&Number(o.value)>categoryIndices[category.value].length;if(count.selectedOptions[0].disabled)count.value="5";};const seconds=choice("Temps de réponse (secondes) ",[20,10,15,30,45,60]);const progression=choice("Difficulté ",["Progressive","Aléatoire"]);const mode=choice("Déroulement ",["Manuel","Automatique"]);const correction=choice("Durée correction et classement (secondes) ",[8,5,10,15,20]);button("Créer une partie",entry,()=>create("Administrateur",{category:category.value,count:Number(count.value),seconds:Number(seconds.value),progressive:progression.value==="Progressive",automatic:mode.value==="Automatique",correctionSeconds:Number(correction.value)}));}
+}
+async function init(){await auth.authStateReady();user=auth.currentUser||await loginPlayer();if(role==="host"&&!isAdmin(user))throw Error("Connectez-vous d’abord dans Administration.");
+ try{onValue(ref(db,".info/serverTimeOffset"),s=>offset=s.val()||0);}catch(e){console.warn("Horloge serveur indisponible",e); }
+ onValue(settingsRef,s=>{settings=s.val();msg(allowed()?"Quiz disponible":"Quiz désactivé");if(room)render();},e=>msg("Paramètres : "+e.message));setup();
+ clock=setInterval(()=>{const rt=$("resultTimer");if(rt&&room?.phase==="result"&&room.automatic){const left=Math.max(0,Math.ceil((room.resultDeadline-now())/1000));rt.textContent="Suite dans "+left+" s";if(left===0&&host()&&role==="host"&&!busy){busy=true;advance("result").catch(e=>msg(e.message)).finally(()=>busy=false);}}const t=$("timer");if(t&&room){const left=Math.max(0,Math.ceil((room.deadline-now())/1000));t.textContent=left+" s";if(left===0)game.querySelectorAll("button").forEach(b=>{if(role==="player")b.disabled=true;});if(left===0&&host()&&role!=="tv"&&!busy){busy=true;advance("question").catch(e=>msg(e.message)).finally(()=>busy=false);}}},1000);
+}
+init().catch(e=>msg("Initialisation V0.2.16 : "+e.message));
