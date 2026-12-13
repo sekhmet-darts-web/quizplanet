@@ -1,0 +1,204 @@
+
+[hidden] {
+    display: none !important;
+}
+
+.admin-container {
+    width: min(100% - 32px, 850px);
+    margin: 30px auto;
+}
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.panel h1,
+.panel h2 {
+    margin-top: 0;
+}
+
+.panel h2 {
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-size: 27px;
+}
+
+.dashboard-header p {
+    margin: 5px 0 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    accent-color: var(--primary);
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+.primary-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(
+        135deg,
+        #8965ff,
+        #6843d9
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.secondary-button {
+    padding: 10px 15px;
+    color: var(--text);
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.mode-option {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.mode-option:has(input:checked) {
+    border-color: var(--primary);
+    background: rgba(137,101,255,0.12);
+}
+
+.mode-option strong {
+    display: block;
+    font-size: 16px;
+}
+
+.mode-option small {
+    display: block;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: normal;
+}
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 55px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+}
+
+.switch-row:last-child {
+    border-bottom: none;
+}
+
+#status {
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: var(--surface-light);
+    color: var(--muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#status.success {
+    color: var(--success);
+}
+
+#status.error {
+    color: var(--danger);
+}
+
+#login-panel {
+    max-width: 450px;
+    margin: 35px auto;
+}
+
+#restriction-info {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+
+    .admin-container {
+        margin-top: 15px;
+    }
+
+    .panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .secondary-button {
+        font-size: 12px;
+    }
+}
