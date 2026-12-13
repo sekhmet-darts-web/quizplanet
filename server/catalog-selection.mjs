@@ -6,7 +6,10 @@ export function selectQuestions(catalog,records,{category,count,progressive=fals
  if(pool.length<count)throw Error("Not enough questions");
  const shuffled=pool.slice();for(let i=shuffled.length-1;i>0;i--){const j=random(i+1);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
  shuffled.sort((a,b)=>(last.get(a.id)??-Infinity)-(last.get(b.id)??-Infinity)||0);
- if(!progressive)return shuffled.slice(0,count).map(q=>q.id);
- const chosen=[];for(let i=0;i<count;i++){const target=count===1?1:1+Math.round(i*4/(count-1));let best=0;for(let j=1;j<shuffled.length;j++)if(Math.abs(shuffled[j].level-target)<Math.abs(shuffled[best].level-target))best=j;chosen.push(shuffled.splice(best,1)[0]);}
- return chosen.sort((a,b)=>a.level-b.level).map(q=>q.id);
+ const tier=q=>q.level<=2?1:q.level===3?2:3;
+ const targets=[Math.round(count*.5),Math.round(count*.8)-Math.round(count*.5),count-Math.round(count*.8)];
+ const groups=[1,2,3].map(t=>shuffled.filter(q=>tier(q)===t));
+ const chosen=[];for(let i=0;i<3;i++)chosen.push(...groups[i].splice(0,targets[i]));
+ while(chosen.length<count)chosen.push(groups.find(g=>g.length).shift());
+ const ids=new Set(chosen.map(q=>q.id));return (progressive?chosen.sort((a,b)=>a.level-b.level):shuffled.filter(q=>ids.has(q.id))).map(q=>q.id);
 }
