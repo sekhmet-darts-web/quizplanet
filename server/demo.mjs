@@ -12,8 +12,9 @@ import {HistoryStore} from "./history-store.mjs";
 const catalog=Object.entries(questions).map(([id,q])=>({id,category:"Culture générale",level:q.level}));
 import {FileHistory} from "./file-history.mjs";
 const history=process.env.QP_HISTORY_FILE?new FileHistory(process.env.QP_HISTORY_FILE):new HistoryStore();
-const store=new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
-const scheduler=createScheduler({controller,store});scheduler.start();
+import {FileRooms} from "./file-rooms.mjs";
+const store=process.env.QP_ROOMS_FILE?new FileRooms(process.env.QP_ROOMS_FILE):new RoomStore(),controller=new RoomController({store,questions,catalog,history,getSettings:()=>({mode:"free",games:{quiz:true},minimumPlayers:2})});
+const scheduler=createScheduler({controller,store});for(const code of store.codes())scheduler.track(code);scheduler.start();
 const identity=identities(process.env.QP_IDENTITY_SECRET||randomUUID());
 const server=createServer(async(req,res)=>{res.setHeader("Content-Type","application/json");res.setHeader("Cache-Control","no-store");try{
  const path=new URL(req.url,"http://localhost").pathname;
