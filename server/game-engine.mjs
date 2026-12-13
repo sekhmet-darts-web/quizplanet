@@ -4,6 +4,7 @@ export function createGame({ids,questions,seconds=20,correctionSeconds=5,minPlay
  if(![10,15,20,30,45,60].includes(seconds)||![3,5,8,10,15,20].includes(correctionSeconds))throw Error("Invalid timing");
  return {ids:[...ids],seconds,correctionSeconds,minPlayers,maximumDuration,phase:"lobby",index:0,players:{},answers:{},results:{},createdAt:now};
 }
+export function join(g,uid,name){if(g.phase!=="lobby"||typeof uid!=="string"||!uid||["__proto__","constructor","prototype"].includes(uid)||typeof name!=="string"||!name.trim()||name.trim().length>30)throw Error("Join rejected");if(Object.hasOwn(g.players,uid))return g;if(Object.keys(g.players).length>=100)throw Error("Room full");return {...g,players:{...g.players,[uid]:{name:name.trim()}}};}
 export function start(g,now){if(g.phase!=="lobby"||Object.keys(g.players).length<g.minPlayers)throw Error("Cannot start");return {...g,phase:"question",startedAt:now,deadline:now+g.seconds*1000};}
 export function answer(g,uid,choice,now){if(g.phase!=="question"||now>=g.deadline||!Object.hasOwn(g.players,uid)||!Number.isInteger(choice)||choice<0||choice>3||Object.hasOwn(g.answers[g.index]||{},uid))throw Error("Answer rejected");return {...g,answers:{...g.answers,[g.index]:{...g.answers[g.index],[uid]:{choice,at:now}}}};}
 export function advance(g,questions,now){if(!["question","result"].includes(g.phase)||now<g.deadline)return g;
