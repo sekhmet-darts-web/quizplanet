@@ -19,3 +19,6 @@ Dans chaque catégorie et niveau, retirer en priorité les 20 questions actives 
 
 ## Décision du 13 décembre 2026 — remplace la cadence mensuelle
 Rotation de 50 % tous les 15 jours exactement, par catégorie et niveau, selon les apparitions des 15 jours précédents. Fenêtres consécutives de 15 jours en UTC, ancrage à la première publication effective. Maintenir le délai de six mois avant réintroduction et bloquer la publication si le stock validé est insuffisant. Les rapports mensuels peuvent rester disponibles en complément. Le calendrier automatique reste à implémenter.
+
+## Rotation adaptative
+Le taux de 50 % devient un plafond par catégorie et niveau. Une catégorie non utilisée ne subit aucune rotation. La simulation exclut également les questions sans apparition dans la période : quota = min(nombre de questions jouées, moitié du stock actif arrondie à l'entier inférieur). Cette extension préserve les questions inédites. Publication automatique toujours non implémentée.
