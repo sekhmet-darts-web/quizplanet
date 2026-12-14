@@ -1,7 +1,7 @@
 // Stable question IDs. Missing records are pending, never verified.
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
-export const reviews=Object.freeze({});
+export const reviews=Object.freeze({503:{status:"verified",source:"https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",explanation:"Le dioxyde de carbone représente environ 95 % du volume de l’atmosphère martienne.",checkedAt:"2026-12-14"}});
 export function validReview(record){
  if(!record||record.status!=="verified")return false;
  if(typeof record.explanation!=="string"||!record.explanation.trim())return false;
