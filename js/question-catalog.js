@@ -47,9 +47,11 @@ const duplicatePairs = [
   [399,459], // Scrabble : même identification par les lettres
   [180,482], // Thriller : même artiste et même titre
   [367,457], // Morse : identification par les défenses
+  [344,434], // Ljubljana et Slovénie : même association posée dans les deux sens
   [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
+  132, // Statut de Berne ambigu dans le libellé original, remplacé par 589
   269,275,289,292,294,300,447,451,
   ...duplicatePairs.map(([, variant]) => variant)
 ].sort((a,b) => a-b));

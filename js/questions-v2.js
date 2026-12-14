@@ -48,4 +48,16 @@ const expansion20={"Culture":[["Quel jeu de société met en scène le colonel M
 for(const [name,qs] of Object.entries(expansion20)){for(const [q,a,c,d] of qs){categoryIndices[name].push(bank.length);const item=[q,a,c];bank.push(item);categories[name].push(item);difficulty.push(d);}}
 const expansion21={"Sciences":[["Quel appareil permet d’observer les objets microscopiques ?",["Microscope","Télescope","Périscope","Sextant"],0,1],["Quel gaz les ballons gonflés pour flotter contiennent-ils généralement ?",["Oxygène","Hélium","Argon","Azote"],1,2],["Quel phénomène explique la déviation de la lumière entre l’air et l’eau ?",["Sublimation","Évaporation","Réfraction","Magnétisation"],2,3]],"Géographie":[["Quelle ville française est surnommée la cité phocéenne ?",["Lyon","Nice","Toulouse","Marseille"],3,1],["Quelle île méditerranéenne abrite le volcan Etna ?",["Sicile","Corse","Crète","Chypre"],0,2],["Quel détroit sépare la Sicile de la Calabre ?",["Gibraltar","Messine","Bosphore","Ormuz"],1,4]],"Cinéma":[["Quel acteur incarne le personnage de Rocky Balboa ?",["Arnold Schwarzenegger","Bruce Willis","Sylvester Stallone","Jean-Claude Van Damme"],2,1],["Dans quel film d’animation rencontre-t-on le personnage de Buzz l’Éclair pour la première fois ?",["Cars","Shrek","Monstres et Cie","Toy Story"],3,1],["Quel réalisateur a signé le film Les Sept Samouraïs ?",["Akira Kurosawa","Yasujirō Ozu","Hayao Miyazaki","Takeshi Kitano"],0,5]],"Sport":[["Quel sport se pratique avec un volant ?",["Squash","Badminton","Padel","Tennis"],1,1],["Quel agrès de gymnastique masculine est constitué de deux cercles suspendus ?",["Barres parallèles","Cheval d’arçons","Anneaux","Barre fixe"],2,2],["Quel pays est associé à la naissance du judo moderne ?",["Chine","Inde","Thaïlande","Japon"],3,3]],"Culture générale":[["Combien de minutes dure un quart d’heure ?",["15","10","20","25"],0,1],["Quel mois vient immédiatement après septembre ?",["Août","Octobre","Novembre","Décembre"],1,1],["Quel mot désigne un mot qui se lit dans les deux sens, comme radar ?",["Anagramme","Synonyme","Palindrome","Homonyme"],2,3]]};
 for(const [name,qs] of Object.entries(expansion21)){for(const [q,a,c,d] of qs){categoryIndices[name].push(bank.length);const item=[q,a,c];bank.push(item);categories[name].push(item);difficulty.push(d);}}
+// Remplacements des entrées 132 et 434. Les anciens indices restent lisibles.
+const geographyReplacements = [
+  ["Dans quelle ville siège le gouvernement fédéral suisse ?", ["Lausanne","Berne","Genève","Zurich"], 1, 2],
+  ["Sur quel lac slovène prend-on une pletna pour aller sonner la cloche aux vœux d’une île ?", ["Le lac de Bohinj","Le lac de Cerknica","Le lac de Jasna","Le lac de Bled"], 3, 4]
+];
+for (const [question, choices, correct, level] of geographyReplacements) {
+  const item = [question, choices, correct];
+  categoryIndices["Géographie"].push(bank.length);
+  categories["Géographie"].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

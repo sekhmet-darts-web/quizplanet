@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+344:{"status":"verified","source":"https://european-union.europa.eu/principles-countries-history/eu-countries/slovenia_en","explanation":"Ljubljana est la capitale de la Slovénie, entrée dans l’Union européenne le 1er mai 2004.","checkedAt":"2026-12-14"},
+589:{"status":"verified","source":"https://www.aboutswitzerland.eda.admin.ch/fr/systeme-politique","explanation":"Le Conseil fédéral se réunit au Palais fédéral à Berne. Cette ville tient lieu de capitale sans en avoir le statut juridique.","checkedAt":"2026-12-14"},
+590:{"status":"verified","source":"https://www.slovenia.info/fr/destinations/regions-touristiques/slovenie-alpine/bled","explanation":"La pletna est une embarcation à rames du lac de Bled. Une fois sur l’île, il reste 99 marches à gravir pour rejoindre l’église.","checkedAt":"2026-12-14"},
 0:{"status":"verified","source":"https://cnig.gouv.fr/IMG/pdf/liste_pays_territoires_et_villes_du_monde_fev_2025.pdf","explanation":"Lisbonne est la capitale portugaise. Porto est aussi une ville du Portugal, ce qui en fait le piège du jeu.","checkedAt":"2026-12-14"},
 4:{"status":"verified","source":"https://www.ciaaw.org/atomic-weights.htm","explanation":"Fe désigne le fer, élément 26. La lettre F seule est réservée au fluor.","checkedAt":"2026-12-14"},
 5:{"status":"verified","source":"https://cnig.gouv.fr/IMG/pdf/liste_pays_territoires_et_villes_du_monde_fev_2025.pdf","explanation":"Kyoto et Tokyo sont deux villes distinctes du Japon. Seule Tokyo en est la capitale actuelle.","checkedAt":"2026-12-14"},
