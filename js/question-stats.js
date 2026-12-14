@@ -1,11 +1,12 @@
 import {db,auth} from "./firebase-config.js";
 import {isAdmin,watchAuth} from "./auth.js";
 import {ref,get} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
-import {bank,categoryIndices,difficulty} from "./questions-v2.js";
+import {bank,difficulty} from "./questions-v2.js";
+import {activeCategoryIndices,archivedIds} from "./question-catalog.js";
 const $=id=>document.getElementById(id);
 const month=$("month"),out=$("stats"),status=$("status"),load=$("load");
 month.value=new Date().toISOString().slice(0,7);
-const categories=Object.entries(categoryIndices);
+const categories=Object.entries(activeCategoryIndices);
 function node(tag,t,parent){const n=document.createElement(tag);n.textContent=t;parent.append(n);return n;}
 let generation=0;
 watchAuth(u=>{generation++;out.replaceChildren();load.disabled=!isAdmin(u);status.textContent=isAdmin(u)?"Choisissez un mois puis affichez les statistiques.":"Connectez-vous dans Administration.";});
@@ -14,6 +15,6 @@ const start=Date.parse(month.value+"-01T00:00:00Z");const end=new Date(start);en
 const snap=await get(ref(db,"establishments/sekhmet-rochefort/rooms"));if(token!==generation||!isAdmin())return;
 const counts=new Map();let total=0,rooms=0;
 snap.forEach(s=>{const seen=new Set();for(const a of Object.values(s.val().appearances||{})){if(!Number.isInteger(a.questionId)||!bank[a.questionId]||!Number.isFinite(a.at)||a.at<since||a.at>=until||seen.has(a.questionId))continue;seen.add(a.questionId);counts.set(a.questionId,(counts.get(a.questionId)||0)+1);total++;}if(seen.size)rooms++;});
-status.textContent=rooms+" parties · "+total+" apparitions enregistrées (UTC)";
+status.textContent=rooms+" parties · "+total+" apparitions enregistrées (UTC) · "+archivedIds.length+" questions archivées, exclues de la rotation";
 for(const [name,ids] of categories){const section=node("section","",out);section.className="panel";node("h2",name,section);for(let level=1;level<=5;level++){const list=ids.filter(id=>difficulty[id]===level).sort((a,b)=>(counts.get(b)||0)-(counts.get(a)||0)||a-b);if(!list.length)continue;const details=node("details","",section);node("summary","Niveau "+level+" — "+list.length+" questions",details);const ol=node("ol","",details);const quota=Math.min(Math.floor(list.length/2),list.filter(id=>(counts.get(id)||0)>0).length);node("p","Simulation : "+quota+" question(s) à renouveler sur "+list.length,details);for(const [i,id] of list.entries()){const li=node("li",bank[id][0]+" — "+(counts.get(id)||0)+" apparition(s)",ol);node("strong",i<quota?" · Priorité de renouvellement":" · À conserver",li);}}}
 }catch(e){if(token===generation)status.textContent=e.message;}finally{if(token===generation)load.disabled=!isAdmin();}};
