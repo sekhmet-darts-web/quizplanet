@@ -1,6 +1,54 @@
 import {bank,categoryIndices,difficulty} from "./questions-v2.js";
 // Stable IDs: archived entries remain in bank for historical results.
-export const archivedIds=Object.freeze([269,275,289,292,294,300,447,451]);
+// Revue manuelle des doublons de sens : [question conservée, variante écartée].
+// Ne jamais dédupliquer sur la seule réponse : plusieurs questions peuvent la partager.
+const duplicatePairs = [
+  [262,462],
+  [313,520],
+  [26,539],
+  [153,464],
+  [153,538],
+  [61,466],
+  [63,541],
+  [575,375],
+  [37,583],
+  [565,245],
+  [272,551],
+  [319,553],
+  [320,468],
+  [277,472],
+  [279,440],
+  [279,544],
+  [280,558],
+  [381,515],
+  [382,557],
+  [88,499],
+  [588,259],
+  [75,283],
+  [75,517],
+  [166,519],
+  [281,546],
+  [444,285],
+  [83,582],
+  [234,446],
+  [390,480],
+  [90,452],
+  [90,513],
+  [93,454],
+  [93,514],
+  [531,195],
+  [244,564],
+  [423,529],
+  [96,304],
+  [249,533],
+  [305,488],
+  [567,306],
+  [307,455],
+];
+export const archivedIds = Object.freeze([
+  269,275,289,292,294,300,447,451,
+  ...duplicatePairs.map(([, variant]) => variant)
+].sort((a,b) => a-b));
 const archived=new Set(archivedIds);
 export const activeCategoryIndices=Object.fromEntries(Object.entries(categoryIndices).map(([name,ids])=>[name,ids.filter(id=>!archived.has(id))]));
 export const activeIds=Array.from(new Set(Object.values(activeCategoryIndices).flat()));
