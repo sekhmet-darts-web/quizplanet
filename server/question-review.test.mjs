@@ -14,3 +14,14 @@ const {bank:questions}=await import(bank);
 const {activeIds}=await import(catalog);
 test("all review records reference existing questions and verified records are complete",()=>{for(const [id,record] of Object.entries(reviews)){assert.ok(Number.isInteger(Number(id))&&questions[Number(id)]);assert.ok(["verified","rejected","pending"].includes(record.status));if(record.status==="verified")assert.ok(validReview(record));}});
 test("review totals cover the active catalog exactly",()=>assert.equal(Object.values(reviewSummary()).reduce((a,b)=>a+b,0),activeIds.length));
+
+
+test("reject malformed URLs and embedded credentials without losing valid references",()=>{
+  for(const source of ["https://?", "https://#", "https:///page", "https://example.org:invalid",
+    "https://user:pass@example.org", "https://example.org\\page", "https://example.org/has space"]){
+    assert.equal(validReview({...valid,source}),false,source);
+  }
+  for(const source of ["https://école.fr/article?lang=fr#section","http://example.org/a%20b"]){
+    assert.equal(validReview({...valid,source}),true,source);
+  }
+});

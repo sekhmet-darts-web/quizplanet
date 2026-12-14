@@ -63,4 +63,30 @@ export const archivedIds = Object.freeze([
 const archived=new Set(archivedIds);
 export const activeCategoryIndices=Object.fromEntries(Object.entries(categoryIndices).map(([name,ids])=>[name,ids.filter(id=>!archived.has(id))]));
 export const activeIds=Array.from(new Set(Object.values(activeCategoryIndices).flat()));
-export function rotationCandidates(ids,counts){return [1,2,3,4,5].flatMap(level=>{const group=ids.filter(id=>difficulty[id]===level);return group.filter(id=>(counts.get(id)||0)>0).sort((a,b)=>counts.get(b)-counts.get(a)||a-b).slice(0,Math.floor(group.length/2));});}
+// Le périmètre peut contenir plusieurs catégories. Ne compter chaque ID actif qu’une fois.
+const categoryFor = new Map(Object.entries(activeCategoryIndices)
+  .flatMap(([name, ids]) => ids.map(id => [id, name])));
+
+export function rotationCandidates(ids, counts) {
+  const groups = new Map();
+  for (const id of new Set(ids)) {
+    const category = categoryFor.get(id);
+    if (category === undefined) continue;
+    if (!groups.has(category)) groups.set(category, [[], [], [], [], []]);
+    groups.get(category)[difficulty[id] - 1].push(id);
+  }
+
+  const selected = [];
+  for (const category of Object.keys(activeCategoryIndices)) {
+    for (const group of groups.get(category) ?? []) {
+      const quota = Math.floor(group.length / 2);
+      const played = group.filter(id => {
+        const count = counts.get(id);
+        return Number.isSafeInteger(count) && count > 0;
+      });
+      played.sort((a,b) => counts.get(b) - counts.get(a) || a - b);
+      selected.push(...played.slice(0, quota));
+    }
+  }
+  return selected;
+}

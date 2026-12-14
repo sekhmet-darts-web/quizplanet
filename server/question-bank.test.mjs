@@ -81,3 +81,26 @@ test('Une seule question jouée ne provoque aucun remplacement supplémentaire',
     }
   }
 });
+
+
+test('Une sélection globale respecte les mêmes plafonds que dix sélections séparées', () => {
+  const counts = new Map(activeIds.map(id => [id, 1 + id % 17]));
+  const expected = Object.values(activeCategoryIndices).flatMap(ids => rotationCandidates(ids, counts));
+  const actual = rotationCandidates([...activeIds].reverse(), counts);
+  assert.equal(actual.length, expected.length);
+  assert.deepEqual(new Set(actual), new Set(expected));
+});
+
+test('Les archives et répétitions ne peuvent ni gonfler le quota ni entrer en rotation', () => {
+  const counts = new Map(bank.map((_, id) => [id, archivedIds.includes(id) ? 100 : 1]));
+  const expected = rotationCandidates(activeIds, counts);
+  const actual = rotationCandidates([...archivedIds, ...activeIds, ...activeIds, -1, "0"], counts);
+  assert.equal(actual.length, expected.length);
+  assert.deepEqual(actual, expected);
+});
+
+test('Seuls des compteurs entiers positifs et fiables attestent une apparition', () => {
+  for (const invalid of ["2", true, 0.5, Infinity, Number.MAX_SAFE_INTEGER + 1]) {
+    assert.equal(rotationCandidates(activeIds, new Map(activeIds.map(id => [id, invalid]))).length, 0);
+  }
+});

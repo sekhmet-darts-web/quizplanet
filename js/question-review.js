@@ -150,7 +150,12 @@ export const reviews=Object.freeze({
 export function validReview(record){
  if(!record||record.status!=="verified")return false;
  if(typeof record.explanation!=="string"||!record.explanation.trim())return false;
- if(typeof record.source!=="string"||!/^https?:\/\/[^\s]+$/i.test(record.source))return false;
+ const {source}=record;
+ if(typeof source!=="string"||!/^https?:\/\/[^/?#]/i.test(source)||/[\s\\\x00-\x1f\x7f]/u.test(source))return false;
+ try{
+  const url=new URL(source);
+  if(!url.hostname||url.username||url.password)return false;
+ }catch{return false;}
  if(typeof record.checkedAt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(record.checkedAt))return false;
  const date=new Date(record.checkedAt);
  return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===record.checkedAt&&date.getTime()<=Date.now();
