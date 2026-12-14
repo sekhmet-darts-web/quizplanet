@@ -1,6 +1,6 @@
 import {bank,categoryIndices,difficulty} from "./questions-v2.js";
 // Stable IDs: archived entries remain in bank for historical results.
-export const archivedIds=Object.freeze([]);
+export const archivedIds=Object.freeze([292,447,451]);
 const archived=new Set(archivedIds);
 export const activeCategoryIndices=Object.fromEntries(Object.entries(categoryIndices).map(([name,ids])=>[name,ids.filter(id=>!archived.has(id))]));
 export const activeIds=Array.from(new Set(Object.values(activeCategoryIndices).flat()));
