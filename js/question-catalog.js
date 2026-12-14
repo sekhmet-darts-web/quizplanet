@@ -27,7 +27,11 @@ const duplicatePairs = [
   [75,283],
   [75,517],
   [166,519],
-  [281,546],
+  [74,546],
+  [74,281], // Berlin et 1989
+  [102,571], // Colomb et 1492
+  [93,301], // tiramisu et mascarpone
+  [552,31], // Wimbledon et tennis
   [444,285],
   [83,582],
   [234,446],
@@ -51,6 +55,7 @@ const duplicatePairs = [
   [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
+  38,49,101,105,215, // formulations ambiguës ou révélant la réponse, audit 2026-12-14
   132, // Statut de Berne ambigu dans le libellé original, remplacé par 589
   269,275,289,292,294,300,447,451,
   ...duplicatePairs.map(([, variant]) => variant)

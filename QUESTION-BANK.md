@@ -31,3 +31,25 @@ Une question intégrée n'est pas nécessairement vérifiée. Le suivi documenta
 
 ## Contrôles à chaque publication
 Exécuter `node --test server/question-bank.test.mjs` et relever les effectifs actifs, archivés et les déficits par catégorie. Les tests structurels ne prouvent ni l’exactitude des réponses ni l’absence de doublons de sens. Ne pas confondre stock actif et stock documentaire validé. La rotation ne doit pas publier de remplacement non vérifié.
+
+## Audit éditorial du 14 décembre 2026 — lot 1
+
+Base de comparaison `b07177d5f1f531f5f4877f4b50f32db1a3c40afd`. Sélection des 100 premières questions actives en attente de vérification, triées par identifiant croissant. Le dernier identifiant examiné est 116. Pour poursuivre sans recouvrement, commencer à 117.
+
+Lecture des libellés, des quatre choix et des corrigés. Comparaison avec les autres questions actives par mots communs, réponse normalisée et recherche de correspondances croisées entre question et réponse. Les décisions restent éditoriales. Par exemple, les questions 65 et 218 ont la même réponse mais portent sur deux éditions différentes de la Coupe du monde. Les questions 3 et 606 demandent respectivement le peintre et le titre du tableau.
+
+| Ancien ID | Nouvel ID | Décision |
+| --- | --- | --- |
+| 31 | 641 | Conserver 552, qui demande de reconnaître Wimbledon grâce au sport, au gazon et à la ville. |
+| 38 | 642 | Le terme « standard » laisse une ambiguïté. La [définition du R&A](https://www.randa.org/rog/definitions) admet un tour de 18 trous ou moins. |
+| 49 | 643 | La mention « XV » donnait le nombre attendu. |
+| 215 | 644 | La valeur du panier figurait dans le nom de la ligne. |
+| 281 | 645 | Conserver 74 sur la chute du mur de Berlin. La variante historique 546 reste archivée. |
+| 571 | 646 | Conserver 102 sur Christophe Colomb et 1492. |
+| 301 | 647 | Conserver 93 sur le mascarpone dans le tiramisu. |
+| 101 | 648 | Le nom scientifique donnait le genre. Reconnaissance par la forme des feuilles. |
+| 105 | 649 | Les traités de Westphalie étant multiples, demander leur nom collectif. |
+
+Cinq retraits dans le lot et quatre hors lot lors du rapprochement avec le reste du catalogue. Les 95 questions conservées dans le lot restent en attente de vérification documentaire. À préciser lors de cette vérification, notamment les effectifs par équipe (11, 33 et 42), le format de jeu aux fléchettes (6 et 32) et la durée réglementaire du match (44).
+
+Les neuf remplacements disposent chacun d’une référence consultée, d’une explication et d’une date dans `js/question-review.js`. Les anciens résultats gardent leurs identifiants. Le nombre de questions actives par catégorie et par niveau interne est inchangé. Après contrôle, 586 actives dont 96 documentées et 490 en attente, 64 archivées. Les 100 relectures ne s’ajoutent pas au compteur des validations.

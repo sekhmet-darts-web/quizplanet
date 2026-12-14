@@ -120,4 +120,23 @@ for (const [category, question, choices, correct, level] of expansion22) {
   bank.push(item);
   difficulty.push(level);
 }
+// Remplacements éditoriaux du 14 décembre 2026. Les anciens indices restent lisibles.
+const replacements641 = [
+  ["Sport","Combien d’anneaux entrelacés composent le symbole olympique ?",["Quatre","Six","Cinq","Sept"],2,1], // remplace 31
+  ["Sport","Quel nageur français a décroché quatre médailles d’or aux Jeux de Paris 2024 ?",["Léon Marchand","Florent Manaudou","Yannick Agnel","Alain Bernard"],0,1], // remplace 38
+  ["Sport","Quel exploit Roland Garros, qui a donné son nom au stade de tennis parisien, a-t-il accompli en 1913 ?",["Gagner le Tour de France","Traverser la Manche à la nage","Escalader l’Everest","Traverser la Méditerranée en avion"],3,2], // remplace 49
+  ["Sport","Quelle forme la règle 2 de World Rugby impose-t-elle au ballon de rugby à XV ?",["Sphérique","Ovale","Cylindrique","Conique"],1,2], // remplace 215
+  ["Histoire","Dans quelle région française les Alliés ont-ils débarqué le 6 juin 1944 ?",["Bretagne","Provence","Normandie","Aquitaine"],2,1], // remplace 281
+  ["Histoire","Quel jour de juillet est associé à la prise de la Bastille ?",["Le 14","Le 4","Le 18","Le 31"],0,1], // remplace 571
+  ["Gastronomie","Dans quelle région historique française tartine-t-on traditionnellement de la cancoillotte ?",["Bretagne","Normandie","Provence","Franche-Comté"],3,2], // remplace 301
+  ["Nature","Quel arbre porte des feuilles en éventail souvent divisées en deux lobes ?",["Le mélèze","Le ginkgo","Le hêtre","Le bouleau"],1,5], // remplace 101
+  ["Histoire","Sous quel nom collectif connaît-on les traités qui ont mis fin à la guerre de Trente Ans en 1648 ?",["La paix d’Augsbourg","La paix de Nimègue","La paix de Westphalie","La paix des Pyrénées"],2,4], // remplace 105
+];
+for (const [name, question, options, correct, level] of replacements641) {
+  const item = [question, options, correct];
+  categoryIndices[name].push(bank.length);
+  categories[name].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
