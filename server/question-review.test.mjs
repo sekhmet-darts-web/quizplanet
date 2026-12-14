@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const url=s=>"data:text/javascript;base64,"+Buffer.from(s).toString("base64");
+const bank=url(await readFile(new URL("../js/questions-v2.js",import.meta.url),"utf8"));
+const catalog=url((await readFile(new URL("../js/question-catalog.js",import.meta.url),"utf8")).replace("./questions-v2.js",bank));
+const {validReview,reviewFor,reviewSummary}=await import(url((await readFile(new URL("../js/question-review.js",import.meta.url),"utf8")).replace("./questions-v2.js",bank).replace("./question-catalog.js",catalog)));
+const valid={status:"verified",source:"https://example.org/reference",explanation:"Test fixture only",checkedAt:"2020-01-01"};
+test("complete metadata passes structural validation",()=>assert.equal(validReview(valid),true));
+test("incomplete or invalid metadata is rejected",()=>{for(const patch of [{source:""},{source:"ftp://example.org"},{explanation:" "},{checkedAt:"2020-02-30"},{checkedAt:"2999-01-01"},{status:"pending"}])assert.equal(validReview({...valid,...patch}),false);});
+test("unknown IDs are rejected and unreviewed questions stay pending",()=>{assert.equal(reviewFor(-1),null);assert.equal(reviewFor(0).status,"pending");const s=reviewSummary();assert.ok(s.pending>0);assert.ok(Object.values(s).every(Number.isInteger));});
