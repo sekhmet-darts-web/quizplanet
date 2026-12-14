@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {bank, difficulty, categoryIndices} from '../js/questions-v2.js';
-import {activeIds, activeCategoryIndices, archivedIds} from '../js/question-catalog.js';
+import {rotationCandidates, activeIds, activeCategoryIndices, archivedIds} from '../js/question-catalog.js';
 
 const normalize = text => text.normalize('NFC').toLowerCase()
   .replace(/[’‘]/gu, "'").replace(/\s+/gu, ' ').trim().replace(/\s*\?$/u, '');
@@ -44,4 +44,40 @@ test('Bilan par catégorie et difficulté pour préparer le prochain lot', t => 
   }
   t.diagnostic(activeIds.length + ' actives — ' + count(activeIds).join(' / ') +
     ' et ' + archivedIds.length + ' archivées');
+});
+
+test('Rotation sans partie jouée ou sans apparition positive', () => {
+  for (const ids of Object.values(activeCategoryIndices)) {
+    assert.deepEqual(rotationCandidates(ids, new Map()), []);
+    assert.deepEqual(rotationCandidates(ids, new Map(ids.map(id => [id, 0]))), []);
+  }
+});
+
+test('Rotation plafonnée par catégorie et niveau, y compris les groupes impairs', () => {
+  for (const [name, ids] of Object.entries(activeCategoryIndices)) {
+    const counts = new Map(ids.map(id => [id, 1 + id % 7]));
+    const selected = rotationCandidates([...ids].reverse(), counts);
+    assert.equal(new Set(selected).size, selected.length, name);
+    assert.ok(selected.every(id => ids.includes(id) && !archivedIds.includes(id)), name);
+    for (const level of [1,2,3,4,5]) {
+      const group = ids.filter(id => difficulty[id] === level);
+      const picked = selected.filter(id => difficulty[id] === level);
+      assert.equal(picked.length, Math.floor(group.length / 2), name);
+      for (const other of group.filter(id => !picked.includes(id))) {
+        for (const id of picked) {
+          assert.ok(counts.get(id) > counts.get(other) ||
+            (counts.get(id) === counts.get(other) && id < other), name);
+        }
+      }
+    }
+  }
+});
+
+test('Une seule question jouée ne provoque aucun remplacement supplémentaire', () => {
+  for (const ids of Object.values(activeCategoryIndices)) {
+    for (const id of ids) {
+      const eligible = ids.some(other => other !== id && difficulty[other] === difficulty[id]);
+      assert.deepEqual(rotationCandidates(ids, new Map([[id, 3]])), eligible ? [id] : []);
+    }
+  }
 });
