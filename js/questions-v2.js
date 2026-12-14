@@ -139,4 +139,64 @@ for (const [name, question, options, correct, level] of replacements641) {
   bank.push(item);
   difficulty.push(level);
 }
+// Lot du 14 décembre 2026, identifiants 650 à 699.
+const expansion23 = [
+  ["Géographie","À Rochefort, quelle commune rejoint-on en prenant la nacelle du pont transbordeur ?",["Fouras","Soubise","Port-des-Barques","Échillais"],3,3],
+  ["Géographie","Entre quelles îles se dresse Fort Boyard ?",["Aix et Oléron","Ré et Noirmoutier","Yeu et Belle-Île","Groix et Houat"],0,2],
+  ["Géographie","À Nantes, quel grand animal mécanique emmène les visiteurs en promenade aux Machines de l’île ?",["Un rhinocéros","Un éléphant","Un hippopotame","Un mammouth"],1,1],
+  ["Géographie","Quel îlot couronné d’une abbaye se trouve dans une baie entre Bretagne et Normandie ?",["Le château d’If","Le Mont-Saint-Michel","Le fort de Brégançon","Le mont Gerbier-de-Jonc"],1,1],
+  ["Géographie","De quel siècle date la ceinture de canaux d’Amsterdam classée par l’UNESCO à l’intérieur du Singelgracht ?",["Du XIIIe siècle","Du XVe siècle","Du XVIIe siècle","Du XIXe siècle"],2,4],
+  ["Sciences","Quelle grandeur mesure-t-on en candelas ?",["L’intensité lumineuse","La fréquence","La pression","La puissance électrique"],0,4],
+  ["Sciences","Pourquoi la Lune nous présente-t-elle toujours à peu près la même face ?",["Elle ne tourne jamais sur elle-même","La Terre lui fait toujours la même ombre","Elle tourne sur elle-même en 24 heures","Sa rotation dure autant que son orbite"],3,3],
+  ["Sciences","En 2006, quel ancien membre du club des neuf planètes a été reclassé parmi les planètes naines ?",["Neptune","Saturne","Pluton","Uranus"],2,2],
+  ["Sciences","Lors d’une éclipse totale de Soleil vue depuis la Terre, quel astre joue le rôle de rideau ?",["Mars","La Lune","Vénus","Jupiter"],1,1],
+  ["Sciences","Comment s’appelle la galaxie qui abrite notre Système solaire ?",["Andromède","La galaxie du Triangle","Le Grand Nuage de Magellan","La Voie lactée"],3,1],
+  ["Sport","Quel joueur a remporté quatorze fois le simple messieurs à Roland-Garros ?",["Rafael Nadal","Roger Federer","Novak Djokovic","Björn Borg"],0,1],
+  ["Sport","Au Tour de France, quelle couleur distingue le meilleur jeune du classement général ?",["Le vert","Le rouge","Le blanc","Le bleu"],2,2],
+  ["Sport","Dans quelle ville brésilienne Ayrton Senna est-il né en 1960 ?",["Rio de Janeiro","Salvador","Brasília","São Paulo"],3,4],
+  ["Sport","Dans quelle discipline cycliste Joris Daudet a-t-il remporté l’or aux Jeux de Paris 2024 ?",["Le VTT cross-country","Le BMX racing","Le keirin","La poursuite par équipes"],1,3],
+  ["Sport","Au triple saut, un athlète prend son premier appel du pied gauche. Sur quel pied doit-il retomber au premier bond ?",["Le gauche","Le droit","Les deux ensemble","L’un ou l’autre au choix"],0,3],
+  ["Culture","Dans quelle gare londonienne Harry Potter cherche-t-il le quai 9 ¾ ?",["Paddington","Waterloo","King’s Cross","Victoria"],2,2],
+  ["Culture","À Poudlard, quel objet décide de la maison des nouveaux élèves ?",["Un miroir","Un livre","Un chapeau","Une baguette"],2,1],
+  ["Culture","Dans Harry Potter, quel vêtement permet à Dobby de retrouver sa liberté ?",["Une écharpe","Une chaussette","Une chemise","Un bonnet"],1,2],
+  ["Culture","Quel surnom d’oiseau porte Bianca Castafiore dans Tintin ?",["La Pie de Venise","La Colombe romaine","L’Alouette de Naples","Le Rossignol milanais"],3,4],
+  ["Culture","De quelle race est Milou, le compagnon de Tintin ?",["Fox-terrier à poil dur","Westie","Bichon maltais","Jack Russell"],0,3],
+  ["Culture générale","Si le mot « chien » se transforme en « niche » sans perdre une lettre, qu’a-t-on fabriqué ?",["Un palindrome","Une anagramme","Un acronyme","Un synonyme"],1,2],
+  ["Culture générale","Quel métier oblige à s’occuper de milliers d’ouvrières dans leurs ruches ?",["Apiculteur","Ostréiculteur","Pépiniériste","Viticulteur"],0,1],
+  ["Culture générale","Que traque un bibliophile dans une vente aux enchères ?",["Des pièces anciennes","Des papillons","Des montres","Des livres rares"],3,3],
+  ["Culture générale","Quel est le nom français du signe « & » ?",["Le croisillon","Le tilde","Le tréma","L’esperluette"],3,4],
+  ["Culture générale","Que range-t-on traditionnellement dans un album de philatélie ?",["Des cartes de football","Des sous-bocks","Des timbres-poste","Des étiquettes de vin"],2,3],
+  ["Histoire","Quel garde des Sceaux a défendu l’abolition de la peine de mort devant les députés français en 1981 ?",["Simone Veil","Robert Badinter","Jacques Delors","Pierre Mauroy"],1,3],
+  ["Histoire","Quelle République française est née avec la Constitution de 1958 ?",["La Cinquième","La Troisième","La Quatrième","La Deuxième"],0,2],
+  ["Histoire","En 1682, où Louis XIV installe-t-il durablement la cour et le gouvernement ?",["À Chambord","À Fontainebleau","À Versailles","Au Louvre"],2,1],
+  ["Histoire","Sur quelle île Napoléon est-il envoyé après sa première abdication en 1814 ?",["Sainte-Hélène","La Corse","La Sicile","L’île d’Elbe"],3,3],
+  ["Histoire","Combien de semaines de congés payés la loi française du 20 juin 1936 accorde-t-elle aux salariés ?",["Une","Deux","Trois","Quatre"],1,4],
+  ["Cinéma","Quel film de Bong Joon-ho a remporté l’Oscar du meilleur film en 2020 ?",["Snowpiercer","Okja","Parasite","Memories of Murder"],2,3],
+  ["Cinéma","Quelle chanson de Titanic a remporté l’Oscar de la chanson originale en 1998 ?",["My Heart Will Go On","I Will Always Love You","Take My Breath Away","Under the Sea"],0,1],
+  ["Cinéma","Quel volet du Seigneur des anneaux a raflé onze Oscars sur onze nominations en 2004 ?",["Les Deux Tours","Le Retour du roi","La Communauté de l’anneau","Un voyage inattendu"],1,2],
+  ["Cinéma","Quel acteur a remporté l’Oscar du meilleur acteur pour Oppenheimer en 2024 ?",["Robert Downey Jr.","Matt Damon","Josh Hartnett","Cillian Murphy"],3,2],
+  ["Cinéma","Quel réalisateur français a reçu l’Oscar de la meilleure réalisation pour The Artist ?",["Michel Hazanavicius","Jean-Pierre Jeunet","Luc Besson","Guillaume Canet"],0,4],
+  ["Musique","Lequel des Beatles chante la partie principale de Yellow Submarine ?",["John Lennon","Paul McCartney","Ringo Starr","George Harrison"],2,3],
+  ["Musique","Avec l’orchestre symphonique de quelle ville Metallica a-t-il enregistré S&M en 1999 ?",["Londres","San Francisco","Vienne","New York"],1,4],
+  ["Musique","Dans quel stade londonien Queen a-t-il joué pour le Live Aid en 1985 ?",["Twickenham","Stamford Bridge","Highbury","Wembley"],3,2],
+  ["Musique","Comment le groupe ABBA a-t-il trouvé son nom ?",["En inversant le nom d’une ville","En tirant des lettres au hasard","En réunissant quatre initiales","En reprenant un titre de film"],2,2],
+  ["Musique","Quel groupe a représenté l’Italie à l’Eurovision 2021 avec Zitti e buoni ?",["Måneskin","Il Volo","Marlene Kuntz","Lacuna Coil"],0,3],
+  ["Gastronomie","Quel lait utilise-t-on pour fabriquer le roquefort ?",["Du lait de chèvre","Du lait de vache","Du lait de bufflonne","Du lait de brebis"],3,1],
+  ["Gastronomie","Dans quel massif montagneux produit-on le comté AOP ?",["Le Jura","Les Vosges","Les Pyrénées","Le Massif central"],0,2],
+  ["Gastronomie","Dans une mayonnaise classique au jaune d’œuf et à la moutarde, quel liquide verse-t-on pour faire monter la sauce ?",["Du lait","De l’huile","De la bière","Du bouillon"],1,1],
+  ["Gastronomie","Quel liquide ajoute-t-on à un roux blanc pour préparer une béchamel classique ?",["Du vin blanc","Du fumet de poisson","Du lait","Du jus de tomate"],2,3],
+  ["Gastronomie","Quelle variété de prune utilise-t-on pour produire le pruneau d’Agen IGP ?",["La mirabelle de Nancy","La reine-claude dorée","La quetsche d’Alsace","La prune d’Ente"],3,4],
+  ["Nature","Chez la girafe, quel organe d’environ 46 cm lui permet de saisir les feuilles entre les épines ?",["La queue","La langue","Une corne","Une oreille"],1,2],
+  ["Nature","Chez le manchot du Cap, quel détail varie d’un individu à l’autre comme nos empreintes digitales ?",["La courbure du bec","Le contour des nageoires","Le dessin des taches sur la poitrine","Le relief des griffes"],2,4],
+  ["Nature","Chez les rongeurs, quelles dents ne s’arrêtent jamais de pousser ?",["Les incisives","Les canines","Les dents de sagesse","Les prémolaires uniquement"],0,2],
+  ["Nature","Qu’est-ce que le « faux pouce » qui aide le panda roux à saisir le bambou ?",["Une griffe repliée","Un doigt supplémentaire","Un bourrelet de peau","Un os du poignet modifié"],3,3],
+  ["Nature","Malgré ses rayures de zèbre, de quel animal l’okapi est-il un proche parent ?",["Le cheval","La girafe","L’antilope","Le rhinocéros"],1,3]
+];
+for (const [category, question, choices, correct, level] of expansion23) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
