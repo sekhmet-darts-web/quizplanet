@@ -60,4 +60,64 @@ for (const [question, choices, correct, level] of geographyReplacements) {
   bank.push(item);
   difficulty.push(level);
 }
+// Lot du 14 décembre 2026, identifiants 591 à 640.
+const expansion22 = [
+  ["Géographie","Dans quelle ville le Christ du Corcovado domine-t-il la baie de Guanabara ?",["São Paulo","Rio de Janeiro","Salvador de Bahia","Buenos Aires"],1,2],
+  ["Géographie","Dans quelle ville australienne se trouve le célèbre opéra aux toits en forme de coquilles ?",["Perth","Melbourne","Brisbane","Sydney"],3,1],
+  ["Géographie","Dans quelle nation du Royaume-Uni se dresse le cercle de pierres de Stonehenge ?",["L’Écosse","Le pays de Galles","L’Angleterre","L’Irlande du Nord"],2,2],
+  ["Géographie","Pour photographier le Taj Mahal de près, dans quelle ville faut-il descendre du train ?",["Agra","Jaipur","Mumbai","New Delhi"],0,3],
+  ["Géographie","Quelle île de New York s’appelait encore Bedloe’s Island en 1955 ?",["Ellis Island","Liberty Island","Roosevelt Island","Staten Island"],1,4],
+  ["Sciences","Quelle planète détient le record de chaleur en surface dans le Système solaire ?",["Vénus","Mercure","Mars","La Terre"],0,2],
+  ["Sciences","Que trouverait-on en traversant les grands anneaux de Saturne ?",["Des gouttes de lave","Des nuages de vapeur uniquement","Des morceaux de glace et de roche","Des cristaux de sucre"],2,1],
+  ["Sciences","Quelle planète tourne presque couchée sur le côté, comme une boule qui roule ?",["Mars","Jupiter","La Terre","Uranus"],3,3],
+  ["Sciences","Sur quelle planète du Système solaire les vents soufflent-ils le plus vite ?",["Neptune","Vénus","Saturne","Mercure"],0,3],
+  ["Sciences","Combien de temps la lumière du Soleil met-elle environ pour arriver sur Terre ?",["8 secondes","8 minutes","8 heures","8 jours"],1,2],
+  ["Sport","Quel Espagnol marque à la 115e minute contre les Pays-Bas au Mondial 2010 ?",["Xavi","David Villa","Andrés Iniesta","Fernando Torres"],2,4],
+  ["Sport","À quel footballeur associe-t-on la « main de Dieu » face à l’Angleterre en 1986 ?",["Pelé","Diego Maradona","Lionel Messi","Michel Platini"],1,3],
+  ["Sport","Qui a couru le 100 mètres en 9,58 secondes à Berlin en 2009 ?",["Carl Lewis","Tyson Gay","Asafa Powell","Usain Bolt"],3,1],
+  ["Sport","Au Tour de France, quel classement récompense le maillot vert ?",["Le classement de la montagne","Le classement des jeunes","Le classement par points","Le classement par équipes"],2,3],
+  ["Sport","Quel rituel les All Blacks exécutent-ils face à leurs adversaires avant un match ?",["Le haka","Le tango","La capoeira","Le flamenco"],0,1],
+  ["Culture","Sous quel nom connaît-on surtout le portrait de Lisa Gherardini conservé au Louvre ?",["La Dame à l’hermine","La Jeune Fille à la perle","La Belle Ferronnière","La Joconde"],3,3],
+  ["Culture","Quel artiste a réalisé la sculpture « Petite danseuse de quatorze ans » ?",["Edgar Degas","Auguste Rodin","Camille Claudel","Auguste Renoir"],0,3],
+  ["Culture","Dans Tintin, quel professeur se laisse guider par son pendule ?",["Topolino","Bergamotte","Tournesol","Sato"],2,2],
+  ["Culture","Quel château français a servi de modèle à Hergé pour Moulinsart ?",["Chambord","Cheverny","Chenonceau","Azay-le-Rideau"],1,4],
+  ["Culture","Quel animal Harry Potter reçoit-il pour ses onze ans ?",["Un rat","Un crapaud","Un chat","Une chouette"],3,1],
+  ["Culture générale","Aux échecs, quelle pièce glisse sur les diagonales sans jamais changer de couleur de case ?",["La tour","Le fou","Le cavalier","Le roi"],1,2],
+  ["Culture générale","Dans le Tetris classique, combien de petits carrés composent chaque pièce ?",["4","3","5","6"],0,3],
+  ["Culture générale","Dans quel jeu d’arcade croise-t-on les fantômes Blinky, Pinky, Inky et Clyde ?",["Donkey Kong","Space Invaders","Pac-Man","Frogger"],2,2],
+  ["Culture générale","Environ combien de configurations possède un Rubik’s Cube classique 3 × 3 ?",["43 millions","43 milliards","43 mille milliards","43 milliards de milliards"],3,5],
+  ["Culture générale","À Puissance 4, quel alignement gagne en plus des lignes horizontales et verticales ?",["Un carré de quatre","Une diagonale de quatre","Un L de quatre","Un zigzag de quatre"],1,1],
+  ["Histoire","Qui pilotait le module de commande Columbia lors de la mission Apollo 11 ?",["Buzz Aldrin","Neil Armstrong","Michael Collins","Jim Lovell"],2,4],
+  ["Histoire","Quel nom de famille partageaient les deux frères qui ont fait voler le Flyer en 1903 ?",["Wright","Montgolfier","Lumière","Kellogg"],0,2],
+  ["Histoire","En quittant Southampton, quelle ville le Titanic devait-il rejoindre au terme de sa traversée inaugurale ?",["Boston","Montréal","Miami","New York"],3,1],
+  ["Histoire","Quel chercheur a inventé le World Wide Web au CERN en 1989 ?",["Bill Gates","Steve Jobs","Tim Berners-Lee","Alan Turing"],2,3],
+  ["Histoire","Qui a été le tout premier président des États-Unis sous la Constitution américaine ?",["George Washington","Abraham Lincoln","Thomas Jefferson","John Adams"],0,1],
+  ["Cinéma","Dans Ratatouille, quel animal rêve de devenir un grand chef à Paris ?",["Un hamster","Un rat","Un lapin","Un écureuil"],1,1],
+  ["Cinéma","Dans la saga Cars, quelle petite ville tient une place particulière dans le cœur de Flash McQueen ?",["Hill Valley","Springfield","Bedrock","Radiator Springs"],3,3],
+  ["Cinéma","Chez Monstres et Cie, que récolte l’usine au début du film en effrayant les enfants ?",["Des cris","Des larmes","Des cauchemars","Des dents de lait"],0,2],
+  ["Cinéma","Dans Le Monde de Nemo, quel lien unit Marin à Nemo ?",["C’est son frère","C’est son père","C’est son oncle","C’est son grand-père"],1,1],
+  ["Cinéma","Dans Là-haut, comment Carl fait-il décoller sa maison ?",["Avec deux hélicoptères","Avec une fusée","Avec des milliers de ballons","Avec une tornade"],2,1],
+  ["Musique","Quel groupe a sorti le Black Album en 1991 et joue Enter Sandman ?",["Iron Maiden","Guns N’ Roses","Megadeth","Metallica"],3,2],
+  ["Musique","Quel groupe représentait la Finlande à l’Eurovision 2006 avec Hard Rock Hallelujah ?",["Nightwish","HIM","Lordi","The Rasmus"],2,4],
+  ["Musique","Quel pays Céline Dion représentait-elle à l’Eurovision 1988 ?",["La France","La Suisse","La Belgique","Le Luxembourg"],1,3],
+  ["Musique","Quel membre de Queen a écrit We Are the Champions ?",["Freddie Mercury","Brian May","John Deacon","Roger Taylor"],0,1],
+  ["Musique","Sur quel album de Daft Punk peut-on écouter Get Lucky ?",["Discovery","Homework","Human After All","Random Access Memories"],3,2],
+  ["Gastronomie","Quelle herbe donne son parfum au Mojito classique ?",["Le basilic","La menthe","La coriandre","Le thym"],1,1],
+  ["Gastronomie","Quel spiritueux associe-t-on au triple sec et au citron vert dans une Margarita classique ?",["Le whisky","La vodka","La tequila","Le gin"],2,2],
+  ["Gastronomie","Quelle liqueur accompagne la vodka dans le Lemon Drop Martini de l’IBA ?",["Le triple sec","La crème de cassis","L’amaretto","Le limoncello"],0,3],
+  ["Gastronomie","Dans un Irish Coffee classique, quel ingrédient est ajouté froid au café chaud ?",["Le lait de coco","La glace à la vanille","Le lait concentré","La crème fraîche"],3,2],
+  ["Gastronomie","Quel vin pétillant complète l’Aperol et l’eau gazeuse dans le Spritz de l’IBA ?",["Le champagne","Le cava","Le prosecco","Le lambrusco"],2,3],
+  ["Nature","Quel végétal occupe presque tout le menu du panda géant sauvage ?",["Le bambou","Le roseau","Le trèfle","Le lierre"],0,1],
+  ["Nature","D’où vient la couleur rose du plumage des flamants ?",["Du sel des lagunes","Du soleil sur leurs plumes","De la couleur de la vase","Des pigments de leur nourriture"],3,3],
+  ["Nature","Quel animal australien est célèbre pour son régime à base de feuilles d’eucalyptus ?",["Le dingo","Le koala","L’ornithorynque","Le diable de Tasmanie"],1,1],
+  ["Nature","Quelle astuce utilise parfois la loutre de mer pour ouvrir une proie à coquille ?",["Utiliser une pierre comme enclume","L’enfouir dans du sable chaud","La faire geler","La laisser sécher au soleil"],0,3],
+  ["Nature","Quel mammifère à deux doigts mange et dort suspendu sous les branches, le dos vers le sol ?",["Le suricate","Le tatou","Le paresseux","Le capybara"],2,2]
+];
+for (const [category, question, choices, correct, level] of expansion22) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
