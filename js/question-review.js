@@ -2,9 +2,19 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({});
+export function validReview(record){
+ if(!record||record.status!=="verified")return false;
+ if(typeof record.explanation!=="string"||!record.explanation.trim())return false;
+ if(typeof record.source!=="string"||!/^https?:\/\/[^\s]+$/i.test(record.source))return false;
+ if(typeof record.checkedAt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(record.checkedAt))return false;
+ const date=new Date(record.checkedAt);
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===record.checkedAt&&date.getTime()<=Date.now();
+}
 export function reviewFor(id){
  if(!Number.isInteger(id)||!bank[id])return null;
- return reviews[id]||{status:"pending"};
+ const record=reviews[id];
+ if(record?.status==="rejected"||validReview(record))return record;
+ return {status:"pending"};
 }
 export function reviewSummary(){
  const counts={verified:0,pending:0,rejected:0};
