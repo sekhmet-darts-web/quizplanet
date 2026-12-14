@@ -76,3 +76,12 @@ Lecture des libellés, des quatre choix et des corrigés. Comparaison avec les 6
 Les 93 questions conservées du lot restent en attente documentaire. Lors de leur vérification, préciser notamment la version originale du titre musical en 179 et la portée du terme « ville » en 167. Les deux retraits hors lot sont exclus des 100 relectures.
 
 Les neuf nouvelles fiches de `js/question-review.js` renvoient aux sources consultées avec explication et date. Chaque remplacement conserve la catégorie et le niveau interne de l’ancienne question. Les 700 entrées antérieures restent disponibles pour les parties historiques. Après contrôle, 709 entrées dont 636 actives (318 faciles, 191 intermédiaires, 127 difficiles) et 73 archives. Parmi les actives, 155 vérifiées et 481 en attente. Gain net de neuf vérifications et de zéro question active.
+
+
+## Simulation serveur par période complète — 14 décembre 2026
+
+Dans `server/rotation.mjs`, appeler `completedRotationPreview(catalog, {publishedAt, now, history, store})` avec le catalogue du serveur, son historique et son registre de salles. Les deux dates sont des horodatages Unix en millisecondes. Fournir l’instant réel de la première publication. Avant quinze jours révolus, la fonction renvoie `null`.
+
+Le rapport couvre la dernière période terminée de quinze jours UTC, début inclus et fin exclue. Les champs `from` et `until` donnent les bornes. Chaque groupe de `groups` indique sa catégorie, son niveau, son effectif actif et les identifiants candidats avec leurs nombres d’apparitions. Une partie à cheval sur la borne contribue à chaque période selon l’heure de lancement de chaque question. La salle et son historique sont dédupliqués par partie et question. Les égalités sont départagées par identifiant faute de dates individuelles d’activation.
+
+L’aperçu glissant reste disponible via `rotationPreview`. La simulation dépend de la conservation des données du serveur local. Elle ne planifie aucune publication, ne modifie pas Firebase et ne vérifie pas le stock de remplacements ni le délai de six mois avant réintroduction.
