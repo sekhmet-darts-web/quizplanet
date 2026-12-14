@@ -199,4 +199,22 @@ for (const [category, question, choices, correct, level] of expansion23) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion24 = [
+  ["Gastronomie","Dans le Last Word de l’IBA, quelle liqueur partage l’affiche à parts égales avec le gin, le marasquin et le jus de citron vert ?",["La Bénédictine","La Chartreuse verte","Le Cointreau","Le pastis"],1,5],
+  ["Sciences","Quelle planète fait un tour sur elle-même en moins de dix heures, le record du Système solaire ?",["Mars","Vénus","La Terre","Jupiter"],3,3],
+  ["Gastronomie","Au comptoir, quelle crème fruitée rejoint le vin blanc sec dans le kir classique ?",["La crème de cassis","La crème de pêche","La crème de mûre","La crème de framboise"],0,1],
+  ["Gastronomie","Que pile-t-on avec l’ail avant d’ajouter le basilic dans la recette du pesto publiée par la ville de Gênes ?",["Des pistaches","Des amandes","Des pignons de pin","Des noisettes"],2,2],
+  ["Gastronomie","Quel accompagnement coréen peut-on préparer en faisant fermenter du chou chinois avec du piment ?",["Le kimchi","Le tzatziki","Le guacamole","Le houmous"],0,2],
+  ["Géographie","Quel fleuve a creusé le Grand Canyon en Arizona ?",["Le Mississippi","Le Colorado","Le Rio Grande","Le Missouri"],1,2],
+  ["Géographie","Le parc de Yellowstone s’étend sur trois États américains. Lequel abrite 96 % de sa superficie ?",["Le Montana","L’Idaho","Le Colorado","Le Wyoming"],3,5],
+  ["Sciences","Quelle planète met plus de temps à tourner une fois sur elle-même qu’à faire le tour du Soleil ?",["Mars","Neptune","Vénus","Jupiter"],2,3],
+  ["Nature","Chez le koala, où le petit poursuit-il son développement juste après sa naissance ?",["Dans un nid de feuilles","Dans la poche de sa mère","Sous l’écorce d’un arbre","Dans un terrier"],1,2]
+];
+for (const [category, question, choices, correct, level] of expansion24) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

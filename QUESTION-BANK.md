@@ -53,3 +53,26 @@ Lecture des libellés, des quatre choix et des corrigés. Comparaison avec les a
 Cinq retraits dans le lot et quatre hors lot lors du rapprochement avec le reste du catalogue. Les 95 questions conservées dans le lot restent en attente de vérification documentaire. À préciser lors de cette vérification, notamment les effectifs par équipe (11, 33 et 42), le format de jeu aux fléchettes (6 et 32) et la durée réglementaire du match (44).
 
 Les neuf remplacements disposent chacun d’une référence consultée, d’une explication et d’une date dans `js/question-review.js`. Les anciens résultats gardent leurs identifiants. Le nombre de questions actives par catégorie et par niveau interne est inchangé. Après contrôle, 586 actives dont 96 documentées et 490 en attente, 64 archivées. Les 100 relectures ne s’ajoutent pas au compteur des validations.
+
+
+## Audit éditorial du 14 décembre 2026 — lot 2
+
+Sur la base `5a84098356c542637d057c9329d400b0c4a9e3e2`, sélection des 100 premières questions actives en attente à partir de 117 inclus, par identifiant croissant. Dernier ID étudié 229. **Reprendre à 230**. Les dix catégories figurent dans ce lot de 46 faciles, 20 intermédiaires et 34 difficiles.
+
+Lecture des libellés, des quatre choix et des corrigés. Comparaison avec les 636 actives par réponses normalisées, mots communs et associations inversées. Les questions 157 et 224 portent sur deux romans de Dumas, 175 et 359 sur le réalisateur et un personnage de Pulp Fiction, 216 et 660 sur la surface et le palmarès de Roland-Garros. Ces questions restent distinctes.
+
+| ID archivé | Remplacement | Motif |
+| --- | --- | --- |
+| 124 | 700 | Le libellé donnait « tomatillo ». Nouvelle question sur le Last Word. |
+| 140 | 701 | Conserver 465, plus précis sur les trois lois de Kepler. |
+| 188 | 702 | La proximité entre prune et pruneau rendait le choix presque automatique. Remplacement par le kir. |
+| 190 | 703 | Éviter de désigner les pignons comme des noix. Ancrer la question dans la recette de Gênes. |
+| 191 | 704 | Éviter la désignation imprécise d’un pays par « Corée ». Identifier le kimchi à partir de sa préparation. |
+| 205 | 705 | Même association Lisbonne–Tage que 536 en sens inverse. |
+| 208 | 706 | Forme anglaise « Sunda » dans un quiz en français. Remplacement par Yellowstone. |
+| 492 | 707 | Hors lot. L’unité de fréquence et son éponyme se recoupent avec 139. |
+| 534 | 708 | Hors lot. La coccinelle reproduit le décompte des pattes de l’insecte adulte en 125. |
+
+Les 93 questions conservées du lot restent en attente documentaire. Lors de leur vérification, préciser notamment la version originale du titre musical en 179 et la portée du terme « ville » en 167. Les deux retraits hors lot sont exclus des 100 relectures.
+
+Les neuf nouvelles fiches de `js/question-review.js` renvoient aux sources consultées avec explication et date. Chaque remplacement conserve la catégorie et le niveau interne de l’ancienne question. Les 700 entrées antérieures restent disponibles pour les parties historiques. Après contrôle, 709 entrées dont 636 actives (318 faciles, 191 intermédiaires, 127 difficiles) et 73 archives. Parmi les actives, 155 vérifiées et 481 en attente. Gain net de neuf vérifications et de zéro question active.

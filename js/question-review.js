@@ -2,6 +2,15 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+700:{"status":"verified","source":"https://iba-world.com/iba-cocktail/last-word/","explanation":"La recette de l’International Bartenders Association prévoit quatre doses identiques de 22,5 ml, dont une de Chartreuse verte.","checkedAt":"2026-12-14"},
+701:{"status":"verified","source":"https://science.nasa.gov/jupiter/jupiter-facts/","explanation":"Jupiter tourne sur elle-même en 9,9 heures environ. Pour boucler son orbite autour du Soleil, elle prend près de douze années terrestres.","checkedAt":"2026-12-14"},
+702:{"status":"verified","source":"https://iba-world.com/iba-cocktail/kir/","explanation":"La recette du kir de l’International Bartenders Association associe une dose de crème de cassis à neuf doses de vin blanc sec.","checkedAt":"2026-12-14"},
+703:{"status":"verified","source":"https://www.visitgenoa.it/it/pesto-alla-genovese","explanation":"Les pignons, appelés pinoli en italien, passent au mortier après l’ail et avant les feuilles de basilic.","checkedAt":"2026-12-14"},
+704:{"status":"verified","source":"https://www.bbcgoodfood.com/recipes/quick-kimchi","explanation":"Dans cette version du kimchi, le chou chinois est salé, rincé puis mélangé aux légumes et à un assaisonnement pimenté avant la fermentation.","checkedAt":"2026-12-14"},
+705:{"status":"verified","source":"https://www.nps.gov/grca/learn/nature/geologicformations.htm","explanation":"En entaillant les roches du plateau du Colorado, le fleuve a mis à nu une succession de couches géologiques.","checkedAt":"2026-12-14"},
+706:{"status":"verified","source":"https://www.nps.gov/yell/planyourvisit/parkfacts.htm","explanation":"Le Wyoming accueille 96 % du parc, le Montana 3 % et l’Idaho 1 %.","checkedAt":"2026-12-14"},
+707:{"status":"verified","source":"https://science.nasa.gov/venus/venus-facts/","explanation":"Vénus effectue une rotation en environ 243 jours terrestres et parcourt son orbite en seulement 225 jours terrestres.","checkedAt":"2026-12-14"},
+708:{"status":"verified","source":"https://animals.sandiegozoo.org/animals/koala","explanation":"Le nouveau-né grimpe jusqu’à la poche maternelle et s’y accroche à une mamelle. Le koala est un marsupial.","checkedAt":"2026-12-14"},
 650:{"status":"verified","source":"https://www.rochefort-ocean.com/organiser/activites/visiter-les-sites-de-rochefort-ocean/pont-transbordeur-111299","explanation":"La nacelle suspendue transporte piétons et cyclistes entre Rochefort et Échillais.","checkedAt":"2026-12-14"},
 651:{"status":"verified","source":"https://www.ile-oleron-marennes.com/explorer/l-amour-des-vieilles-pierres/fort-boyard","explanation":"Le fort, à mi-chemin d’Aix et d’Oléron, devait protéger la rade d’Aix et l’arsenal de Rochefort.","checkedAt":"2026-12-14"},
 652:{"status":"verified","source":"https://www.levoyageanantes.fr/activites/le-grand-elephant-des-machines-de-lile/","explanation":"Le Grand Éléphant emmène les visiteurs en promenade sur l’île de Nantes.","checkedAt":"2026-12-14"},

@@ -3,6 +3,10 @@ import {bank,categoryIndices,difficulty} from "./questions-v2.js";
 // Revue manuelle des doublons de sens : [question conservée, variante écartée].
 // Ne jamais dédupliquer sur la seule réponse : plusieurs questions peuvent la partager.
 const duplicatePairs = [
+  [465,140], // Kepler et les lois du mouvement planétaire
+  [536,205], // Lisbonne et le Tage dans les deux sens
+  [139,492], // fréquence et hertz
+  [125,534], // six pattes de l’insecte adulte, coccinelle incluse
   [262,462],
   [313,520],
   [26,539],
@@ -55,6 +59,7 @@ const duplicatePairs = [
   [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
+  124,188,190,191,208, // audit éditorial du 14 décembre, lot 2
   38,49,101,105,215, // formulations ambiguës ou révélant la réponse, audit 2026-12-14
   132, // Statut de Berne ambigu dans le libellé original, remplacé par 589
   269,275,289,292,294,300,447,451,
