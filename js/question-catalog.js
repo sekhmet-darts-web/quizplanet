@@ -44,6 +44,10 @@ const duplicatePairs = [
   [305,488],
   [567,306],
   [307,455],
+  [399,459], // Scrabble : même identification par les lettres
+  [180,482], // Thriller : même artiste et même titre
+  [367,457], // Morse : identification par les défenses
+  [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
   269,275,289,292,294,300,447,451,
