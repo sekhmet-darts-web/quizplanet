@@ -85,3 +85,14 @@ Dans `server/rotation.mjs`, appeler `completedRotationPreview(catalog, {publishe
 Le rapport couvre la dernière période terminée de quinze jours UTC, début inclus et fin exclue. Les champs `from` et `until` donnent les bornes. Chaque groupe de `groups` indique sa catégorie, son niveau, son effectif actif et les identifiants candidats avec leurs nombres d’apparitions. Une partie à cheval sur la borne contribue à chaque période selon l’heure de lancement de chaque question. La salle et son historique sont dédupliqués par partie et question. Les égalités sont départagées par identifiant faute de dates individuelles d’activation.
 
 L’aperçu glissant reste disponible via `rotationPreview`. La simulation dépend de la conservation des données du serveur local. Elle ne planifie aucune publication, ne modifie pas Firebase et ne vérifie pas le stock de remplacements ni le délai de six mois avant réintroduction.
+
+
+## Contrôle des remplacements — 15 décembre 2026
+
+Le serveur peut contrôler une simulation avec `planRotation(catalog, reserve, context)` dans `server/rotation-plan.mjs`. Le contexte est celui de `completedRotationPreview`. Le catalogue complet doit contenir l’identifiant, la catégorie et le niveau interne de chaque question. La réserve est une liste ordonnée d’identifiants sélectionnés explicitement par la rédaction. Ne jamais y verser automatiquement les archives de doublons et de questions ambiguës.
+
+Chaque entrée de remplacement doit porter `archived: true`, sa propre fiche `review` conforme à `validReview` et un champ `withdrawnAt`. Réserver la valeur explicite `null` aux inédites. Pour une ancienne question, renseigner l’instant du dernier retrait en millisecondes Unix. Une date manquante exclut la question. Le calcul retient six mois calendaires UTC à la même heure, avec report au dernier jour du mois cible si nécessaire.
+
+Avant la première échéance, le résultat est `null`. Ensuite, `empty` indique une absence de candidates, `blocked` fournit les manques par catégorie et niveau dans `shortages` sans proposer de changements partiels, et `ready` fournit les couples de remplacement dans `changes`. Les identifiants en double déclenchent une erreur.
+
+Ce contrôle ne publie rien. La rédaction reste responsable des sources et des doublons de sens. La simulation ne persiste pas les dates de retrait et ne déclenche aucune écriture dans Firebase.
