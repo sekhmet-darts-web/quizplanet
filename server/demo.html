@@ -1,15 +1,66 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizPlanet autonome — test local</title><style>body{font:18px system-ui;background:#171728;color:white;max-width:650px;margin:auto;padding:20px}button,input{font:inherit;padding:12px;margin:6px;border-radius:8px}button{cursor:pointer}#game button{display:block;width:95%}</style><h1>QuizPlanet autonome</h1><p>Démo locale, sans lots ni comptes réels.</p><input id="name" placeholder="Pseudo" maxlength="30"><input id="code" placeholder="Code à 6 chiffres" maxlength="6"><div><label>Catégorie <select id="category"><option value="">Toutes</option></select></label><label>Questions <select id="count"><option>5</option><option selected>10</option><option>20</option></select></label><label>Temps <select id="seconds"><option>10</option><option selected>20</option><option>30</option></select></label><label><input id="progressive" type="checkbox" checked> Difficulté progressive</label></div><button id="create">Créer</button><button id="join">Rejoindre</button><select id="period"><option value="week">Semaine</option><option value="month">Mois</option><option value="year">Année</option></select><button id="champ">Championnat</button><section id="leaders"></section><p id="status"></p><section id="game"></section><script type="module">
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizPlanet autonome — test local</title><style>body{font:18px system-ui;background:#171728;color:white;max-width:650px;margin:auto;padding:20px}button,input{font:inherit;padding:12px;margin:6px;border-radius:8px}button{cursor:pointer}#game button{display:block;width:95%}</style><h1>QuizPlanet autonome</h1><p>Démo locale, sans lots ni comptes réels.</p><input id="name" placeholder="Pseudo" maxlength="30"><input id="code" placeholder="Code à 6 chiffres" maxlength="6"><div><label>Catégorie <select id="category"><option value="">Toutes</option></select></label><label>Questions <select id="count"><option>5</option><option selected>10</option><option>20</option></select></label><label>Temps <select id="seconds"><option>10</option><option selected>20</option><option>30</option></select></label><label><input id="progressive" type="checkbox" checked> Difficulté progressive</label></div><button id="create">Créer</button><button id="join">Rejoindre</button><select id="period"><option value="week">Semaine</option><option value="month">Mois</option><option value="year">Année</option></select><button id="champ">Championnat</button><section id="leaders"></section><p id="status" role="status"></p><button id="retry" hidden>Réessayer maintenant</button><section id="game"></section><script type="module">
 const $=id=>document.getElementById(id);let token=localStorage.getItem("qp-demo-token"),code,state,busy=false;const invited=new URLSearchParams(location.search).get("room");if(/^\d{6}$/.test(invited||""))$("code").value=invited;
-async function api(path,body){const r=await fetch(path,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error);return data;}
-async function identity(){if(token){try{await api("/identity");return;}catch{token=null;}}token=(await api("/identity",{})).token;localStorage.setItem("qp-demo-token",token);}
+async function api(path,body){const r=await fetch(path,{signal:AbortSignal.timeout(8000),method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Object.assign(Error(data.error),{status:r.status});return data;}
+async function identity(){if(token){try{await api("/identity");return;}catch(e){if(e.status!==401)throw e;token=null;}}token=(await api("/identity",{})).token;localStorage.setItem("qp-demo-token",token);}
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;$("game").append(n);return n;}
 function btn(text,fn){node("button",text).onclick=()=>run(fn);}
 function render(){const s=state;if(!s)return;$("game").replaceChildren();node("h2","Salle "+code);if(s.phase==="lobby"){const link=new URL(location.href);link.searchParams.set("room",code);const a=node("a","Lien pour rejoindre la partie");a.href=link.href;a.style.color="#a8d8ff";btn("Partager la partie",async()=>{if(navigator.share)await navigator.share({title:"QuizPlanet",url:link.href});else await navigator.clipboard.writeText(link.href);});}node("p",Object.values(s.players).map(p=>p.name).join(" · "));if(s.phase==="lobby"&&s.isOwner)btn("Démarrer",()=>act({type:"start"}));if(s.phase==="question"){node("h2",s.question.text);node("p",Math.max(0,Math.ceil((s.deadline-Date.now())/1000))+" s");s.question.options.forEach((v,i)=>{if(s.myAnswer===null)btn(v,()=>act({type:"answer",choice:i}));else node("p",v+(s.myAnswer===i?" ✓":""));});}if(s.phase==="result")node("h2","Bonne réponse : "+s.question.options[s.results[s.index].correct]);if(s.phase==="finished")node("h2","Classement final");if(s.phase==="result"||s.phase==="finished")s.ranking.forEach(p=>node("p",p.name+" — "+p.score+" pts"));}
-async function run(fn){if(busy)return;busy=true;try{await fn();$("status").textContent="";render();}catch(e){$("status").textContent=e.message;}finally{busy=false;}}
+let recovering=false,configured=false,creationEnabled=false;
+function transient(e){return !e.status||e.status>=500||e.status===408||e.status===429;}
+async function run(fn){if(busy||recovering)return;busy=true;try{await fn();$("status").textContent="";render();}catch(e){$("status").textContent=e.message;}finally{busy=false;}}
 async function act(body){state=await api("/rooms/"+code,body);}
 $("create").onclick=()=>run(async()=>{await identity();const r=await api("/rooms",{name:$("name").value,category:$("category").value||undefined,count:Number($("count").value),seconds:Number($("seconds").value),progressive:$("progressive").checked});code=r.code;state=r.state;sessionStorage.setItem("qp-room",code);});
 $("join").onclick=()=>run(async()=>{await identity();const c=$("code").value;const s=await api("/rooms/"+c,{type:"join",name:$("name").value});code=c;state=s;sessionStorage.setItem("qp-room",code);});
 $("champ").onclick=()=>run(async()=>{await identity();const rows=await api("/championship?period="+$("period").value);$("leaders").replaceChildren();for(const p of rows){const n=document.createElement("p");n.textContent=p.rank+". "+p.name+" — "+p.score+" pts ("+p.games+" parties)";$("leaders").append(n);}if(!rows.length)$("leaders").textContent="Aucun résultat pour cette période.";});
-run(async()=>{await identity();const config=await api("/config");for(const c of config.categories){const o=document.createElement("option");o.value=c.name;o.textContent=c.name+" ("+c.count+")";$("category").append(o);}$("create").disabled=!config.enabled;const previous=sessionStorage.getItem("qp-room");if(!invited&&previous){try{state=await api("/rooms/"+previous);code=previous;}catch{sessionStorage.removeItem("qp-room");}}});
-setInterval(()=>{if(code&&!busy)run(async()=>{state=await api("/rooms/"+code);});},1000);
+const previous=sessionStorage.getItem("qp-room");
+if(/^\d{6}$/.test(previous)&&(!invited||invited===previous))code=previous;
+
+async function syncRoom(){
+  if(busy)return;
+  busy=true;
+  try{
+    if(!configured){
+      await identity();
+      const config=await api("/config");
+      for(const c of config.categories){
+        const o=document.createElement("option");
+        o.value=c.name;
+        o.textContent=c.name+" ("+c.count+")";
+        $("category").append(o);
+      }
+      creationEnabled=config.enabled;
+      configured=true;
+    }
+    if(code){
+      state=await api("/rooms/"+code);
+      render();
+    }
+    $("status").textContent="";
+    recovering=false;
+  }catch(e){
+    recovering=transient(e);
+    if(configured&&code&&(e.status===404||e.status===410||e.message==="Room not found")){
+      sessionStorage.removeItem("qp-room");
+      code=undefined;
+      state=undefined;
+      recovering=false;
+      $("game").replaceChildren();
+    }
+    $("status").textContent=recovering?"Connexion interrompue. Nouvelle tentative automatique…":e.message;
+    // Never submit an answer from a stale question or replay a POST.
+    for(const button of $("game").querySelectorAll("button"))button.disabled=true;
+  }finally{
+    $("retry").hidden=!recovering;
+    for(const id of ["create","join","champ"])$(id).disabled=recovering||(id==="create"&&!creationEnabled);
+    busy=false;
+  }
+}
+function resume(){
+  if(recovering)return syncRoom();
+}
+$("retry").onclick=resume;
+window.addEventListener("online",resume);
+syncRoom();
+setInterval(()=>{if(code&&!recovering)syncRoom();},1000);
+setInterval(resume,5000);
 </script></html>
