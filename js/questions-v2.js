@@ -32,4 +32,6 @@ const expansion12={"Géographie":[["Quelle ville est desservie par l’aéroport
 for(const [name,qs] of Object.entries(expansion12)){for(const [q,a,c,d] of qs){categoryIndices[name].push(bank.length);const item=[q,a,c];bank.push(item);categories[name].push(item);difficulty.push(d);}}
 const expansion13={"Culture":[["Quel compositeur a écrit le ballet Le Sacre du printemps ?",["Claude Debussy","Igor Stravinsky","Maurice Ravel","Erik Satie"],1,4]]};
 for(const [name,qs] of Object.entries(expansion13)){for(const [q,a,c,d] of qs){categoryIndices[name].push(bank.length);const item=[q,a,c];bank.push(item);categories[name].push(item);difficulty.push(d);}}
+const expansion14={"Cinéma":[["Quel réalisateur a signé le film Le Dîner de cons ?",["Francis Veber","Claude Berri","Patrice Leconte","Gérard Oury"],0,3],["Quel acteur incarne le professeur John Keating dans Le Cercle des poètes disparus ?",["Dustin Hoffman","Robin Williams","Tom Hanks","Kevin Kline"],1,3]],"Musique":[["Quel groupe britannique a publié l’album Brothers in Arms ?",["Queen","The Police","Dire Straits","Genesis"],2,4]]};
+for(const [name,qs] of Object.entries(expansion14)){for(const [q,a,c,d] of qs){categoryIndices[name].push(bank.length);const item=[q,a,c];bank.push(item);categories[name].push(item);difficulty.push(d);}}
 export {bank,categories,categoryIndices,difficulty};
