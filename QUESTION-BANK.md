@@ -25,3 +25,6 @@ Le taux de 50 % devient un plafond par catégorie et niveau. Une catégorie non 
 
 ## Répartition validée des difficultés
 Pour chaque catégorie de 200 questions : 100 faciles (niveaux internes 1–2, 100 points), 60 intermédiaires (niveau 3, 200 points), 40 difficiles (niveaux 4–5, 300 points). Objectif global sur dix catégories : 1000/600/400. Les nouvelles questions comblent prioritairement les déficits de chaque catégorie et difficulté. Les remplacements tous les 15 jours conservent la difficulté et respectent le plafond de rotation déjà défini. Les questions difficiles doivent rester accessibles à un public de bar, sans spécialisation excessive.
+
+## Suivi documentaire
+Une question intégrée n'est pas nécessairement vérifiée. Le suivi documentaire doit être indexé par identifiant stable et contenir une source précise, une explication, la date de consultation et un statut de validation. Une référence non consultée ne vaut pas validation. Les questions ambiguës ou redondantes sont archivées sans réutiliser leurs identifiants ; les remplacements sont ajoutés en fin de catalogue. État de référence : 508 entrées historiques, 8 archivées, 500 actives (247 faciles, 152 intermédiaires, 101 difficiles). Ce bilan quantitatif ne constitue pas une certification documentaire.
