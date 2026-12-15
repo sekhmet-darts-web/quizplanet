@@ -1,36 +1,69 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-egypt="true">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>À table · QuizPlanet</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 100% 0,#452248,transparent 58%),#120f20;color:#fff7e6;font:1rem/1.45 system-ui,sans-serif;min-height:100svh}
-main{width:min(100%,560px);margin:auto;padding:28px 18px 48px}
-header,small{font-size:.8rem;color:#91efca;letter-spacing:.1em;font-weight:800}
-h1{font:italic 700 clamp(2.4rem,10vw,3.2rem)/1 Georgia,serif;margin:20px 0}
-p,span{color:#d9cce6}
-nav{display:grid;gap:10px;margin:20px 0}
-a{display:grid;grid-template-columns:1fr auto;background:#282037;color:inherit;padding:15px 18px;border:1px solid #55435e;border-radius:18px;text-decoration:none;font-weight:750;font-size:1.13rem}
-a::after{content:'→';grid-area:1/2/3/3;align-self:center;color:#ffbc69}
-a span{display:block;font-size:.92rem;font-weight:400;grid-area:2/1/3/2}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #91efca}
-button,input{width:100%;margin:6px 0;padding:13px;border:1px solid #807290;border-radius:14px;font:inherit;background:#171224;color:inherit}
-button,summary{cursor:pointer;color:#ffbc69}
-</style>
+<title>Les jeux du bar · QuizPlanet</title>
+<link rel="stylesheet" href="/venue.css">
+<!--palette-->
 <main>
-<header>QUIZPLANET · JEUX D’AMBIANCE</header>
+<div id="catalog">
+<header class="brand">
+<svg class="sun" viewBox="0 0 320 68" fill="none" stroke="currentColor" aria-hidden="true">
+<defs><g id="wing">
+<path d="M136 27C99 27 43 2 4 7Q14 21 29 22L20 23Q31 34 47 34L38 35Q51 46 70 46L61 48Q95 62 138 43" stroke-width="2"/>
+<path d="M14 12C49 11 94 32 134 32L133 38C85 37 31 16 14 12Z" fill="var(--jade)" stroke="none"/>
+<path d="M28 22Q84 39 134 41M46 34Q90 46 128 45M69 46L111 49M42 25l-8 5m22-1-8 5m23-1-12 9m26-6-14 10m28-8-17 13m31-11-18 13m30-13-15 12" stroke-width="1.5"/>
+</g></defs>
+<use href="#wing"/><use href="#wing" transform="translate(320 0) scale(-1 1)"/>
+<circle cx="160" cy="31" r="23" stroke-width="2"/><circle cx="160" cy="31" r="18" fill="currentColor"/>
+<path d="M151 55l9 10 9-10-9 4z" fill="var(--jade)" stroke="none"/>
+</svg>
+<span data-venue>Sekhmet</span>
+<span data-city>Rochefort</span>
+</header>
 <h1>On joue à quoi ?</h1>
-<p>Chacun sur son téléphone, avec ou sans télé. Choisis un jeu puis crée une table ou saisis le code à six chiffres de tes amis.</p>
-<nav aria-label="Choisir un jeu">
-<a href="/ambiance.html?game=a-cote">Complètement à côté<span>Complète la phrase qui fera rire la table.</span></a>
-<a href="/ambiance.html?game=grand-bluff">Le Grand Bluff<span>Anecdote vécue ou bluff monumental ?</span></a>
-<a href="/comptoir.html">Les Infiltrés du Comptoir<span>Démasque l’inconnu dès 4 joueurs.</span></a>
-<a href="/ambiance.html?game=qui-de-nous">Qui de nous ?<span>Désigne la personne qui colle au portrait.</span></a>
-<a href="/ambiance.html?game=dilemme">Le Dilemme<span>Choisis ton camp et devine la majorité.</span></a>
-<a href="/ambiance.html?game=red-flag">Red Flag<span>Un charme fou et un gros défaut. Ça passe ?</span></a>
+<p class="intro">Touche un titre pour découvrir le jeu.</p>
+<nav aria-label="Les jeux du bar">
+<details class="game" name="games" data-game="a-cote">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M4 13 7 3l14 4-2 6M10 10l17-4 5 21-17 4z M17 17l3-1-1 5m5-6 3-1-1 5"/></svg>
+<span><b>Complètement à côté</b><small>Humour · 3 à 10 joueurs</small></span></summary>
+<div class="about"><strong>5 manches</strong><p>Complète une phrase avec une carte de ta main. La table vote pour la réplique la plus drôle. Chaque voix te rapporte un point.</p>
+<a href="/ambiance.html?game=a-cote" aria-label="Jouer à Complètement à côté">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
+<details class="game" name="games" data-game="grand-bluff">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 9Q11 7 18 12Q25 7 33 9L30 22Q27 30 18 22Q9 30 6 22Z M9 15Q14 14 16 19Q10 20 9 15Z M27 15Q22 14 20 19Q26 20 27 15Z"/></svg>
+<span><b>Le Grand Bluff</b><small>Bluff · 3 à 10 joueurs</small></span></summary>
+<div class="about"><strong>1 récit par joueur</strong><p>Raconte une anecdote vraie ou inventée. Les autres doivent trancher. Tu marques un point par personne piégée, eux un point par bonne réponse.</p>
+<a href="/ambiance.html?game=grand-bluff" aria-label="Jouer à Le Grand Bluff">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
+<details class="game" name="games" data-game="comptoir">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 16Q17 2 33 16Q18 30 3 16Z M12 16a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M24 22Q29 23 32 28 M15 23v6l-4 3 M18 14v4"/></svg>
+<span><b>Les Infiltrés du Comptoir</b><small>Déduction · Dès 4 joueurs</small></span></summary>
+<div class="about"><strong>30 s par indice</strong><p>Les Piliers partagent un mot, le Client bourré en reçoit un autre et l’Inconnu improvise sans mot. Écoute les indices, puis vote en secret pour démasquer un intrus.</p>
+<a href="/comptoir.html" aria-label="Jouer à Les Infiltrés du Comptoir">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
+<details class="game" name="games" data-game="qui-de-nous">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M12 17a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M8 31q1-8 10-8t10 8 M8 12a5 5 0 1 0 0 10Q3 23 2 28 M28 12a5 5 0 1 1 0 10Q33 23 34 28 M15 5h6"/></svg>
+<span><b>Qui de nous ?</b><small>Entre amis · 3 à 10 joueurs</small></span></summary>
+<div class="about"><strong>5 manches</strong><p>Qui chercherait son téléphone avec la lampe de son téléphone ? Désigne une autre personne à table. Celle qui reçoit le plus de voix gagne.</p>
+<a href="/ambiance.html?game=qui-de-nous" aria-label="Jouer à Qui de nous ?">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
+<details class="game" name="games" data-game="dilemme">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M18 5v25m-7 0h14 M4 11l28-4 M8 11 2 23h12L8 11 M28 8l-6 12h12L28 8 M2 23q6 8 12 0 M22 20q6 8 12 0"/></svg>
+<span><b>Le Dilemme</b><small>Pronostic · 3 à 10 joueurs</small></span></summary>
+<div class="about"><strong>5 manches</strong><p>Tu préfères vivre au-dessus d’une école de claquettes ou à côté d’un perroquet qui imite ton réveil ? Choisis ton camp, puis devine la majorité pour marquer un point.</p>
+<a href="/ambiance.html?game=dilemme" aria-label="Jouer à Le Dilemme">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
+<details class="game" name="games" data-game="red-flag">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M7 32V5m0 3c8-9 14 7 24-1l-4 8 4 6c-10 8-16-8-24 1 M4 32h6"/></svg>
+<span><b>Red Flag</b><small>Débat · 3 à 10 joueurs</small></span></summary>
+<div class="about"><strong>5 portraits</strong><p>Cette personne danse divinement, mais coupe ses spaghettis aux ciseaux. Ça passe ou ça casse ? Vote en secret et découvre le verdict de la table. Pas de classement.</p>
+<a href="/ambiance.html?game=red-flag" aria-label="Jouer à Red Flag">Jouer <span aria-hidden="true">→</span></a></div>
+</details>
 </nav>
+</div>
+<div class="access">
 <small>ACCÈS À LA TABLE</small>
 <p>Connecte-toi au Wi-Fi du bar. Si le propriétaire a créé la table, son invitation fonctionne aussi à distance.</p>
 <p id="status" role="status">Vérification de la connexion…</p>
@@ -41,6 +74,7 @@ button,summary{cursor:pointer;color:#ffbc69}
 <label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
 <button name="submitButton">Se connecter</button>
 </form></details>
+</div>
 </main>
 <script type="module">import {menu} from '/js/bar-auth.mjs'; menu();</script>
 </html>

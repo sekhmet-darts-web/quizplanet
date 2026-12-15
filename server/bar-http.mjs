@@ -1,10 +1,11 @@
+import {themeRenderer} from './bar-theme.mjs';
 import {readFile} from 'node:fs/promises';
 import {comptoirHttp} from './comptoir-http.mjs';
 import {partyHttp} from './party-http.mjs';
 import {RoomStore} from './room-store.mjs';
 
 const assets=new Set([
-  '/bar.html','/comptoir.html','/ambiance.html',
+  '/venue.css','/bar.html','/comptoir.html','/ambiance.html',
   '/js/bar-auth.mjs','/js/ambiance.mjs','/js/ambiance-nouveaux.mjs','/js/comptoir-mobile.mjs'
 ]);
 
@@ -18,11 +19,12 @@ function webConfig(config){
 
 // One instance per venue, direct peer connection. The default room stores
 // are process-local and do not survive a restart.
-export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new RoomStore(),firebaseConfig}){
+export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new RoomStore(),firebaseConfig,venueTheme}){
   if(typeof access?.venueId!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(access.venueId))
     throw Error('Établissement invalide');
   const menu='/bar/'+access.venueId;
   const config=webConfig(firebaseConfig);
+  const render=themeRenderer(venueTheme);
   const party=partyHttp({adminAuth,access,wifiIPs});
   const comptoir=comptoirHttp({adminAuth,access,wifiIPs,publicOrigin,store});
   return async function handle(req,res){
@@ -45,7 +47,8 @@ export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new Room
       }
       if(file==='/api/client-config')return send(config?200:503,config??'{}','application/json');
       const data=await readFile(new URL('..'+file,import.meta.url));
-      send(200,data,file.endsWith('.html')?'text/html':'text/javascript');
+      if(file.endsWith('.html'))return send(200,render(data.toString('utf8')),'text/html');
+      send(200,data,file.endsWith('.css')?'text/css':'text/javascript');
     }catch{
       if(res.headersSent)res.destroy();
       else send(500);
