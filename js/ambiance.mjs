@@ -42,6 +42,7 @@ export function renderGame(v,add,button,send,renderNew){
     if(phase==='story'){
       if(!mine)add('p','Une anecdote se prépare…');
       else{
+        if(v.inspiration)add('p','Besoin d’une idée ? '+v.inspiration);
         const label=add('label','Ton anecdote · 280 caractères maximum');
         const field=add('textarea','',label);
         field.maxLength=280;

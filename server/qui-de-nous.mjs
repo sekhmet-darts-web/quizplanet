@@ -1,6 +1,12 @@
 import {randomInt} from 'node:crypto';
 
 export const questions=Object.freeze([
+  'Qui de nous annoncerait « je suis devant » depuis la terrasse du mauvais bar ?',
+  'Qui de nous demanderait la revanche au baby-foot après avoir juré que le score ne comptait pas ?',
+  'Qui de nous retrouverait le titre du tube oublié en faisant « na na na » à la table voisine ?',
+  'Qui de nous arriverait à caler la table avec sa carte de fidélité de 2008 ?',
+  'Qui de nous dirait « je reviens » et finirait à la batterie avec le groupe ?',
+  'Qui de nous ferait trois fois le tour du bar pour dire au revoir à tout le monde ?',
   'Qui de nous donnerait un prénom à la dernière frite de la planche ?',
   'Qui de nous réussirait à lancer une ola à une table de trois ?',
   'Qui de nous improviserait un solo de guitare avec une baguette de pain ?',

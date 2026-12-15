@@ -1,7 +1,13 @@
 import {randomInt} from 'node:crypto';
 
 // All portraits are fictional. Neither the story nor the verdict uses a player's name.
-const talents = [
+export const talents = Object.freeze([
+  'retrouve le morceau que tu cherches avec seulement deux mots du refrain',
+  'sait gagner une partie de billard sans froisser la personne qui perd',
+  'tient une table de douze en haleine avec une anecdote de trois secondes',
+  'a le numéro de la seule pizzeria encore ouverte après le concert',
+  'fait des photos de groupe où personne ne ferme les yeux',
+  'sait lire sur les lèvres à l’autre bout d’un bar bondé',
   'sait réparer un baby-foot avec une pièce de deux euros',
   'se souvient du prénom de tous les chiens du quartier',
   'fait apparaître des frites dès que quelqu’un dit « j’ai un petit creux »',
@@ -22,8 +28,14 @@ const talents = [
   'fait des imitations de mouettes qui attirent les touristes',
   'trouve le bon câble dès la première fouille du tiroir',
   'fait rire toute une salle avec une seule marionnette en chaussette'
-];
-const quirks = [
+]);
+export const quirks = Object.freeze([
+  'demande à voir le ralenti après chaque but au baby-foot',
+  'met une alarme pour retourner son dessous de verre toutes les dix minutes',
+  'fait payer le vestiaire chez soi',
+  'réserve une place en terrasse pour son sac banane',
+  'donne une note sur dix à chaque poignée de main',
+  'exige un rappel après avoir chanté « Joyeux anniversaire »',
   'applaudit à chaque ouverture du frigo',
   'commente chaque partie de fléchettes comme une finale de patinage artistique',
   'transporte son propre tabouret dans le bus',
@@ -44,7 +56,7 @@ const quirks = [
   'prend la température des olives avant de les servir',
   'annonce le prix de chaque objet comme dans un téléachat',
   'lance un compte à rebours de dix secondes avant chaque selfie'
-];
+]);
 
 function sample(items){
   const pool=items.slice();

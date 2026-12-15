@@ -2,6 +2,12 @@ import {randomInt} from 'node:crypto';
 
 // Chaque paire complète « Tu préfères… ». L’ordre des réponses est aléatoire.
 export const dilemmes=Object.freeze([
+  ['Laisser ta table choisir ton pseudo pour la soirée','Laisser le DJ choisir ta photo de profil pour une semaine'],
+  ['Gagner le tournoi de fléchettes devant une salle vide','Rater la cible sous une ovation debout'],
+  ['Passer la soirée à la table qui boite','Avoir la chaise qui grince à chaque fou rire'],
+  ['Expliquer ta coupe de cheveux de sixième sur scène','Relire ton premier blog au micro du bar'],
+  ['Devoir mimer ta commande au comptoir','Devoir dessiner le chemin du retour à tes amis'],
+  ['Partager un parapluie à six en sortant du bar','Rentrer au sec avec le parasol de la terrasse'],
   ['Commander en chantant','Payer en dansant'],
   ['Avoir une moustache de mousse permanente','Sentir la cacahuète dès que tu mens'],
   ['Entendre ton ex commenter ta partie de billard','Voir ta mère arbitrer tous tes rendez-vous'],

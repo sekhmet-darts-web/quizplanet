@@ -111,3 +111,27 @@ test('tables isolées, commandes périmées, récupération du téléphone et ex
   assert.equal(other.display().phase,'story');
   assert.equal(other.phone('private0').score,0);
 });
+
+test('dix idées privées distinctes, stables à la reconnexion, libres de toute obligation',()=>{
+  const table=Array.from({length:10},(_,i)=>({uid:'uid'+i,name:'Nom'+i}));
+  const game=grandBluff(table);
+  const seen=new Set();
+  for(const [i,{uid}] of table.entries()){
+    const round=i+1;
+    const idea=game.phone(uid).inspiration;
+    assert.ok(idea.trim());
+    assert.equal(game.phone(uid).inspiration,idea);
+    seen.add(idea);
+    assert.ok(!('inspiration' in game.display()));
+    for(const other of table)if(other.uid!==uid)
+      assert.ok(!('inspiration' in game.phone(other.uid)));
+    game.act(uid,{type:'story',story,trueStory:true,round});
+    assert.equal(game.display().story,story);
+    assert.ok(!('inspiration' in game.phone(uid)));
+    for(const other of table)if(other.uid!==uid)
+      game.act(other.uid,{type:'vote',round,guess:false});
+    if(round<table.length)game.act(table[0].uid,{type:'suite',round});
+  }
+  assert.equal(seen.size,10);
+  assert.equal(game.display().phase,'fin');
+});

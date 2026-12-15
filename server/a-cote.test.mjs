@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {aCote} from './a-cote.mjs';
 import {situations,repliques} from './a-cote-cartes.mjs';
 const players=Array.from({length:10},(_,i)=>({uid:'private-'+i,name:'Joueur '+i}));
-test('30 situations et 100 répliques distinctes',()=>{
-  for(const [list,count] of [[situations,30],[repliques,100]]){
+test('38 situations et 112 répliques distinctes',()=>{
+  for(const [list,count] of [[situations,38],[repliques,112]]){
     assert.equal(list.length,count);
     assert.equal(new Set(list.map(s=>s.trim().toLowerCase())).size,count);
-    assert.ok(list.every(s=>s.trim()&&s.split('___').length===(count===30?2:1)));
+    assert.ok(list.every(s=>s.trim()&&s.split('___').length===(list===situations?2:1)));
   }
 });
 test('tables séparées, aucune carte privée sur la TV, votes anonymes',()=>{
@@ -69,7 +69,7 @@ test('les préférences suivent les auteurs malgré le mélange, un point par vo
   group.forEach(({uid},i)=>a.act(uid,{type:'vote',round:1,index:targets[i===0?1:0]}));
   assert.deepEqual(a.display().scores,[2,1,0]);
   assert.equal(a.display().results[targets[0]].name,group[0].name);
-  assert.equal(new Set(situations.flatMap(s=>repliques.map(r=>s.replace('___',r)))).size,3000);
+  assert.equal(new Set(situations.flatMap(s=>repliques.map(r=>s.replace('___',r)))).size,situations.length*repliques.length);
 });
 
 test('hôte absent, trois choix réels et deux bulletins, reprise automatique',()=>{
