@@ -2,6 +2,8 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+85:{"status":"verified","source":"https://abbasite.com/articles/dancing-queen/","explanation":"ABBA a sorti le single en Suède le 16 août 1976. Sur la face B du disque, on trouvait « That’s Me ».","checkedAt":"2026-12-15"},
+179:{"status":"verified","source":"https://www.thebeatles.com/yesterday","explanation":"« Yesterday » figure sur l’album « Help! » des Beatles. Paul McCartney est le seul membre du groupe à jouer sur cet enregistrement.","checkedAt":"2026-12-15"},
 586:{"status":"verified","source":"https://www.larousse.fr/dictionnaires/college/quart/33050","explanation":"Un quart d’heure correspond à une heure divisée en quatre parts égales. On divise donc 60 minutes par 4, ce qui donne 15 minutes.","checkedAt":"2026-12-15"},
 341:{"status":"verified","source":"https://www.dictionnaire-academie.fr/article/A9B0128","explanation":"Quand il désigne un contrat de location, le nom « bail » prend la forme « baux » au pluriel, comme dans « des baux commerciaux ».","checkedAt":"2026-12-15"},
 273:{"status":"verified","source":"https://bowl.com/keeping-score","explanation":"Au bowling à dix quilles, un strike rapporte dix points auxquels on ajoute les points des deux lancers suivants.","checkedAt":"2026-12-15"},
