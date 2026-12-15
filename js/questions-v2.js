@@ -380,4 +380,23 @@ for (const [category, question, choices, correct, level] of expansion29) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion30 = [
+  ["Musique","Soirée années 90. Quel groupe a lancé sa carrière avec le single Wannabe en 1996 ?",["All Saints","Spice Girls","Destiny’s Child","TLC"],1,1],
+  ["Musique","Qui chante Toxic, le tube de 2004 qui transforme le comptoir en piste de danse ?",["Avril Lavigne","Christina Aguilera","Kylie Minogue","Britney Spears"],3,1],
+  ["Musique","En 1999, quel chanteur a fait danser les mariages avec sa version de Mambo No. 5 ?",["Lou Bega","Ricky Martin","Enrique Iglesias","Manu Chao"],0,2],
+  ["Culture","Dans le royaume Champignon, quel roi des Koopas crache du feu et donne du fil à retordre à Mario ?",["Wario","Donkey Kong","Bowser","Luigi"],2,1],
+  ["Culture","Tu rallumes ta Nintendo 64 pour jouer à The Legend of Zelda, Ocarina of Time. Quel héros incarnes-tu ?",["Link","Ganondorf","Sheik","Epona"],0,2],
+  ["Culture","Dernier virage sur Mario Kart 8. Quelle carapace poursuit spécialement le véhicule en tête de la course ?",["La verte","La rouge","La bleue à épines","La jaune à pois"],2,3],
+  ["Cinéma","Dans le premier Toy Story, comment s’appelle le voisin d’Andy qui démonte ses jouets pour en fabriquer des hybrides ?",["Max","Sam","Ben","Sid"],3,3],
+  ["Cinéma","Dans Les Indestructibles, quel est le prénom de la créatrice des costumes de super-héros ?",["Violette","Edna","Hélène","Mirage"],1,3],
+  ["Culture générale","Bien avant ses consoles, quel type de cartes à jouer Nintendo fabriquait-elle à Kyoto dès 1889 ?",["Des cartes de tarot","Des cartes de bridge","Des cartes hanafuda","Des cartes de belote"],2,4],
+  ["Culture générale","À temps pour les fêtes, la première PlayStation sort au Japon un 3 décembre. De quelle année s’agit-il ?",["1994","1993","1995","1996"],0,4]
+];
+for (const [category, question, choices, correct, level] of expansion30) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

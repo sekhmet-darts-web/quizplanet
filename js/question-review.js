@@ -2,6 +2,16 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+825:{"status":"verified","source":"https://www.officialcharts.com/artist/1633/Spice-Girls/","explanation":"Wannabe est le premier single des Spice Girls. Il ouvre la voie à neuf numéros un du groupe au Royaume-Uni.","checkedAt":"2026-12-16"},
+826:{"status":"verified","source":"https://www.officialcharts.com/songs/britney-spears-toxic/","explanation":"Toxic de Britney Spears entre au classement britannique des singles en mars 2004.","checkedAt":"2026-12-16"},
+827:{"status":"verified","source":"https://www.officialcharts.com/songs/lou-bega-mambo-no5/","explanation":"La version de Lou Bega entre au classement britannique en août 1999. Son titre conserve le numéro cinq du mambo.","checkedAt":"2026-12-16"},
+828:{"status":"verified","source":"https://www.nintendo.com/en-gb/Games/Explore-Games/Characters-hub/Super-Mario-Hub/Characters-2493286.html","explanation":"Bowser règne sur les Koopas. Ce rival de Mario combine force physique et souffle de feu.","checkedAt":"2026-12-16"},
+829:{"status":"verified","source":"https://www.nintendo.com/fr-fr/Jeux/Nintendo-64/The-Legend-of-Zelda-Ocarina-of-Time-269536.html","explanation":"Le joueur dirige Link à travers Hyrule. Ses voyages dans le temps doivent déjouer les plans de Ganondorf.","checkedAt":"2026-12-16"},
+830:{"status":"verified","source":"https://www.nintendo.com/eu/media/downloads/games_8/emanuals/wii_u_6/mario_kart_8/ElectronicManual_WiiU_MarioKart8_FR.pdf#page=21","explanation":"La carapace bleue à épines vise la tête de la course. La rouge, elle, poursuit un adversaire devant le lanceur.","checkedAt":"2026-12-16"},
+831:{"status":"verified","source":"https://www.pixar.com/toy-story","explanation":"Les jouets mutants que Woody et Buzz rencontrent chez Sid sont des assemblages de pièces de plusieurs jouets.","checkedAt":"2026-12-16"},
+832:{"status":"verified","source":"https://www.pixar.com/the-incredibles","explanation":"Edna Mode a bâti sa réputation en habillant les super-héros avant de présenter ses créations à Milan et à Paris.","checkedAt":"2026-12-16"},
+833:{"status":"verified","source":"https://www.nintendo.co.jp/corporate/en/history/index.html","explanation":"En 1889, Fusajiro Yamauchi commence à fabriquer et vendre des cartes japonaises hanafuda dans le quartier de Shimogyo à Kyoto.","checkedAt":"2026-12-16"},
+834:{"status":"verified","source":"https://www.playstation.com/fr-fr/playstation-history/1994-ps-one/","explanation":"La première PlayStation arrive au Japon le 3 décembre 1994. L’Europe et l’Amérique du Nord la découvrent en 1995.","checkedAt":"2026-12-16"},
 30:{"status":"verified","source":"https://passport.world.rugby/laws-of-the-game/laws-by-number/8-scoring/","explanation":"Au rugby à XV, un essai vaut cinq points. Si le buteur réussit la transformation, il ajoute deux points et porte le total à sept.","checkedAt":"2026-12-15"},
 34:{"status":"verified","source":"https://www.letour.fr/fr/la-course/enjeux-sportifs","explanation":"Le maillot jaune distingue le premier du classement général au temps. Le leader du classement par points porte le maillot vert.","checkedAt":"2026-12-15"},
 35:{"status":"verified","source":"https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf#page=25","explanation":"La première équipe qui remporte trois sets gagne le match. À deux sets partout, le cinquième se joue en quinze points avec deux points d’écart minimum.","checkedAt":"2026-12-15"},
@@ -355,6 +365,8 @@ export const reviews=Object.freeze({
 183:{status:"verified",source:"https://www.nirvana.com/releases-archive/nevermind/",explanation:"Nirvana ouvre son album Nevermind, sorti en 1991, avec Smells Like Teen Spirit. In Bloom et Come As You Are suivent sur le disque.",checkedAt:"2026-12-15"},
 330:{status:"verified",source:"https://oasisinet.com/music/wonderwall/",explanation:"Oasis a sorti Wonderwall en single le 30 octobre 1995. Quatre mois plus tôt, le groupe avait déjà joué le morceau en coulisses au festival de Glastonbury.",checkedAt:"2026-12-15"}
 });
+// Review dates are calendar days in Paris, including the hours before UTC midnight.
+const reviewDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'});
 export function validReview(record){
  if(!record||record.status!=="verified")return false;
  if(typeof record.explanation!=="string"||!record.explanation.trim())return false;
@@ -366,7 +378,7 @@ export function validReview(record){
  }catch{return false;}
  if(typeof record.checkedAt!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(record.checkedAt))return false;
  const date=new Date(record.checkedAt);
- return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===record.checkedAt&&date.getTime()<=Date.now();
+ return Number.isFinite(date.getTime())&&date.toISOString().slice(0,10)===record.checkedAt&&record.checkedAt<=reviewDay.format(Date.now());
 }
 export function reviewFor(id){
  if(!Number.isInteger(id)||!bank[id])return null;
