@@ -3,7 +3,7 @@ import {roomAccess} from './room-access.mjs';
 import {startRound,finishClue,tickRound,castVote,publicRound,playerRound} from './comptoir.mjs';
 
 // Dedicated store. The caller authenticates uid, verifies presence and enables
-// the game for this venue. Only request is untrusted. One round per room.
+// the game for this venue. Only request is untrusted.
 export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   const allows=roomAccess(access);
   const {ownerUid,venueId}=access;
@@ -14,9 +14,42 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     if(typeof name!=='string'||!name.trim()||name.trim().length>30)throw Error('Pseudo invalide');
     return {uid,name:name.trim()};
   }
+  function summary(game){
+    return {
+      roundNumber:game.roundNumber??1,
+      out:(game.out??[]).map(p=>({name:p.name,role:p.card.role})),
+      ...(game.resumeAt!=null?{resumeAt:game.resumeAt}:{}),
+      ...(game.result?{result:game.result,phase:'finished'}:{})
+    };
+  }
+  function settle(game,now){
+    const {seats,eliminated}=game.round;
+    if(eliminated!==null)game.out.push(seats[eliminated]);
+    game.stalemates=eliminated===null?game.stalemates+1:0;
+    const remaining=seats.filter((_,i)=>i!==eliminated);
+    const roles=new Set(remaining.map(p=>p.card.role));
+    let winner;
+    if(roles.size===1)winner=remaining[0].card.role;
+    else if(remaining.length===2)
+      winner=roles.has('Inconnu du comptoir')?'Inconnu du comptoir':'Client bourré';
+    else if(game.stalemates>=2)winner=null;
+    else {
+      game.resumeAt=now+8000;
+      return;
+    }
+    game.phase='finished';
+    game.finishedAt=now;
+    game.result={winner,reveal:[...game.out,...remaining].map(({name,card})=>({
+      name,role:card.role,word:card.word
+    }))};
+  }
   function state(game,uid){
     if(!Object.hasOwn(game.players,uid))throw Error('Accès refusé');
-    if(game.round)return playerRound(game.round,uid);
+    if(game.round){
+      const spectator=game.out?.some(p=>p.uid===uid)??false;
+      const view=spectator?publicRound(game.round):playerRound(game.round,uid);
+      return {...view,...summary(game),spectator};
+    }
     return {phase:'lobby',names:Object.values(game.players).map(p=>p.name),
       host:uid===game.owner,remote:game.inviteVenue===venueId};
   }
@@ -47,6 +80,14 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     const now=clock();
     const {type}=request;
     check(uid,type,game,onsite);
+    if(game.round && (type==='clue'||type==='vote')){
+      const number=game.roundNumber??1;
+      if((request.roundNumber===undefined?1:request.roundNumber)!==number)
+        throw Error('Manche expirée');
+      game.roundNumber=number;
+      game.out??=[];
+      game.stalemates??=0;
+    }
     if(type==='join'){
       if(Object.hasOwn(game.players,uid))return state(game,uid);
       const p=participant(uid,request.name);
@@ -56,15 +97,12 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     }else if(type==='start'){
       game.round=startRound(Object.values(game.players),choosePair(),now,
         {seconds:request.seconds,tipsy:request.tipsy});
-      game.phase='playing';
+      Object.assign(game,{phase:'playing',roundNumber:1,out:[],stalemates:0});
     }else if(type==='clue'&&game.round){
       game.round=finishClue(game.round,uid,request.turn,now);
     }else if(type==='vote'&&game.round){
       game.round=castVote(game.round,uid,request.ballot,request.target);
-      if(game.round.phase==='verdict'){
-        game.phase='finished';
-        game.finishedAt=now;
-      }
+      if(game.round.phase==='verdict')settle(game,now);
     }else throw Error('Commande invalide');
     store.write(code,version,game);
     return state(game,uid);
@@ -72,13 +110,26 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   function tick(code){
     const {game,version}=load(code);
     if(game.phase!=='playing')return;
-    const updated=tickRound(game.round,clock());
+    const now=clock();
+    if(game.resumeAt!=null){
+      if(now<game.resumeAt)return;
+      const {seats,seconds,eliminated}=game.round;
+      const active=seats.filter((_,i)=>i!==eliminated);
+      // Rotate the first speaker without dealing new cards.
+      active.push(active.shift());
+      game.round={seats:active,seconds,turn:0,opened:now,phase:'indices'};
+      game.roundNumber++;
+      delete game.resumeAt;
+      store.write(code,version,game);
+      return;
+    }
+    const updated=tickRound(game.round,now);
     if(updated!==game.round)store.write(code,version,{...game,round:updated});
   }
   // Internal adapter for a separately authorized display, never a player API.
   function display(code){
     const {game}=load(code);
-    return game.round?publicRound(game.round):{phase:'lobby',names:Object.values(game.players).map(p=>p.name)};
+    return game.round?{...publicRound(game.round),...summary(game)}:{phase:'lobby',names:Object.values(game.players).map(p=>p.name)};
   }
   return {create,read,act,tick,display};
 }

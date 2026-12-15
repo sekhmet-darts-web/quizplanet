@@ -22,7 +22,7 @@ Le module serveur `server/comptoir.mjs` distribue les cartes et orchestre les in
 
 Hypothèses du prototype à éprouver en jeu : au moins quatre participants, un Inconnu, un Client bourré par défaut et nombre de Clients bourrés configurable. Le serveur choisit les mots et identifie chaque joueur. Seules les vues publicRound et playerRound doivent être transmises. Le module reste indépendant du quiz.
 
-À réaliser pour la partie complète : manches successives, conditions de victoire, révélation finale, routes authentifiées et écrans mobiles. La TV reste facultative.
+Restent les routes authentifiées et les écrans mobiles. La TV reste facultative.
 
 ## Accès par établissement — décision du 15 décembre 2026
 
@@ -44,8 +44,14 @@ Avant utilisation réelle, raccorder les sessions authentifiées des téléphone
 
 ## Prototype du Comptoir — scrutin et salles
 
-Le service serveur comptoir-rooms.mjs gère une manche par salle avec un stockage dédié et un code à six chiffres. Le serveur injecte les identités authentifiées, la présence et la paire de mots. Les invités du propriétaire peuvent jouer à distance dans sa salle uniquement. Les vues des téléphones et de la TV sont séparées.
+Le service serveur comptoir-rooms.mjs gère des manches successives par salle avec un stockage dédié et un code à six chiffres. Le serveur injecte les identités authentifiées, la présence et la paire de mots. Les invités du propriétaire peuvent jouer à distance dans sa salle uniquement. Les vues des téléphones et de la TV sont séparées.
 
 Règles provisoires du vote : une voix par joueur, sans vote pour soi, jusqu’à réception de tous les bulletins. En cas d’égalité, tous votent de nouveau parmi les premiers ex æquo. Une deuxième égalité clôt la manche sans élimination. Seuls les totaux et le rôle de la personne éliminée sont annoncés. Le détail des votes est retiré de l’état de la manche au dépouillement.
 
 À raccorder au serveur HTTP et à la validation de présence. Prévoir le départ d’un votant pour éviter un blocage, un routage des codes et QR entre jeux, et la validation réelle sur deux réseaux. Les simulations en mémoire ne valident pas ces points.
+
+### Fin de partie du Comptoir — règles provisoires du prototype
+
+Après huit secondes de verdict, le serveur relance les indices entre les survivants avec les mêmes cartes et un premier orateur différent dans la liste restante. Les éliminés deviennent spectateurs. Les commandes indiquent le numéro de manche pour éviter de rejouer un ancien vote ou indice.
+
+Les Piliers gagnent si tous les intrus sont sortis. Si l’Inconnu atteint les deux dernières places, il gagne. Sinon, un Client bourré encore en jeu à deux gagne pour son camp. Deux manches consécutives sans élimination donnent un match nul. Le résultat final montre les rôles et mots de tous, sans identifiant de compte ni choix de vote individuels. Ces règles sont testées en mémoire et restent à éprouver en partie réelle.
