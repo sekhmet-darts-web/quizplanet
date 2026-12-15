@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {startBluff,tellStory,guessBluff,publicBluff,playerBluff} from './grand-bluff.mjs';
+import {grandBluff,startBluff,tellStory,guessBluff,publicBluff,playerBluff} from './grand-bluff.mjs';
 
 const roster=['Alex','Lou','Cam','Sam'].map((name,i)=>({name,uid:'private'+i}));
 const story='J’ai fini un karaoké avec le micro éteint.';
@@ -50,4 +50,64 @@ for(const truth of [false,true])test('révélation, points privés et ordre sans
   assert.deepEqual(publicBluff(final),{phase:'reveal',names:['Alex','Lou','Cam','Sam'],narrator:1,story,trueStory:truth,fooled:2});
   assert.deepEqual(roster.map(p=>playerBluff(final,p.uid).points),[0,2,1,0]);
   assert.throws(()=>guessBluff(final,'private0',true));
+});
+
+test('partie complète, un tour chacun, cumul privé et victoire unique',()=>{
+  const game=grandBluff(roster);
+  for(let round=1;round<=roster.length;round++){
+    const narrator=round-1;
+    const before=game.display();
+    assert.equal(before.narrator,narrator);
+    assert.equal(before.round,round);
+    assert.equal(before.phase,'story');
+    assert.ok(!('story' in before));
+    game.act(roster[narrator].uid,{type:'story',round,story,trueStory:true});
+    for(const [i,p] of roster.entries()){
+      if(i===narrator)continue;
+      game.act(p.uid,{type:'vote',round,guess:i===0});
+      assert.throws(()=>game.act(p.uid,{type:'vote',round,guess:false}));
+    }
+    const result=game.display();
+    assert.doesNotMatch(JSON.stringify(result),/private|score|points|votes|guess/);
+    assert.equal(result.trueStory,true);
+    if(round<roster.length){
+      assert.equal(result.phase,'reveal');
+      assert.equal(game.phone('private0').canAdvance,true);
+      assert.equal(game.phone('private1').canAdvance,false);
+      assert.throws(()=>game.act('private1',{type:'suite',round}));
+      game.act('private0',{type:'suite',round});
+    }
+  }
+  const end=game.display();
+  assert.equal(end.phase,'fin');
+  assert.deepEqual(end.winners,['Alex']);
+  assert.deepEqual(roster.map(p=>game.phone(p.uid).score),[6,2,2,2]);
+  assert.throws(()=>game.act('private0',{type:'suite',round:4}));
+  assert.deepEqual(game.display(),end);
+});
+
+test('tables isolées, commandes périmées, récupération du téléphone et ex æquo',()=>{
+  const game=grandBluff(roster.slice(0,3)),other=grandBluff(roster.slice(0,3));
+  assert.throws(()=>game.phone('intrus'));
+  assert.throws(()=>game.act('private0',{type:'story',story,trueStory:false}));
+  for(let round=1;round<=3;round++){
+    const narrator='private'+(round-1);
+    game.act(narrator,{type:'story',round,story,trueStory:false});
+    assert.throws(()=>game.act('private0',{type:'suite',round}));
+    for(const {uid} of roster.slice(0,3)){
+      if(uid===narrator)continue;
+      assert.throws(()=>game.act(uid,{type:'vote',round:round-1,guess:true}));
+      assert.equal(game.phone(uid).hasVoted,false);
+      game.act(uid,{type:'vote',round,guess:false});
+      if(game.display().phase==='vote'){
+        assert.equal(game.phone(uid).hasVoted,true);
+        assert.equal('trueStory' in game.display(),false);
+      }
+    }
+    if(round<3)game.act('private0',{type:'suite',round});
+  }
+  assert.deepEqual(game.display().winners,['Alex','Lou','Cam']);
+  assert.equal(other.display().round,1);
+  assert.equal(other.display().phase,'story');
+  assert.equal(other.phone('private0').score,0);
 });
