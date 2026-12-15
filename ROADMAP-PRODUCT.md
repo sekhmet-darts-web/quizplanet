@@ -111,3 +111,13 @@ Le module server/party-http.mjs expose un gestionnaire isolé POST /api/party. L
 - Afficher les textes des joueurs comme texte brut. Ne jamais transmettre les données internes à la TV.
 
 Les salles sont en mémoire et disparaissent au redémarrage. Le prototype limite le salon à 15 minutes, une partie sans consultation à deux heures et le résultat à 24 heures. Le nettoyage intervient à la création ou à la consultation, sans tâche de fond. Les tests HTTP utilisent des identités simulées. Restent les écrans mobiles, le menu connecté, le QR, le raccordement au serveur réel et les essais sur deux réseaux.
+
+### Cinq jeux sur le même écran d’accueil mobile — prototype du 15 décembre
+
+Le service de salles accepte désormais cinq jeux. La page ambiance.html utilise js/ambiance.mjs et js/ambiance-nouveaux.mjs pour créer, rejoindre ou reprendre une table par code. Le menu authentifié doit fournir window.comptoirToken avant le chargement de la page. Servir POST /api/party sur la même origine HTTPS. Sans ce raccordement, la page reste inactive. Le Comptoir conserve sa propre page.
+
+- Qui de nous ? propose 24 questions bienveillantes. Chacun désigne une autre personne. Une voix reçue rapporte un point.
+- Le Dilemme propose 24 choix impossibles. Un point récompense un pronostic correct sur la majorité. Une égalité ne rapporte rien.
+- Red Flag combine 20 qualités et 20 travers fictifs. La table rend un verdict collectif sans classement individuel.
+
+Ces trois propositions se jouent en cinq manches avec 30 secondes pour voter et huit secondes de verdict. En dessous de trois bulletins, les totaux restent masqués. Les tests simulent les commandes mobiles et les échanges HTTP. Restent l’authentification réelle du menu, les essais de rendu et deux réseaux distincts. Aucune mise en ligne effectuée dans ce lot.

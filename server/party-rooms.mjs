@@ -4,6 +4,15 @@ import {rateLimiter} from './rate-limit.mjs';
 import {grandBluff} from './grand-bluff.mjs';
 import {aCote} from './a-cote.mjs';
 
+import {quiDeNous} from './qui-de-nous.mjs';
+import {redFlag} from './red-flag.mjs';
+import {dilemme} from './dilemme.mjs';
+
+const games=new Map([
+  ['a-cote',aCote],['grand-bluff',grandBluff],['qui-de-nous',quiDeNous],
+  ['dilemme',dilemme],['red-flag',redFlag]
+]);
+
 // One in-memory instance per venue. Identity and presence are supplied by
 // the authenticated server adapter, never by fields in the request.
 export function partyRooms({access,clock=Date.now}){
@@ -30,7 +39,7 @@ export function partyRooms({access,clock=Date.now}){
   }
   function create(uid,kind,name,onsite=false){
     check(uid,'create',null,onsite);
-    if(!['a-cote','grand-bluff'].includes(kind)||!creations.allow(uid))deny();
+    if(!games.has(kind)||!creations.allow(uid))deny();
     sweep();
     if(rooms.size>=1000||Array.from(rooms.values()).some(r=>r.owner===uid&&r.phase!=='finished'))deny();
     const room={owner:uid,kind,phase:'lobby',players:Object.create(null),roster:[],
@@ -67,7 +76,7 @@ export function partyRooms({access,clock=Date.now}){
       add(room,uid,request.name);
     }else if(type==='start'){
       check(uid,'start',room,onsite);
-      room.engine=room.kind==='a-cote'?aCote(room.roster,{clock}):grandBluff(room.roster);
+      room.engine=games.get(room.kind)(room.roster,{clock});
       room.phase='playing';
       room.expiresAt=clock()+7200000;
     }else{
