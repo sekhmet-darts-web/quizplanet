@@ -76,7 +76,7 @@ export function dilemme(players,{clock=Date.now}={}){
     if(!Number.isSafeInteger(now))throw Error('Horloge invalide');
     return now;
   }
-  const questions=draw(), scores=ids.map(()=>0), votes=new Map();
+  const questions=draw(), scores=ids.map(()=>0), votes=new Map(), history=[];
   let round=1, phase='vote', deadline=time()+30000, result=null;
   function seat(uid){
     const i=ids.indexOf(uid);
@@ -93,6 +93,7 @@ export function dilemme(players,{clock=Date.now}={}){
       for(const [i,{guess}] of votes)
         if(Number(guess)===majority)scores[i]++;
     }
+    history.push({round,options:questions[round-1],...result});
     votes.clear();
     phase=round===5?'fin':'verdict';
     deadline=phase==='fin'?null:now+8000;
@@ -114,6 +115,7 @@ export function dilemme(players,{clock=Date.now}={}){
     if(result)v.result=structuredClone(result);
     else v.received=votes.size;
     if(phase==='fin'){
+      v.history=structuredClone(history);
       const best=Math.max(...scores);
       v.winners=best?names.filter((_,i)=>scores[i]===best):[];
     }

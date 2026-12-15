@@ -69,3 +69,34 @@ test('Qui de nous — table invalide et partie abandonnée',()=>{
   for(let i=0;i<5;i++){a.pass(30000);a.pass(8000);}
   assert.deepEqual(a.display().winners,[]);
 });
+
+test('Qui de nous — palmarès final des cinq questions, ex æquo et manches sans quorum',()=>{
+  const game=fixture(),expected=[];
+  for(const [i,targets] of [[1,0,0,0],[1,0,0,1],[1,2],[1,2,0],[]].entries()){
+    const round=i+1,question=game.display().question;
+    assert.equal(game.display().highlights,undefined);
+    targets.forEach((target,seat)=>game.vote(seat,target,round));
+    if(targets.length<4)game.pass(30000);
+    const outcome=[
+      {leaders:['Anna'],votes:3},
+      {leaders:['Anna','Bob'],votes:2},
+      {skipped:true},
+      {leaders:['Anna','Bob','Caro'],votes:1},
+      {skipped:true}
+    ][i];
+    expected.push({round,question,...outcome});
+    if(round<5){
+      assert.equal(game.phone('private1').highlights,undefined);
+      game.pass(8000);
+    }
+  }
+  const view=game.display();
+  assert.equal(view.phase,'fin');
+  assert.deepEqual(view.highlights,expected);
+  assert.doesNotMatch(JSON.stringify(view),/private|"(?:uid|ballots|seat|sent)":/);
+  view.highlights[0].leaders[0]='X';
+  view.highlights.pop();
+  game.pass(60000);
+  assert.deepEqual(game.phone('private2').highlights,expected);
+  assert.deepEqual(game.display().scores,[6,4,1,0]);
+});

@@ -87,6 +87,29 @@ export function renderNew(v,add,button,send,draft={}){
       if(result.totals)add('p','Ça passe · '+result.totals[0]+' / Red flag · '+result.totals[1]);
     }
   }
+  if(who&&v.phase==='fin'&&v.highlights?.length){
+    const recap=add('details','');
+    add('summary','Revoir les cinq portraits de la table',recap);
+    for(const entry of v.highlights){
+      add('h3',entry.round+' · '+entry.question,recap);
+      const verdict=entry.skipped?'Moins de trois votes':
+        entry.leaders.join(' et ')+' · '+entry.votes+' voix'+(entry.leaders.length>1?' chacun':'');
+      add('p',verdict,recap);
+    }
+  }
+  if(dilemma&&v.phase==='fin'&&v.history?.length){
+    const recap=add('details','');
+    add('summary','Revoir les cinq dilemmes',recap);
+    for(const entry of v.history){
+      const verdict=entry.skipped?'Moins de trois votes':entry.majority===null?'Égalité':
+        'Majorité '+(entry.majority?'B':'A');
+      add('h3','Manche '+entry.round+' · '+verdict,recap);
+      entry.options.forEach((text,i)=>{
+        const tally=entry.skipped?'':' · '+entry.totals[i]+' voix';
+        add('p',(i?'B':'A')+' · '+text+tally,recap);
+      });
+    }
+  }
   if(v.phase==='fin'&&v.winners){
     add('h3',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
     if(v.scores){

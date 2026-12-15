@@ -84,3 +84,31 @@ test('trois suffrages suffisent, aucun point pour les absents et aucun résultat
   assert.deepEqual(a.display().result,{skipped:true});
   assert.equal(a.phone('secretC').score,1);
 });
+
+test('Bilan final uniquement, agrégats isolés sans bulletin ni total sous le quorum',()=>{
+  let t=0;
+  const game=dilemme(players,{clock:()=>t});
+  const rounds=[[0,0,1,1],[1,1,1],[0,0],[0,0,0,1],[]];
+  const expected=[];
+  for(const [i,choices] of rounds.entries()){
+    const round=i+1,options=game.display().options;
+    assert.equal(game.phone('secretA').history,undefined);
+    choices.forEach((index,j)=>game.act(players[j].uid,vote(index,j===1,round)));
+    if(choices.length<4){t+=30000;game.tick();}
+    expected.push({round,options,...game.display().result});
+    if(round<5){
+      assert.equal(game.display().history,undefined);
+      t+=8000;game.tick();
+    }
+  }
+  const {history}=game.display();
+  assert.deepEqual(history,expected);
+  assert.equal(history[0].majority,null);
+  assert.equal(history[1].majority,1);
+  assert.equal(history[3].majority,0);
+  for(const i of [2,4])assert.deepEqual(Object.keys(history[i]).sort(),['options','round','skipped']);
+  assert.doesNotMatch(JSON.stringify(history),/secret|"(?:uid|sent|guess|index|votes|score|scores)":/);
+  history[0].totals.fill(0);
+  history[1].options.fill('altéré');
+  assert.deepEqual(game.phone('secretB').history,expected);
+});

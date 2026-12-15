@@ -71,7 +71,7 @@ export function quiDeNous(players,{clock=Date.now}={}){
     if(!Number.isSafeInteger(t))throw Error('Horloge invalide');
     return t;
   }
-  const scores=names.map(()=>0),ballots=new Map();
+  const scores=names.map(()=>0),ballots=new Map(), highlights=[];
   let round=1,phase='vote',deadline=time()+30000,totals=null;
   function seat(uid){
     const i=ids.indexOf(uid);
@@ -80,11 +80,14 @@ export function quiDeNous(players,{clock=Date.now}={}){
   }
   function close(now){
     // Suppress results when fewer than three ballots were submitted.
+    const entry={round,question:deck[round-1]};
     if(ballots.size>=3){
       totals=names.map(()=>0);
       for(const index of ballots.values())totals[index]++;
       totals.forEach((value,i)=>{scores[i]+=value;});
-    }
+      const votes=Math.max(...totals);
+      highlights.push({...entry,leaders:names.filter((_,i)=>totals[i]===votes),votes});
+    }else highlights.push({...entry,skipped:true});
     ballots.clear();
     phase=round===5?'fin':'verdict';
     deadline=phase==='fin'?null:now+8000;
@@ -106,7 +109,10 @@ export function quiDeNous(players,{clock=Date.now}={}){
     if(phase==='vote')v.received=ballots.size;
     else if(totals)v.totals=totals.slice();
     else v.skipped=true;
-    if(phase==='fin')v.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
+    if(phase==='fin'){
+      v.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
+      v.highlights=structuredClone(highlights);
+    }
     return v;
   }
   function phone(uid){
