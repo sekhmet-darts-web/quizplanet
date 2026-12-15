@@ -41,7 +41,7 @@ export function partyRooms({access,clock=Date.now}){
     check(uid,'create',null,onsite);
     if(!games.has(kind)||!creations.allow(uid))deny();
     sweep();
-    if(rooms.size>=1000||Array.from(rooms.values()).some(r=>r.owner===uid&&r.phase!=='finished'))deny();
+    if(rooms.size>=1000||Array.from(rooms.values()).some(r=>r.owner===uid&&!['finished','closed'].includes(r.phase)))deny();
     const room={owner:uid,kind,phase:'lobby',players:Object.create(null),roster:[],
       expiresAt:clock()+900000};
     if(uid===ownerUid)room.inviteVenue=venueId;
@@ -71,6 +71,26 @@ export function partyRooms({access,clock=Date.now}){
     const {type}=request;
     if(type==='join'&&!attempts.allow(uid))deny();
     const room=load(code);
+    if(room.phase==='closed'){
+      check(uid,'liveState',room,onsite);
+      if(type!=='liveState')deny();
+      return {phase:'closed',kind:room.kind};
+    }
+    if(type==='cancel'||type==='leave'){
+      check(uid,'liveState',room,onsite);
+      if(room.phase!=='lobby')deny();
+      if(type==='cancel'){
+        if(uid!==room.owner)deny();
+        // Keep only membership for the closure notice until the original expiry.
+        room.phase='closed';
+        room.roster=[];
+        return {phase:'closed',kind:room.kind};
+      }
+      if(uid===room.owner)deny();
+      room.roster=room.roster.filter(player=>player.uid!==uid);
+      delete room.players[uid];
+      return {phase:'left',kind:room.kind};
+    }
     if(type==='join'){
       check(uid,'join',room,onsite);
       add(room,uid,request.name);
@@ -96,6 +116,7 @@ export function partyRooms({access,clock=Date.now}){
   // Internal only, called after separate authorization of the TV.
   function display(code){
     const room=load(code);
+    if(room.phase==='closed')return {phase:'closed'};
     return room.engine?room.engine.display():{phase:'lobby',names:room.roster.map(p=>p.name)};
   }
   return {create,act,display,sweep};

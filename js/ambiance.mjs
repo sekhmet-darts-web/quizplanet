@@ -22,6 +22,12 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
     if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;
     else add('p','L’hôte lance la partie dès que tout le monde est là.');
+    if(v.host){
+      button('Annuler la table',()=>{
+        if(window.confirm('Fermer la table pour tout le groupe ? Le code et le QR ne fonctionneront plus.'))
+          return send({type:'cancel'});
+      },true);
+    }else button('Quitter la table',()=>send({type:'leave'}),true);
     return;
   }
   if(v.kind==='a-cote'){
@@ -285,6 +291,11 @@ export function mount(getToken,renderNew){
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
       const state=data.state??data;
+      if(state.phase==='closed'||state.phase==='left'){
+        leave();
+        notice.textContent=state.phase==='closed'?'Table fermée par l’hôte.':'Tu as quitté la table.';
+        return;
+      }
       if(Object.hasOwn(games,state.kind)){
         requested=state.kind;
         key=roomKey(state.kind);

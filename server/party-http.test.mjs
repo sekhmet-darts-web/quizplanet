@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
 import {inviteImage} from './room-invite.mjs';
+import {partyRooms} from './party-rooms.mjs';
 import {partyHttp} from './party-http.mjs';
 
 async function fixture(t,wifiIPs=[],publicOrigin,clock){
@@ -163,7 +164,7 @@ function phone(post,uid,hash=''){
   const location={origin,hash,pathname:'/ambiance.html',search:''};
   const context={document,location,URLSearchParams,AbortSignal,
     history:{replaceState(){location.hash='';}},
-    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    window:{confirm:()=>true},sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},clearTimeout(){},setTimeout(fn){poll=fn;},
     Option:class{constructor(label,value){this.value=value;}},
     getToken:async()=>uid,
@@ -211,8 +212,50 @@ test('Téléphones simulés et API réelle, du QR privé au salon sans inscripti
   host.button('Masquer mon QR code').onclick();
   assert.equal(host.image(),undefined);
   await host.button('Afficher mon QR code').onclick();
+  await guest.button('Quitter la table').onclick();
+  assert.equal(guest.storage.size,0);
+  assert.ok(guest.button('Créer une table'));
   host.hide();
   assert.equal(host.image(),undefined);
   assert.equal(host.inputs().length,0);
   assert.ok(phone(post,'C','#1234567').button('Créer une table'));
+});
+
+test('Un invité quitte le salon et libère son pseudo, seul l’hôte peut fermer la table',async t=>{
+  const post=await fixture(t,[],origin);
+  const create={type:'create',kind:'grand-bluff',name:'Alice'};
+  const {code}=await post('a',create,201);
+  const join={type:'join',code,name:'Béa'};
+  await post('B',join);
+  await post('B',{code,type:'cancel',host:true},403);
+  await post('a',{code,type:'leave'},403);
+  await post('C',{code,type:'leave'},403);
+  assert.deepEqual(await post('B',{code,type:'leave'}),{phase:'left',kind:create.kind});
+  await post('B',{code,type:'liveState'},403);
+  assert.deepEqual((await post('C',join)).names,['Alice','Béa']);
+  const closed={phase:'closed',kind:create.kind};
+  assert.deepEqual(await post('a',{code,type:'cancel'}),closed);
+  assert.deepEqual(await post('C',{code,type:'liveState'}),closed);
+  await post('B',{code,type:'liveState'},403);
+  await post('a',{code,type:'invite'},403);
+  await post('C',join,403);
+  await post('a',{code,type:'start'},403);
+  assert.notEqual((await post('a',create,201)).code,code);
+});
+
+test('Annulation et départ exigent la présence locale et restent impossibles en partie',async t=>{
+  const rooms=partyRooms({access:{ownerUid:'a',venueId:'alpha'}});
+  const local=rooms.create('B','dilemme','Bob',true).code;
+  rooms.act(local,'C',{type:'join',name:'Cam'},true);
+  assert.throws(()=>rooms.act(local,'C',{type:'leave'},false),/Table inaccessible/);
+  assert.throws(()=>rooms.act(local,'B',{type:'cancel'},false),/Table inaccessible/);
+  rooms.act(local,'B',{type:'cancel'},true);
+  assert.deepEqual(rooms.display(local),{phase:'closed'});
+  const post=await fixture(t,['127.0.0.1']);
+  const {code}=await post('B',{type:'create',kind:'red-flag',name:'B'},201);
+  for(const uid of ['C','D'])await post(uid,{type:'join',name:uid,code});
+  await post('B',{type:'start',code});
+  await post('B',{type:'cancel',code},403);
+  await post('C',{type:'leave',code},403);
+  assert.equal((await post('D',{type:'liveState',code})).phase,'vote');
 });
