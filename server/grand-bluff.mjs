@@ -111,6 +111,7 @@ export function grandBluff(players){
     [prompts[i],prompts[j]]=[prompts[j],prompts[i]];
   }
   const scores=roster.map(()=>0);
+  const fooledAsNarrator=roster.map(()=>0);
   let round=1;
   function summary(view){
     view.round=round;
@@ -127,6 +128,15 @@ export function grandBluff(players){
   function phone(uid){
     const view=summary(playerBluff(state,uid));
     view.score=scores[view.seat];
+    if(view.phase==='fin'){
+      const fooled=fooledAsNarrator[view.seat];
+      view.personalResult={
+        rank:1+scores.filter(n=>n>view.score).length,
+        tied:scores.filter(n=>n===view.score).length>1,
+        correct:view.score-fooled,
+        fooled
+      };
+    }
     if(view.phase==='story'&&view.seat===view.narrator)
       view.inspiration=prompts[view.seat%prompts.length];
     if(view.phase==='reveal')view.canAdvance=view.seat===0;
@@ -141,8 +151,10 @@ export function grandBluff(players){
         break;
       case 'vote':
         state=guessBluff(state,uid,request.guess);
-        if(state.phase==='reveal')
+        if(state.phase==='reveal'){
+          fooledAsNarrator[state.narrator]=state.points[state.narrator];
           state.points.forEach((value,i)=>{scores[i]+=value;});
+        }
         break;
       case 'suite':
         if(seat!==0||state.phase!=='reveal'||round>=roster.length)

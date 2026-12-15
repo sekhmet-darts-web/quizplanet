@@ -10,6 +10,7 @@ test('Dilemmes variés et cinq manches distinctes, pronostic indépendant du cho
   assert.equal(new Set(dilemmes.flat().map(s=>s.trim().normalize().toLowerCase())).size,dilemmes.length*2);
   const a=dilemme(players.slice(0,3)),seen=new Set();
   for(let round=1;round<=5;round++){
+    assert.ok(!('scores' in a.phone('secretB')));
     seen.add(a.display().options.slice().sort().join('|'));
     a.act('secretA',vote(0,true,round));
     a.act('secretB',vote(1,false,round));
@@ -18,6 +19,7 @@ test('Dilemmes variés et cinq manches distinctes, pronostic indépendant du cho
     assert.equal(a.phone('secretA').score,round);
     assert.equal(a.phone('secretB').score,0);
     if(round<5){
+      assert.ok(!('scores' in a.phone('secretC')));
       const next={type:'suite',round};
       assert.throws(()=>a.act('secretC',next));
       a.act('secretA',next);
@@ -27,6 +29,12 @@ test('Dilemmes variés et cinq manches distinctes, pronostic indépendant du cho
   assert.equal(seen.size,5);
   assert.deepEqual(a.display().winners,['A','C']);
   assert.equal(a.display().phase,'fin');
+  assert.ok(!('scores' in a.display()));
+  const final=a.phone('secretB');
+  assert.deepEqual(final.scores,[5,0,5]);
+  assert.doesNotMatch(JSON.stringify(final),/secret|"(?:votes|guess|index|uid)":/);
+  final.scores.fill(9);
+  assert.deepEqual(a.phone('secretA').scores,[5,0,5]);
   assert.throws(()=>a.act('secretA',{type:'suite',round:5}));
 });
 

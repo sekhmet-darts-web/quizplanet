@@ -46,7 +46,7 @@ export function renderNew(v,add,button,send,draft={}){
     const ranks=v.names.map((name,i)=>({name,total:v.scores[i],votes:v.totals[i]}))
       .sort((a,b)=>b.votes-a.votes||b.total-a.total);
     add('h3','En tête de la manche · '+ranks.filter(r=>r.votes===ranks[0].votes).map(r=>r.name).join(' et '));
-    for(const r of ranks)add('p',r.name+' · +'+r.votes+' · total '+r.total);
+    if(v.phase!=='fin')for(const r of ranks)add('p',r.name+' · +'+r.votes+' · total '+r.total);
   }else if(dilemma){
     const {majority,totals}=v.result;
     add('h3',majority===null?'Égalité':'Majorité '+(majority?'B':'A'));
@@ -63,6 +63,19 @@ export function renderNew(v,add,button,send,draft={}){
       if(result.totals)add('p','Ça passe · '+result.totals[0]+' / Red flag · '+result.totals[1]);
     }
   }
-  if(v.phase==='fin'&&v.winners)add('h3',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
+  if(v.phase==='fin'&&v.winners){
+    add('h3',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
+    if(v.scores){
+      add('h2','Classement final');
+      const rows=v.names.map((name,i)=>({name,score:v.scores[i],votes:v.totals?.[i]}))
+        .sort((a,b)=>b.score-a.score);
+      let rank=1;
+      rows.forEach(({name,score,votes},i)=>{
+        if(i&&rows[i-1].score!==score)rank=i+1;
+        const gain=who&&votes!==undefined?' (+'+votes+')':'';
+        add('p',rank+'. '+name+' · '+score+' point'+(score>1?'s':'')+gain);
+      });
+    }
+  }
   if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
 }

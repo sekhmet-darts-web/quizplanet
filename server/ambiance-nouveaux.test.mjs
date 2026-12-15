@@ -34,14 +34,33 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
       assert.ok(texts.every(t=>typeof t==='string'&&!t.includes('undefined')));
       assert.equal(screen('Bob').buttons.length,0);
       if(i<5){
+        assert.ok(!texts.includes('Classement final'));
         assert.equal(buttons[0].label,'Manche suivante');
         buttons[0].click();
       }else{
         assert.equal(buttons.length,0);
         if(kind==='red-flag')assert.equal(texts.filter(t=>t==='ça passe').length,5);
-        else assert.ok(texts.some(t=>t.startsWith('Victoire')));
+        else{
+          assert.ok(texts.some(t=>t.startsWith('Victoire')));
+          const index=texts.indexOf('Classement final');
+          assert.ok(index>=0);
+          assert.deepEqual(texts.slice(index+1),kind==='dilemme'?
+            ['1. Alice · 5 points','1. Bob · 5 points','1. Camille · 5 points']:
+            ['1. Alice · 10 points (+2)','2. Bob · 5 points (+1)','3. Camille · 0 point (+0)']);
+        }
       }
     }
+  });
+}
+
+for(const kind of ['qui-de-nous','dilemme']){
+  test('Classement après une dernière manche annulée, égalité sans perte de places · '+kind,()=>{
+    const texts=[];
+    renderNew({kind,round:5,phase:'fin',question:'Test',options:['A','B'],score:1,
+      names:['C','A','B'],scores:[1,3,3],skipped:true,result:{skipped:true},winners:['A','B']},
+      (_,text)=>texts.push(text));
+    assert.deepEqual(texts.slice(-3),['1. A · 3 points','1. B · 3 points','3. C · 1 point']);
+    assert.ok(texts.includes('Victoire · A et B'));
   });
 }
 
