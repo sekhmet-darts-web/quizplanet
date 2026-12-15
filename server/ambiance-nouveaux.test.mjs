@@ -13,7 +13,7 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
     function screen(uid){
       const v=api.act(code,uid,{type:'liveState'});
       const texts=[],buttons=[];
-      renderGame(v,(_,text)=>texts.push(text),(label,click)=>buttons.push({label,click}),
+      renderGame(v,(_,text)=>{texts.push(text);return {textContent:text};},(label,click)=>{const b={label,click};buttons.push(b);return b;},
         command=>api.act(code,uid,command),renderNew);
       return {texts,buttons};
     }
@@ -23,6 +23,11 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
         assert.equal(buttons.length,kind==='dilemme'?4:2);
         if(kind==='qui-de-nous')assert.ok(!buttons.some(b=>b.label===(uid==='a'?'Alice':uid)));
         buttons[0].click();
+        if(kind==='dilemme'){
+          assert.equal(buttons[2].hidden,false);
+          assert.equal(screen(uid).buttons.length,4);
+          buttons[2].click();
+        }
         if(uid==='a')assert.equal(screen(uid).buttons.length,0);
       }
       const {buttons,texts}=screen('a');
@@ -39,3 +44,23 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
     }
   });
 }
+
+test('Dilemme sépare préférence et pronostic, conserve le brouillon uniquement pour cette manche',()=>{
+  const draft={},actions=[];
+  const draw=round=>{
+    const nodes=[];
+    renderNew({kind:'dilemme',round,phase:'vote',options:['Mer','Montagne'],received:0,score:0},
+      ()=>({}),(label,click)=>{const b={label,click};nodes.push(b);return b;},cmd=>actions.push(cmd),draft);
+    return nodes;
+  };
+  const b=draw(1);
+  assert.equal(b[2].hidden,true);
+  b[0].click();
+  b[1].click();
+  assert.deepEqual(actions,[]);
+  const refreshed=draw(1);
+  assert.equal(refreshed[2].hidden,false);
+  refreshed[2].click();
+  assert.deepEqual(actions,[{type:'vote',round:1,index:1,guess:false}]);
+  assert.equal(draw(2)[2].hidden,true);
+});

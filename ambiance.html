@@ -23,6 +23,11 @@ button:disabled{opacity:.55}
 strong,time{display:block;text-align:center;font-size:1.8rem;color:#91efca;font-variant-numeric:tabular-nums}
 [role=alert]{color:#ffb6af}
 footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
+[hidden]{display:none!important}
+button[aria-pressed=true]{background:#91efca;color:#171224;box-shadow:0 0 0 2px #fff}
+button[aria-pressed=true]::before{content:'✓ '}
+h3{color:#ffcb8b}
+time{position:sticky;top:6px;border-radius:12px;background:#171224}
 </style>
 <main>
 <header><a style="color:inherit" href="./bar.html">← MENU</a> <span id="room"></span></header>

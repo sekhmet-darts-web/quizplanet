@@ -189,3 +189,27 @@ test('l’hôte ajuste les Clients bourrés selon la taille de la table et garde
   await p.click('Lancer la partie');
   assert.deepEqual(command,{code:'123456',type:'start',seconds:45,tipsy:2});
 });
+
+test('progression, carte privée au changement de focus et départage',async()=>{
+  const base={roundNumber:2,names:['Lou','Jo','Ange','Kim'],seat:1,word:'Carafe'};
+  let view={...base,phase:'indices',speaker:0,deadline:null};
+  const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async()=>Response.json(view));
+  await p.ready();
+  assert.match(p.text(),/Indice 1 sur 4 · Temps libre/);
+  assert.match(p.text(),/tu passes juste après/);
+  assert.doesNotMatch(p.text(),/Carafe|Client bourré|Pilier de bar/);
+  await p.click('Voir ma carte');
+  p.button('Carafe').onblur();
+  assert.doesNotMatch(p.text(),/Carafe/);
+  await p.click('Voir ma carte');
+  await p.poll(4500);
+  assert.doesNotMatch(p.text(),/Carafe/);
+  view={...base,phase:'vote',ballot:2,candidates:[0,2],received:1,voteDeadline:Date.now()+30000};
+  await p.poll();
+  assert.match(p.text(),/Départage.*1 \/ 4 votes.*ex æquo/);
+  assert.ok(p.button('Lou')&&p.button('Ange')&&!p.button('Kim'));
+  view={...base,phase:'verdict',eliminated:null,noQuorum:true,totals:[],resumeAt:Date.now()+8000};
+  await p.poll();
+  assert.match(p.text(),/Pas assez de votes.*Personne ne sort/);
+  assert.doesNotMatch(p.text(),/Carafe|Voir ma carte/);
+});
