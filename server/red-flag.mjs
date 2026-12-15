@@ -1,0 +1,119 @@
+import {randomInt} from 'node:crypto';
+
+// All portraits are fictional. Neither the story nor the verdict uses a player's name.
+const talents = [
+  'sait réparer un baby-foot avec une pièce de deux euros',
+  'se souvient du prénom de tous les chiens du quartier',
+  'fait apparaître des frites dès que quelqu’un dit « j’ai un petit creux »',
+  'trouve toujours une terrasse au soleil, même en novembre',
+  'a gagné le concours régional de blind test avec un casque de chantier',
+  'connaît le dernier bus de chaque ville de France',
+  'fabrique des dessous de verre en origami qui absorbent vraiment',
+  'retrouve les vestes perdues à la seule odeur de leur poche gauche',
+  'sait découper une pizza en sept parts parfaitement égales',
+  'transforme les silences gênants en solos de saxophone',
+  'a toujours une batterie externe chargée à 100 %',
+  'peut porter six verres sans renverser une goutte',
+  'fait des crêpes aussi grandes que la table',
+  'reconnaît toutes les chansons des années 90 dès la première note',
+  'a un don pour choisir la file qui avance le plus vite',
+  'gagne des peluches à la pince du premier coup',
+  'sait calmer un distributeur de boissons qui a avalé une pièce',
+  'fait des imitations de mouettes qui attirent les touristes',
+  'trouve le bon câble dès la première fouille du tiroir',
+  'fait rire toute une salle avec une seule marionnette en chaussette'
+];
+const quirks = [
+  'applaudit à chaque ouverture du frigo',
+  'commente chaque partie de fléchettes comme une finale de patinage artistique',
+  'transporte son propre tabouret dans le bus',
+  'oblige chaque cacahuète à passer par un péage miniature',
+  'envoie un sondage avant de raconter une blague',
+  'chante les indications du GPS façon opéra',
+  'appelle tous les serveurs « capitaine des mers »',
+  'souhaite un bon anniversaire à chaque nouvelle bougie sur la table',
+  'a installé une sonnette de vélo sur sa fourchette',
+  'dit « en direct du studio » avant chaque message vocal',
+  'réclame une minute de silence quand un glaçon fond',
+  'promène un poireau en laisse les jours de marché',
+  'demande un devis avant chaque tournée de bisous',
+  'répond au téléphone avec la musique d’attente de la mairie',
+  'conserve ses tickets de caisse dans un album de mariage',
+  'fait une ola en solitaire quand le serveur apporte la carte',
+  'note ses rêves sur le calendrier partagé du bureau',
+  'prend la température des olives avant de les servir',
+  'annonce le prix de chaque objet comme dans un téléachat',
+  'lance un compte à rebours de dix secondes avant chaque selfie'
+];
+
+function sample(items){
+  const pool=items.slice();
+  return Array.from({length:5},()=>pool.splice(randomInt(pool.length),1)[0]);
+}
+
+export function redFlag(players,{clock=Date.now}={}){
+  if(!Array.isArray(players)||players.length<3||players.length>10)
+    throw Error('Table invalide');
+  const ids=Array.from(players,p=>p?.uid);
+  if(ids.some(id=>typeof id!=='string'||!id.trim())||new Set(ids).size!==ids.length)
+    throw Error('Joueurs invalides');
+  const positives=sample(talents), negatives=sample(quirks);
+  const portraits=positives.map((p,i)=>'Cette personne '+p+', mais '+negatives[i]+'.');
+  const voters=new Set(), results=[];
+  let round=1, phase='vote', flags=0, deadline=now()+30000;
+  function now(){
+    const t=clock();
+    if(!Number.isSafeInteger(t))throw Error('Horloge invalide');
+    return t;
+  }
+  function finish(t){
+    // No individual ballot is retained. Suppress even the totals below quorum.
+    const ok=voters.size>=3;
+    const pass=voters.size-flags;
+    const verdict=!ok?'sans verdict':flags===pass?'partagés':flags>pass?'red flag':'ça passe';
+    results.push({round,portrait:portraits[round-1],verdict,...(ok?{totals:[pass,flags]}:{})});
+    voters.clear();
+    flags=0;
+    phase=round===5?'fin':'verdict';
+    deadline=phase==='fin'?null:t+8000;
+  }
+  function advance(t){
+    round++;
+    phase='vote';
+    deadline=t+30000;
+  }
+  function expire(t){
+    if(deadline===null||t<deadline)return;
+    if(phase==='vote')finish(t);
+    else advance(t);
+  }
+  function display(){
+    const view={round,phase,deadline,portrait:portraits[round-1]};
+    if(phase==='vote')return {...view,options:['Ça passe','Red flag'],received:voters.size};
+    if(phase==='fin')view.results=structuredClone(results);
+    return {...view,result:structuredClone(results.at(-1))};
+  }
+  function phone(uid){
+    if(!ids.includes(uid))throw Error('Joueur inconnu');
+    const view=display();
+    if(phase==='vote')view.sent=voters.has(uid);
+    if(phase==='verdict')view.canAdvance=ids[0]===uid;
+    return view;
+  }
+  function act(uid,request){
+    if(!ids.includes(uid))throw Error('Joueur inconnu');
+    const t=now();
+    expire(t);
+    if(request?.round!==round)throw Error('Manche expirée');
+    if(phase==='vote'&&request.type==='vote'){
+      if(voters.has(uid)||![0,1].includes(request.index))throw Error('Vote refusé');
+      flags+=request.index;
+      voters.add(uid);
+      if(voters.size===ids.length)finish(t);
+    }else if(phase==='verdict'&&request.type==='suite'&&uid===ids[0]){
+      advance(t);
+    }else throw Error('Commande refusée');
+    return phone(uid);
+  }
+  return {act,phone,display,tick:()=>expire(now())};
+}
