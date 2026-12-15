@@ -70,3 +70,20 @@ test('deux tables Wi-Fi indépendantes, limitation des essais par compte',async 
   await post('d',{type:'join',code:a.code,name:'D'});
   assert.deepEqual((await post('b',{type:'liveState',code:b.code})).names,['b']);
 });
+
+test('une invitation expire à quinze minutes, même après une arrivée tardive',async t=>{
+  const {post,advance}=await fixture(t);
+  const create={type:'create',name:'A'};
+  const {code,state}=await post('owner',create,201);
+  assert.equal(state.expiresAt,900000);
+  advance(899999);
+  const guest=await post('guest',{type:'join',code,name:'B'});
+  assert.equal(guest.expiresAt,state.expiresAt);
+  advance(1);
+  await post('late',{type:'join',code,name:'C'},403);
+  await post('guest',{type:'liveState',code},403);
+  await post('owner',{type:'start',code},403);
+  const next=await post('owner',create,201);
+  assert.equal(next.state.expiresAt,1800000);
+  assert.deepEqual(next.state.names,['A']);
+});

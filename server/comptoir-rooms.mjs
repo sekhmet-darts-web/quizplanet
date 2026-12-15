@@ -2,6 +2,10 @@ import {randomInt} from 'node:crypto';
 import {roomAccess} from './room-access.mjs';
 import {startRound,finishClue,tickRound,castVote,publicRound,playerRound} from './comptoir.mjs';
 
+// Match RoomStore.sweep. Neither joining nor polling extends a lobby.
+const lobbyMs=15*60*1000;
+const resultMs=24*60*60*1000;
+
 // Dedicated store. The caller authenticates uid, verifies presence and enables
 // the game for this venue. Only request is untrusted.
 export function comptoirRooms({store,access,choosePair,clock=Date.now}){
@@ -50,17 +54,19 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       const view=spectator?publicRound(game.round):playerRound(game.round,uid);
       return {...view,...summary(game),spectator};
     }
-    return {phase:'lobby',names:Object.values(game.players).map(p=>p.name),
+    return {phase:'lobby',expiresAt:game.createdAt+lobbyMs,names:Object.values(game.players).map(p=>p.name),
       host:uid===game.owner,remote:game.inviteVenue===venueId};
   }
   function create(uid,name,onsite=false){
     check(uid,'create',null,onsite);
-    const game={kind:'comptoir',owner:uid,phase:'lobby',players:{[uid]:participant(uid,name)}};
+    const createdAt=clock();
+    const game={kind:'comptoir',createdAt,owner:uid,phase:'lobby',players:{[uid]:participant(uid,name)}};
+    store.sweep(createdAt);
     if(uid===ownerUid)game.inviteVenue=venueId;
     for(let i=0;i<10;i++){
       const code=String(randomInt(100000,1000000));
       if(store.read(code))continue;
-      store.create(code,game,clock());
+      store.create(code,game,createdAt);
       return {code,state:state(game,uid)};
     }
     throw Error('Salle indisponible');
@@ -68,6 +74,16 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   function load(code){
     const row=store.read(code);
     if(row?.game.kind!=='comptoir')throw Error('Salle inconnue');
+    const {game}=row;
+    if(game.phase==='lobby'||game.phase==='finished'){
+      const now=clock();
+      const lobby=game.phase==='lobby';
+      const since=lobby?game.createdAt:game.finishedAt;
+      if(!Number.isSafeInteger(since)||now-since>=(lobby?lobbyMs:resultMs)){
+        store.sweep(now);
+        throw Error('Salle inconnue');
+      }
+    }
     return row;
   }
   function read(code,uid,onsite=false){

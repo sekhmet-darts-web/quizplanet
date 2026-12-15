@@ -152,3 +152,46 @@ test('sans majorité de participants, aucun détail publié puis fin après deux
   assert.equal(view().phase,'finished');
   assert.equal(view().result.winner,null);
 });
+
+test('expiration après restauration sans interrompre une autre table en jeu',()=>{
+  let now=500;
+  const store=new RoomStore();
+  const api=comptoirRooms({...config,store,clock:()=>now});
+  const local=api.create('x','X',true);
+  const {code}=api.create('a','A');
+  for(const name of ['b','c','d'])api.act(code,name,{type:'join',name});
+  api.act(code,'a',{type:'start'});
+  now+=900000;
+  const restored=new RoomStore(store.snapshot());
+  const rooms=comptoirRooms({...config,store:restored,clock:()=>now});
+  assert.throws(()=>rooms.display(local.code),/inconnue/);
+  assert.equal(restored.read(local.code),null);
+  assert.equal(rooms.read(code,'a').phase,'indices');
+  assert.equal(rooms.read(code,'a').expiresAt,undefined);
+  assert.equal(rooms.create('x','X',true).state.host,true);
+});
+
+test('le résultat cesse d’être accessible après vingt-quatre heures',()=>{
+  const {api,code,verdict,elapse}=fixture();
+  verdict(null);
+  elapse(8000);
+  verdict(null);
+  elapse(86399999);
+  assert.equal(api.read(code,'a').phase,'finished');
+  assert.throws(()=>elapse(1),/inconnue/);
+  assert.throws(()=>api.read(code,'a'),/inconnue/);
+});
+
+test('un ancien salon récupère la date de création de son hôte sans renouveler son invitation',()=>{
+  let now=0;
+  const store=new RoomStore();
+  const {code}=comptoirRooms({...config,store,clock:()=>now}).create('a','A');
+  const snapshot=store.snapshot();
+  delete snapshot.rooms[0][1].game.createdAt;
+  now=899999;
+  const api=comptoirRooms({...config,store:new RoomStore(snapshot),clock:()=>now});
+  assert.equal(api.read(code,'a').expiresAt,900000);
+  assert.equal(snapshot.rooms[0][1].game.createdAt,undefined);
+  now++;
+  assert.throws(()=>api.read(code,'a'),/inconnue/);
+});

@@ -61,3 +61,9 @@ Les Piliers gagnent si tous les intrus sont sortis. Si l’Inconnu atteint les d
 Le gestionnaire isolé `comptoirHttp` de `server/comptoir-http.mjs` accepte POST /api/comptoir en JSON avec un jeton Firebase Bearer. Il faut fournir au serveur adminAuth, access, un stockage dédié, choosePair et les adresses wifiIPs de l’établissement. Utiliser uniquement en connexion directe, jamais avec une adresse de proxy autorisée. Aucune route TV ni géolocalisation exposée. Ne pas activer en production avant les essais sur deux réseaux, la configuration HTTPS et la gestion du cycle de vie des salles.
 
 Le téléphone envoie type=create avec name et reçoit code et state. Pour join, fournir code et name. Les autres commandes prennent code et renvoient la vue personnelle. Utiliser start avec seconds et tipsy facultatifs, liveState pour la reprise et les échéances, clue avec roundNumber et turn, vote avec roundNumber, ballot et target. Après un refus de commande, relire la vue personnelle. Limites en mémoire de 180 requêtes et 10 tentatives de jonction par minute et par compte. Les tests utilisent un serveur HTTP local et une identité simulée. Aucun branchement au service déployé.
+
+### Durée des invitations du Comptoir
+
+Le salon d’attente expire quinze minutes après sa création, y compris pour le propriétaire. Le téléphone reçoit expiresAt en millisecondes Unix. Une arrivée ou une reconnexion ne prolonge pas le code. Une partie démarrée échappe à cette limite. Le résultat reste accessible aux membres pendant 24 heures après la fin.
+
+Le stockage dédié est nettoyé à la création et à la consultation d’une salle expirée. Il ne s’agit pas d’une purge en arrière-plan. Pour les anciens salons sans date, la restauration reprend la dernière création enregistrée pour l’hôte si elle existe. Sans aucune date fiable, l’accès est refusé et le salon doit être examiné avant migration. Les parties en cours abandonnées restent à traiter.

@@ -2,7 +2,20 @@
 export class RoomStore {
  #rooms=new Map();
  #last=new Map();
- constructor(snapshot){if(snapshot){this.#rooms=new Map(snapshot.rooms);this.#last=new Map(snapshot.last);}}
+ constructor(snapshot){
+  if(!snapshot)return;
+  this.#rooms=new Map(snapshot.rooms);
+  this.#last=new Map(snapshot.last);
+  // Older Comptoir lobbies omitted createdAt. Only one unfinished room
+  // per host is allowed, so the last creation belongs to this lobby.
+  for(const [code,row] of this.#rooms){
+   const {game}=row;
+   if(game.kind!=='comptoir'||game.phase!=='lobby'||game.createdAt!=null)continue;
+   const createdAt=this.#last.get(game.owner);
+   if(Number.isSafeInteger(createdAt))
+    this.#rooms.set(code,{...row,game:{...game,createdAt}});
+  }
+ }
  snapshot(){return structuredClone({rooms:[...this.#rooms],last:[...this.#last]});}
  codes(){return [...this.#rooms.keys()];}
  create(code,game,now){
