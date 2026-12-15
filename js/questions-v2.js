@@ -320,4 +320,64 @@ for (const [category, question, choices, correct, level] of expansion28) {
   bank.push(item);
   difficulty.push(level);
 }
+// 15 décembre 2026 — ID 775 à 824
+const expansion29 = [
+  ["Géographie","Dans la baie de San Francisco, quelle île a longtemps accueilli des détenus plutôt que des touristes ?",["Ellis Island","Alcatraz","Liberty Island","Manhattan"],1,2],
+  ["Géographie","Quel volcan domine le golfe de Naples ?",["L’Etna","Le Stromboli","Le mont Fuji","Le Vésuve"],3,1],
+  ["Géographie","Dans quelle capitale peut-on monter dans la grande roue du Prater ?",["Berlin","Budapest","Vienne","Prague"],2,3],
+  ["Géographie","À l’atterrissage à Faro, dans quelle région portugaise pose-t-on ses valises ?",["L’Algarve","L’Alentejo","Le Minho","La région de Lisbonne"],0,4],
+  ["Géographie","Quels pays se partagent les chutes d’Iguazú ?",["Le Pérou et la Bolivie","Le Chili et l’Argentine","L’Argentine et le Brésil","Le Brésil et l’Uruguay"],2,3],
+  ["Sciences","Phobos et Déimos sont les deux lunes de quelle planète ?",["Mars","Vénus","Saturne","Mercure"],0,2],
+  ["Sciences","Quelle planète a été localisée grâce aux calculs des astronomes avant d’être reconnue au télescope ?",["Vénus","Neptune","Mercure","Saturne"],1,3],
+  ["Sciences","Entre quelles planètes se trouve la ceinture d’astéroïdes qui abrite Cérès ?",["Vénus et la Terre","Mars et Jupiter","Jupiter et Saturne","Uranus et Neptune"],1,2],
+  ["Sciences","Laquelle des huit planètes du Système solaire a le plus petit diamètre ?",["Mars","Vénus","La Terre","Mercure"],3,1],
+  ["Sciences","Quel satellite de Pluton mesure environ la moitié du diamètre de sa planète naine ?",["Titan","Europe","Charon","Triton"],2,4],
+  ["Sport","Au curling classique à quatre joueurs par équipe, combien de pierres chaque camp peut-il lancer par manche complète ?",["4","6","10","8"],3,3],
+  ["Sport","Au 4 × 100 m en athlétisme, que faut-il transmettre au partenaire qui prend le relais ?",["Un témoin","Un brassard","Un fanion","Un anneau"],0,1],
+  ["Sport","Au tennis, dans un jeu décisif standard, tous les combien de points change-t-on de côté ?",["2","4","6","7"],2,4],
+  ["Sport","Quelle course termine la deuxième journée du décathlon masculin en plein air ?",["Le 400 m","Le 1 500 m","Le 800 m","Le 5 000 m"],1,3],
+  ["Sport","Dans quelle course d’athlétisme sur piste risque-t-on de finir les chaussettes trempées à cause de la rivière ?",["Le 400 m haies","Le 10 000 m","Le 110 m haies","Le 3 000 m steeple"],3,2],
+  ["Culture","Dans Le Petit Prince, quel animal demande au héros de l’apprivoiser ?",["Le renard","Le serpent","Le mouton","Le loup"],0,1],
+  ["Culture","Chez Molière, dans quelle pièce Harpagon cherche-t-il à marier sa fille sans verser de dot ?",["L’Avare","Le Malade imaginaire","Tartuffe","Le Bourgeois gentilhomme"],0,3],
+  ["Culture","Chez Disney, qui sert de conscience à Pinocchio ?",["Geppetto","Figaro","Stromboli","Jiminy Cricket"],3,2],
+  ["Culture","Dans Notre-Dame de Paris de Victor Hugo, qui fait sonner les cloches de la cathédrale ?",["Phœbus","Quasimodo","Claude Frollo","Pierre Gringoire"],1,1],
+  ["Culture","À Versailles, combien de miroirs composent le décor de la galerie des Glaces ?",["117","217","357","517"],2,4],
+  ["Culture générale","Le nom LEGO vient du danois « leg godt ». Que signifie cette expression ?",["Construis grand","Rêve encore","Joue bien","Assemble tout"],2,3],
+  ["Culture générale","Sur le plateau classique américain de Clue, le cousin du Cluedo, combien de pièces du manoir peut-on visiter ?",["6","9","8","12"],1,3],
+  ["Culture générale","À CATAN, quel total aux dés réveille le voleur et prive tout le monde de production pour ce lancer ?",["2","6","12","7"],3,2],
+  ["Culture générale","Qui a créé Tetris, le jeu qui donne envie de ranger le coffre avant de partir en vacances ?",["Alexeï Pajitnov","Shigeru Miyamoto","Hideo Kojima","Nolan Bushnell"],0,4],
+  ["Culture générale","Dans quel pays les premières bornes de Pac-Man ont-elles fait leur apparition en mai 1980 ?",["Les États-Unis","Le Japon","La Corée du Sud","Le Royaume-Uni"],1,2],
+  ["Histoire","Qui a posé le premier pied sur la Lune ?",["Buzz Aldrin","Youri Gagarine","Neil Armstrong","John Glenn"],2,1],
+  ["Histoire","En France, en quelle année l’ordonnance accordant aux femmes le droit de voter et d’être élues a-t-elle été signée ?",["1944","1936","1945","1958"],0,3],
+  ["Histoire","Sur la pierre de Rosette, quelle écriture accompagne les hiéroglyphes et le démotique ?",["L’alphabet latin","Le cunéiforme","L’alphabet phénicien","L’alphabet grec"],3,4],
+  ["Histoire","Dans quelle ville les premiers Jeux olympiques de l’ère moderne se sont-ils ouverts en 1896 ?",["Paris","Rome","Athènes","Londres"],2,2],
+  ["Histoire","Quelle innovation postale le Penny Black britannique, autrefois découpé à la main, a-t-il inaugurée ?",["La carte postale","Le timbre-poste","L’enveloppe à fenêtre","Le mandat postal"],1,2],
+  ["Cinéma","Dans Le Monde de Nemo, quel poisson est le héros orange rayé de blanc ?",["Un poisson-lune","Un poisson-globe","Un poisson-ange","Un poisson-clown"],3,2],
+  ["Cinéma","Dans Là-haut, quel âge a Carl quand il se lance dans son grand voyage ?",["65 ans","78 ans","72 ans","85 ans"],1,4],
+  ["Cinéma","Dans Vice-Versa, dans quelle ville Riley déménage-t-elle pour le nouveau travail de son père ?",["San Francisco","Seattle","Miami","Boston"],0,3],
+  ["Cinéma","Dans Coco, quel instrument Miguel fabrique-t-il en s’inspirant de celui de son idole ?",["Un violon","Un accordéon","Une trompette","Une guitare"],3,1],
+  ["Cinéma","Dans WALL-E, comment s’appelle la sonde robotisée qui bouleverse la vie du petit compacteur ?",["AVA","ADA","EVE","IVY"],2,3],
+  ["Musique","Quel groupe emmené par Debbie Harry a enregistré Heart of Glass ?",["Blondie","The Pretenders","Eurythmics","The Bangles"],0,2],
+  ["Musique","Quel guitariste de Queen a construit sa Red Special à la maison avec son père Harold ?",["David Gilmour","Brian May","Jimmy Page","Eric Clapton"],1,3],
+  ["Musique","Avec quelle chanson Dana International a-t-elle gagné l’Eurovision en 1998 ?",["Believe","Euphoria","Diva","Satellite"],2,4],
+  ["Musique","Quel duo réunissait Annie Lennox et Dave Stewart sur Sweet Dreams (Are Made of This) ?",["Roxette","Erasure","Soft Cell","Eurythmics"],3,3],
+  ["Musique","Avant de prendre le micro des Foo Fighters, de quel instrument Dave Grohl jouait-il dans Nirvana ?",["La batterie","La basse","Le clavier","Le saxophone"],0,1],
+  ["Gastronomie","Pour éviter un tzatziki trop liquide, quel légume râpé presse-t-on avant de le mélanger au yaourt ?",["La carotte","Le céleri-rave","Le radis noir","Le concombre"],3,1],
+  ["Gastronomie","Des pois chiches mixés avec du cumin, façonnés en boulettes et servis dans une pita… Qu’a-t-on commandé ?",["Des arancini","Des gnocchis","Des falafels","Des accras de morue"],2,2],
+  ["Gastronomie","Sur une tarte banoffee classique, quel fruit se glisse entre le caramel et la crème ?",["La poire","La banane","La pomme","La mangue"],1,3],
+  ["Gastronomie","Dans une quesadilla, quelles galettes de maïs ou de blé enveloppent le fromage fondu ?",["Des tortillas","Des blinis","Des naans","Des crêpes de sarrasin"],0,2],
+  ["Gastronomie","Quel légume rôti puis réduit en purée donne sa texture au baba ganoush ?",["Le poivron","La courgette","La betterave","L’aubergine"],3,4],
+  ["Nature","Dans Le Roi Lion, Timon est un représentant de quelle espèce ?",["Le fennec","Le suricate","Le phacochère","Le raton laveur"],1,1],
+  ["Nature","Qu’est-ce qui donne parfois une teinte verte au pelage du paresseux ?",["Du pollen","De la sève","Des algues","Des plumes collées"],2,3],
+  ["Nature","Chez le manchot empereur, où le père installe-t-il l’œuf pour l’isoler de la glace ?",["Sur ses pieds","Sous une aile","Dans un trou de neige","Au bout de son bec"],0,2],
+  ["Nature","Quel métal présent dans l’hémocyanine donne au sang oxygéné du poulpe sa couleur bleue ?",["Le fer","Le cuivre","Le zinc","L’argent"],1,4],
+  ["Nature","À quoi servent les milliers de récepteurs dans le bec de l’ornithorynque quand l’eau est trouble ?",["À stocker de l’air","À filtrer le sel","À se repérer sous l’eau","À produire de la lumière"],2,2]
+];
+for (const [category, question, choices, correct, level] of expansion29) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

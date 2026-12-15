@@ -136,3 +136,9 @@ Lecture des quatre propositions et du corrigé de chaque question. Comparaison a
 Les huit nouvelles fiches conservent chacune la catégorie et le niveau de la question retirée. Références et explications dans `js/question-review.js`. Les 92 autres questions du lot restent en attente documentaire. Pour la 437, distinguer la mesure directe de pression de son utilisation par un altimètre barométrique.
 
 Après ce lot, 775 identifiants dont 89 archivés et 686 actifs. Les 251 fiches vérifiées incluent les huit remplacements. Gain net de zéro question active.
+
+## Extension du 15 décembre 2026 — identifiants 775 à 824
+
+Depuis la base 7a0ccc4, ajout de 50 questions actives, cinq par catégorie. Le lot comprend 25 faciles, 15 intermédiaires et 10 difficiles. Chaque fiche de js/question-review.js indique son explication, la référence consultée et la date. Les difficultés sont estimées.
+
+Après ajout, 825 identifiants dont 736 actifs et 89 archivés. Parmi les actives, 301 ont une fiche vérifiée et 435 restent en attente. L’audit des anciennes questions reprend à 480.
