@@ -2,6 +2,11 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+762:{"status":"verified","source":"https://www.acbl.org/learn/","explanation":"Les cartes sont distribuées une à une entre les quatre joueurs. Chacun termine avec treize cartes en main.","checkedAt":"2026-12-15"},
+763:{"status":"verified","source":"https://d23.com/a-to-z/lion-king-the-film/","explanation":"Simba est le fils du roi Mufasa. Il rencontre Timon et Pumbaa pendant son exil.","checkedAt":"2026-12-15"},
+764:{"status":"verified","source":"https://www.bbcgoodfood.com/recipes/gazpacho","explanation":"Le gaspacho est une soupe froide. Dans cette recette, les tomates sont mixées avec les autres légumes avant le passage au frais.","checkedAt":"2026-12-15"},
+765:{"status":"verified","source":"https://www.nhlbi.nih.gov/health/lungs/breathing-benefits","explanation":"L’oxygène traverse la paroi très fine des alvéoles pour rejoindre les capillaires sanguins. Le dioxyde de carbone fait le trajet inverse.","checkedAt":"2026-12-15"},
+766:{"status":"verified","source":"https://www.theifab.com/laws/latest/the-penalty-kick/","explanation":"La loi 14 autorise le tireur à jouer du talon si le ballon se déplace vers l’avant.","checkedAt":"2026-12-15"},
 759:{"status":"verified","source":"https://www.academiedugout.fr/recettes/baba-au-rhum-de-votre_5168_2","explanation":"Le baba est imbibé d’un sirop parfumé aux agrumes et à la vanille. Dans cette recette, le rhum intervient à la finition.","checkedAt":"2026-12-15"},
 760:{"status":"verified","source":"https://www.larousse.fr/dictionnaires/francais/massepain/49726","explanation":"Le massepain est une confiserie réalisée à partir de pâte d’amandes.","checkedAt":"2026-12-15"},
 761:{"status":"verified","source":"https://periodic-table.rsc.org/element/13/aluminium","explanation":"L’aluminium, élément numéro 13, se retrouve dans les feuilles d’emballage, les canettes et certains fûts de bière.","checkedAt":"2026-12-15"},

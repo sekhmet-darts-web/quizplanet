@@ -96,3 +96,22 @@ Chaque entrée de remplacement doit porter `archived: true`, sa propre fiche `re
 Avant la première échéance, le résultat est `null`. Ensuite, `empty` indique une absence de candidates, `blocked` fournit les manques par catégorie et niveau dans `shortages` sans proposer de changements partiels, et `ready` fournit les couples de remplacement dans `changes`. Les identifiants en double déclenchent une erreur.
 
 Ce contrôle ne publie rien. La rédaction reste responsable des sources et des doublons de sens. La simulation ne persiste pas les dates de retrait et ne déclenche aucune écriture dans Firebase.
+
+
+## Audit éditorial du 15 décembre 2026 — lot 3
+
+Base `f3712d412fe5209236ff85320b7034d21ce76f05`. Les 100 premières questions actives en attente à partir de 230, classées par identifiant, couvrent les dix catégories. Le lot initial comprend 45 faciles, 46 intermédiaires et 9 difficiles. Dernier identifiant étudié 350. **Reprendre à 351**.
+
+Lecture des libellés, des quatre choix et des corrigés. Comparaison aux 686 actives par mots communs, réponses normalisées et associations inversées. Les questions 230 et 474 demandent respectivement le roi et la date de Marignan. Les questions 270 et 436 portent sur deux propriétés de l’iris. Les questions 244 et 298 ont la même réponse mais concernent la tarte Tatin et le cidre. Ces paires sont conservées.
+
+| ID archivé | Remplacement | Motif |
+| --- | --- | --- |
+| 258 | 762 | Un jeu « standard » est ambigu. Préciser le bridge et demander le nombre de cartes par main. |
+| 290 | 763 | Le titre donnait l’animal. Demander le père de Simba et retirer l’exception du test. |
+| 299 | 764 | Le pluriel « carottes » donnait la réponse. Remplacer par une question sur le gaspacho. |
+| 315 | 765 | « Pulmonaires » suggérait le poumon, déjà demandé indirectement en 266. Interroger sur le lieu des échanges gazeux. |
+| 318 | 766 | La crosse et la balle sur gazon pouvaient aussi évoquer le polo proposé parmi les choix. Remplacer par la règle de la talonnade sur penalty. |
+
+Chaque remplacement garde la catégorie et le niveau interne de l’original. Les cinq fiches de `js/question-review.js` indiquent la référence consultée, la date et l’explication. Les 95 autres questions restent en attente documentaire. Lors de leur vérification, préciser en particulier le contexte des règles du bowling en 273 et l’usage du mot « bail » en 341.
+
+Le test de détection couvre désormais le pluriel régulier en « s ». Il ne traite pas toutes les flexions ni les indices indirects. Le cas 664 reste admis car le pied de départ est une donnée nécessaire.

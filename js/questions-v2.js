@@ -288,4 +288,18 @@ for (const [category, question, choices, correct, level] of expansion26) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion27 = [
+  ["Culture générale","Au bridge à quatre, combien de cartes chaque joueur reçoit-il à la donne ?",["8","10","13","16"],2,2],
+  ["Cinéma","Dans Le Roi lion de 1994, qui est le père de Simba ?",["Mufasa","Scar","Rafiki","Timon"],0,1],
+  ["Gastronomie","En terrasse, comment sert-on traditionnellement le gaspacho espagnol à la tomate ?",["Bouillant","Frémissant","Tiède","Froid"],3,1],
+  ["Sciences","Dans quelles petites poches d’air se font les échanges gazeux entre l’air inspiré et le sang ?",["Les bronches","Les alvéoles","Les sinus","Les narines"],1,3],
+  ["Sport","Au football, un joueur tire un penalty du talon. Que dit la règle sur la direction du ballon ?",["Le ballon doit partir vers l’avant","Le ballon doit partir vers l’arrière","Le ballon doit partir strictement de côté","La talonnade est toujours interdite"],0,3]
+];
+for (const [category, question, choices, correct, level] of expansion27) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
