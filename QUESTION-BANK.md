@@ -158,3 +158,13 @@ Comparaison des réponses normalisées et des inversions question/réponse avec 
 Trois corrections sourcées à identifiants, réponses et niveaux constants. La 542 autorise une victoire sous 21, la 550 précise le volley en salle et la 573 distingue le sceau royal de la signature. Références, explications et dates dans js/question-review.js.
 
 Le stock reste de 736 actives et 89 archives. Les 304 fiches vérifiées laissent 432 questions à documenter, dont 75 dans ce lot. Le parcours des anciennes questions en attente a atteint la fin de la banque. Pour la suite, sélectionner les fiches encore en attente par statut, sans compter un nouveau passage comme une vérification.
+
+## Documentation du 15 décembre 2026 — 30 anciennes questions
+
+Sur la base 90fb812, 30 fiches actives en attente sont documentées, sans modifier les énoncés, les choix, les identifiants ou les niveaux. Les références et les explications sont dans js/question-review.js. Pour certaines fiches UNESCO dont l’ouverture directe a échoué, les extraits indexés du site ont permis de vérifier les réponses.
+
+- Géographie (14) — 24, 58, 134, 150, 206, 260, 262, 264, 265, 314, 342, 432, 463, 578.
+- Histoire (9) — 74, 75, 104, 229, 284, 286, 384, 444, 475.
+- Culture générale (7) — 3, 17, 369, 400, 429, 430, 431.
+
+Sur 736 actives, les fiches vérifiées passent de 306 à 336. Il reste 400 fiches en attente et 89 archives distinctes. Aucun ajout net.
