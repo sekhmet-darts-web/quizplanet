@@ -217,4 +217,63 @@ for (const [category, question, choices, correct, level] of expansion24) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion25 = [
+  ["Géographie","Dans quelle ville peut-on traverser le Tower Bridge entre ses deux grandes tours ?",["Dublin","Amsterdam","Édimbourg","Londres"],3,1],
+  ["Géographie","Sur quel archipel peut-on voir les volcans Kīlauea et Mauna Loa ?",["Hawaï","Les Açores","Les Canaries","Les Baléares"],0,2],
+  ["Géographie","Dans quel État américain peut-on explorer les zones humides des Everglades ?",["Le Texas","La Louisiane","La Californie","La Floride"],3,2],
+  ["Géographie","Yellowstone en abrite plus de 500 en activité. De quoi s’agit-il ?",["De geysers","De volcans","De glaciers","De cascades de plus de 100 m"],0,3],
+  ["Géographie","Quel lac détient le record de profondeur aux États-Unis ?",["Le lac Michigan","Crater Lake","Le lac Tahoe","Le lac Érié"],1,4],
+  ["Sciences","Si on repeignait les océans en bleu sur un globe, quelle part de la surface faudrait-il couvrir environ ?",["29 %","71 %","48 %","95 %"],1,1],
+  ["Sciences","Pourquoi l’été commence-t-il en Australie quand l’hiver commence en France métropolitaine ?",["L’axe terrestre est incliné","La Terre change de sens de rotation","La Lune masque le Soleil","Le Soleil se refroidit en décembre"],0,2],
+  ["Sciences","Au cœur du Soleil, quelle transformation fournit l’énergie qui nous éclaire ?",["La fusion nucléaire","La combustion du charbon","La fermentation","La photosynthèse"],0,2],
+  ["Sciences","Quelle distance correspond à peu près à une unité astronomique ?",["384 000 km","15 millions de km","150 millions de km","Un milliard de km"],2,3],
+  ["Sciences","Quel nom donne-t-on à la couche du Soleil que nous voyons comme sa surface ?",["La photosphère","La magnétosphère","La stratosphère","La couronne"],0,4],
+  ["Sport","Au tennis, tu gagnes les deux premiers points de ton jeu de service. Quel est le score ?",["2-0","15-0","40-0","30-0"],3,1],
+  ["Sport","Au foot, quelle est la durée maximale de la pause entre les deux mi-temps réglementaires selon la loi 7 ?",["5 minutes","15 minutes","20 minutes","30 minutes"],1,2],
+  ["Sport","Au tennis, que vaut le mot anglais « love » sur le tableau des scores ?",["Égalité","Avantage","Zéro","Balle de match"],2,3],
+  ["Sport","À quel score en jeux démarre un jeu décisif classique dans une manche standard avec tie-break ?",["6-6","5-5","6-5","7-6"],0,3],
+  ["Sport","Au football, que peut faire l’arbitre du temps additionnel minimal affiché par le quatrième arbitre ?",["Le raccourcir uniquement","Le modifier dans les deux sens","L’allonger uniquement","Ni l’allonger ni le raccourcir"],2,4],
+  ["Culture","Quel produit du supermarché Andy Warhol a-t-il décliné sur 32 toiles Campbell’s en 1962 ?",["Des boîtes de soupe","Des paquets de céréales","Des bouteilles de soda","Des pots de moutarde"],0,1],
+  ["Culture","À quel fromage Salvador Dalí comparait-il les montres molles de La Persistance de la mémoire ?",["Au parmesan","Au camembert","Au comté","À la mozzarella"],1,2],
+  ["Culture","Combien de figures féminines occupent le tableau Les Demoiselles d’Avignon ?",["Trois","Quatre","Sept","Cinq"],3,3],
+  ["Culture","Quel arbre sombre se dresse à gauche de La Nuit étoilée de Van Gogh ?",["Un saule pleureur","Un palmier","Un cyprès","Un bouleau"],2,3],
+  ["Culture","Quel architecte danois a imaginé les célèbres voiles de l’opéra de Sydney ?",["Jørn Utzon","Renzo Piano","Frank Gehry","Oscar Niemeyer"],0,4],
+  ["Culture générale","Aux échecs, quelle pièce peut sauter par-dessus les autres en se déplaçant en L ?",["Le cavalier","La dame","Le fou","La tour"],0,1],
+  ["Culture générale","Tu installes un échiquier classique. Sur quelle couleur de case poses-tu la dame noire ?",["Une case blanche","Au choix du joueur noir","Une case noire","Cela dépend de qui commence"],2,3],
+  ["Culture générale","Combien de rayons dépassent de la couronne de la statue de la Liberté à New York ?",["Cinq","Sept","Neuf","Douze"],1,3],
+  ["Culture générale","Aux échecs, ton roi n’est pas en échec mais tu n’as aucun coup légal. Comment s’appelle cette situation ?",["Le pat","Le mat","Le roque","La prise en passant"],0,4],
+  ["Culture générale","Quel produit vendait l’entreprise suédoise qui portait le même nom que le groupe ABBA ?",["Des conserves de poisson","Des meubles en kit","Des pneus","Des disques vinyles"],0,4],
+  ["Histoire","Quelle date américaine est inscrite en chiffres romains sur la tablette de la statue de la Liberté ?",["Le 14 juillet 1789","Le 8 mai 1945","Le 11 novembre 1918","Le 4 juillet 1776"],3,1],
+  ["Histoire","Quel président américain a fixé en 1961 l’objectif d’envoyer des hommes sur la Lune et de les ramener ?",["Richard Nixon","John F. Kennedy","George Washington","Ronald Reagan"],1,2],
+  ["Histoire","Quel ingénieur, célèbre pour sa tour parisienne, a conçu l’ossature en fer de la statue de la Liberté ?",["Louis Pasteur","Gustave Eiffel","Jean Nouvel","Ferdinand de Lesseps"],1,2],
+  ["Histoire","Quel était le nom du module lunaire d’Apollo 11 dans lequel Neil Armstrong et Buzz Aldrin ont aluni ?",["Columbia","Atlantis","Eagle","Discovery"],2,3],
+  ["Histoire","Quel navire français a transporté la statue de la Liberté démontée jusqu’à New York en 1885 ?",["Le France","L’Isère","Le Normandie","La Belle Poule"],1,5],
+  ["Cinéma","Dans le premier Toy Story, comment s’appelle le petit garçon dont Woody est le jouet préféré ?",["Sid","Kevin","Andy","Charlie"],2,1],
+  ["Cinéma","Que fait WALL-E des détritus qu’il ramasse sur Terre ?",["Il les envoie sur Mars","Il les transforme en fleurs","Il les compacte en cubes","Il les vend aux enchères"],2,1],
+  ["Cinéma","Dans Cars, sur quelle route mythique Flash McQueen fait-il un détour ?",["La Nationale 7","La Route de la soie","La Route 66","La Panaméricaine"],2,2],
+  ["Cinéma","Dans Ratatouille, quel grand chef inspire Rémy grâce à son livre de cuisine ?",["Alfredo Linguini","Anton Ego","Skinner","Auguste Gusteau"],3,3],
+  ["Cinéma","Aux Oscars de 1995, quel film a décroché à la fois le meilleur film et la meilleure réalisation pour Robert Zemeckis ?",["Pulp Fiction","Forrest Gump","Speed","Le Roi lion"],1,3],
+  ["Musique","Sur quelle pochette les Beatles traversent-ils la rue en file indienne sur un passage piéton ?",["Help!","Let It Be","Revolver","Abbey Road"],3,1],
+  ["Musique","Avec quelle chanson ABBA a-t-il remporté l’Eurovision en 1974 ?",["Fernando","Mamma Mia","Super Trouper","Waterloo"],3,2],
+  ["Musique","Pour quel dessin animé Elton John et Tim Rice ont-ils signé Can You Feel the Love Tonight ?",["Aladdin","Mulan","Le Roi lion","La Belle et la Bête"],2,3],
+  ["Musique","Avant de devenir Hey Jude, comment commençait le titre de travail de cette chanson des Beatles ?",["Hey Joe","Hey Jules","Hey Jack","Hey John"],1,3],
+  ["Musique","De quel film Pixar vient If I Didn’t Have You, chanson récompensée aux Oscars de 2002 ?",["Toy Story 2","1001 Pattes","Le Monde de Nemo","Monstres et Cie"],3,4],
+  ["Gastronomie","Quel fruit réduit en purée accompagne le prosecco dans un Bellini classique ?",["La fraise","La mangue","La poire","La pêche blanche"],3,1],
+  ["Gastronomie","Quel spiritueux rejoint le citron vert et le sucre dans le Daiquiri classique ?",["Le gin","La vodka","Le cognac","Le rhum blanc"],3,2],
+  ["Gastronomie","Malgré son nom, quel spiritueux sert de base à l’Espresso Martini classique ?",["Le gin","Le whisky","La vodka","La tequila"],2,2],
+  ["Gastronomie","On écrase du citron vert avec du sucre au comptoir. Quel alcool ajoute-t-on pour une caïpirinha classique ?",["Le mezcal","La cachaça","Le pisco","La grappa"],1,3],
+  ["Gastronomie","Quel sirop à base d’amande entre dans la recette du Mai Tai de l’IBA ?",["Le sirop de grenadine","Le sirop de gomme","Le sirop d’agave","Le sirop d’orgeat"],3,4],
+  ["Nature","Quand un éléphant boit, où envoie-t-il l’eau aspirée avec sa trompe ?",["Dans sa bouche","Directement dans son estomac","Dans ses oreilles","Dans une poche sous son menton"],0,1],
+  ["Nature","À quoi sert surtout la longue queue du guépard quand il change brusquement de direction en pleine course ?",["À balayer les traces","À le guider comme un gouvernail","À faire du bruit","À soulever la poussière"],1,2],
+  ["Nature","Quand il fait chaud, quel rôle jouent les grandes oreilles de l’éléphant qui s’évente ?",["Elles stockent de l’eau","Elles fabriquent de la sueur","Elles évacuent la chaleur","Elles absorbent l’humidité de l’air"],2,2],
+  ["Nature","Sous sa belle apparence blanche, comment est fait le poil de garde de l’ours polaire ?",["Il est transparent et creux","Il est blanc et plein","Il est noir et plat","Il est gris et écailleux"],0,3],
+  ["Nature","Lequel de ces grands félins peut ronronner mais ne peut pas rugir ?",["Le lion","Le guépard","Le tigre","Le léopard"],1,4]
+];
+for (const [category, question, choices, correct, level] of expansion25) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
