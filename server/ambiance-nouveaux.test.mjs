@@ -113,3 +113,28 @@ test('Red Flag écarte les manches sans verdict, conserve les votes à égalité
     assert.ok(!redSummary(ballots).some(t=>t.startsWith('Le plus')));
   }
 });
+
+test('Dilemme, historique repliable avec les deux choix et seulement les totaux autorisés',()=>{
+  const history=[[2,2],[0,4],null,[3,1],null].map((totals,i)=>({
+    round:i+1,options:['Mer','Montagne'],...(totals?{totals,majority:[null,1,null,0][i]}:{skipped:true})
+  }));
+  const nodes=[];
+  renderNew({kind:'dilemme',round:5,phase:'fin',history,options:history[4].options,score:1,result:{skipped:true}},
+    (tag,text,parent)=>{const node={tag,text,parent};nodes.push(node);return node;});
+  const details=nodes.find(n=>n.tag==='details');
+  assert.ok(details);
+  const items=nodes.filter(n=>n.parent===details).map(n=>n.text);
+  assert.equal(items[0],'Revoir les cinq dilemmes');
+  assert.deepEqual(items.slice(1,7),['Manche 1 · Égalité','A · Mer · 2 voix','B · Montagne · 2 voix',
+    'Manche 2 · Majorité B','A · Mer · 0 voix','B · Montagne · 4 voix']);
+  assert.deepEqual(items.slice(-3),['Manche 5 · Moins de trois votes','A · Mer','B · Montagne']);
+});
+
+test('Qui de nous affiche les personnes ex æquo et les manches sans quorum au bilan',()=>{
+  const texts=[];
+  renderNew({kind:'qui-de-nous',phase:'fin',skipped:true,question:'Dernière question',highlights:[
+    {round:1,question:'Qui chante ?',leaders:['Léa','Sam'],votes:2},
+    {round:2,question:'Qui danse ?',skipped:true}]},
+    (_,text)=>texts.push(text));
+  assert.deepEqual(texts.slice(-4),['1 · Qui chante ?','Léa et Sam · 2 voix chacun','2 · Qui danse ?','Moins de trois votes']);
+});
