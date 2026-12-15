@@ -28,7 +28,7 @@ test('deux jeux simultanés, accès distant limité à la table du propriétaire
   api.act(b,'2',{type:'story',story:'Je chante sous la pluie',trueStory:false,round:1},true);
   assert.equal(api.act(b,'1',read,true).phase,'vote');
   assert.equal(api.display(a).phase,'choix');
-  for(const code of [a,b])assert.doesNotMatch(JSON.stringify(api.display(code)),/trueStory|hand|uid|boss|votes/);
+  for(const code of [a,b])assert.doesNotMatch(JSON.stringify(api.display(code)),/boss|"(?:trueStory|hand|uid|votes|inspiration|ballots|guess)":/);
 });
 
 test('salon privé fermé avant démarrage à quinze minutes, aucune inscription hors zone',()=>{

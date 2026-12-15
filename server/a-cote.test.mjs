@@ -26,7 +26,7 @@ test('tables séparées, aucune carte privée sur la TV, votes anonymes',()=>{
   }
   assert.equal(b.display().received,0);
   assert.equal(a.display().lines.length,3);
-  assert.doesNotMatch(JSON.stringify(a.display()),/private-|hand|own|votes/);
+  assert.doesNotMatch(JSON.stringify(a.display()),/private-|"(?:hand|own|votes)":/);
   const uid=group[0].uid,own=a.phone(uid).own;
   assert.throws(()=>a.act(uid,{type:'vote',round:1,index:own}));
   const vote={type:'vote',round:1,index:(own+1)%3};

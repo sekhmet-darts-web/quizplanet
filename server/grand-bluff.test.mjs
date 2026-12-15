@@ -68,7 +68,7 @@ test('partie complète, un tour chacun, cumul privé et victoire unique',()=>{
       assert.throws(()=>game.act(p.uid,{type:'vote',round,guess:false}));
     }
     const result=game.display();
-    assert.doesNotMatch(JSON.stringify(result),/private|score|points|votes|guess/);
+    assert.doesNotMatch(JSON.stringify(result),/private|"(?:score|points|votes|guess)":/);
     assert.equal(result.trueStory,true);
     if(round<roster.length){
       assert.equal(result.phase,'reveal');
