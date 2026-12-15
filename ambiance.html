@@ -25,7 +25,7 @@ strong,time{display:block;text-align:center;font-size:1.8rem;color:#91efca;font-
 footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
 </style>
 <main>
-<header>QUIZPLANET <span id="room"></span></header>
+<header><a style="color:inherit" href="./bar.html">← MENU</a> <span id="room"></span></header>
 <h1 id="title">Jeux d’ambiance</h1>
 <p role="alert" id="notice"></p>
 <section id="play">Ouvre cette page depuis le menu connecté du bar.</section>
@@ -34,6 +34,7 @@ footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
 <script type="module">
 import {mount} from './js/ambiance.mjs';
 import {renderNew} from './js/ambiance-nouveaux.mjs';
-if(typeof window.comptoirToken==='function')mount(window.comptoirToken,renderNew);
+import {play} from './js/bar-auth.mjs';
+play(token=>mount(token,renderNew));
 </script>
 </html>
