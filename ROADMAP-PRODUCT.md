@@ -142,3 +142,9 @@ Essais locaux avec identités et réseaux simulés. Validation Firebase réelle,
 - Les Infiltrés du Comptoir dispose de 80 paires, d’une aide sur les rôles et d’indications sur l’ordre de parole. Les indices restent à 30 secondes par défaut, sans bonus de vitesse.
 
 Les 115 ajouts sont propres aux jeux d’ambiance et exclus des compteurs du quiz. Les combinaisons sont théoriques. Les parcours simulés restent à confronter à un essai en salle.
+
+### Identité du lieu et choix du jeu
+
+Le titre et la flèche ouvrent le résumé sans connexion au jeu. Le bouton Jouer ouvre ensuite la page choisie. Le menu et les deux pages de jeu utilisent venue.css. Le thème par défaut de Sekhmet Rochefort associe bleu nuit, or, turquoise et disque solaire ailé.
+
+Pour préparer un autre établissement, exécuter `node server/theme-preview.mjs > apercu.html` dans une copie locale du projet et ouvrir le fichier dans le navigateur. Les réglages restent locaux. Copier le JSON validé dans la variable BAR_THEME_JSON de l’instance concernée, puis redémarrer cette instance en dehors des parties car les salles sont en mémoire. Le nom et la ville sont du texte, les quatre couleurs sont contrôlées et le motif égyptien peut être désactivé. L’éditeur ne fait pas partie des pages servies aux joueurs et ne change aucun droit.
