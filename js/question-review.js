@@ -341,7 +341,11 @@ export const reviews=Object.freeze({
 477:{"status":"verified","source":"https://www.festival-cannes.com/f/le-cinquieme-element/","explanation":"Luc Besson a réalisé Le Cinquième Élément, présenté hors compétition à Cannes en 1997.","checkedAt":"2026-12-14"},
 7:{"status":"verified","source":"https://science.nasa.gov/mars/facts/","explanation":"Mars doit sa couleur rouge à l’oxydation du fer présent dans ses roches et poussières.","checkedAt":"2026-12-14"},
 28:{"status":"verified","source":"https://science.nasa.gov/mercury/facts/","explanation":"Mercure orbite à environ 58 millions de kilomètres du Soleil en moyenne.","checkedAt":"2026-12-14"},
-138:{"status":"verified","source":"https://science.nasa.gov/jupiter/jupiter-facts/","explanation":"La Grande Tache rouge est une immense tempête dans l’atmosphère de Jupiter.","checkedAt":"2026-12-14"},503:{status:"verified",source:"https://science.nasa.gov/mars/facts/",explanation:"Le dioxyde de carbone domine la fine atmosphère martienne, qui contient aussi de l’azote et de l’argon.",checkedAt:"2026-12-14"}});
+138:{"status":"verified","source":"https://science.nasa.gov/jupiter/jupiter-facts/","explanation":"La Grande Tache rouge est une immense tempête dans l’atmosphère de Jupiter.","checkedAt":"2026-12-14"},503:{status:"verified",source:"https://science.nasa.gov/mars/facts/",explanation:"Le dioxyde de carbone domine la fine atmosphère martienne, qui contient aussi de l’azote et de l’argon.",checkedAt:"2026-12-14"},
+80:{status:"verified",source:"https://www.lucasfilm.com/news/defining-moments-a-brush-with-history/",explanation:"Dans Les Aventuriers de l’arche perdue (1981), Harrison Ford incarne Indiana Jones, qui tente d’intercepter l’Arche sur une île de Méditerranée.",checkedAt:"2026-12-15"},
+234:{status:"verified",source:"https://d23.com/a-to-z/depp-johnny/",explanation:"Johnny Depp a enfilé le costume du capitaine Jack Sparrow dans cinq films de la saga Pirates des Caraïbes.",checkedAt:"2026-12-15"},
+501:{status:"verified",source:"https://d23.com/this-day/dead-poets-society-premieres/",explanation:"Le rôle de John Keating, le professeur qui invite ses élèves à saisir le jour présent, a valu à Robin Williams une nomination à l’Oscar du meilleur acteur.",checkedAt:"2026-12-15"}
+});
 export function validReview(record){
  if(!record||record.status!=="verified")return false;
  if(typeof record.explanation!=="string"||!record.explanation.trim())return false;
