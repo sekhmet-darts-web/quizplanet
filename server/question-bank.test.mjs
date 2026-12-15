@@ -38,8 +38,9 @@ test('Bilan par catégorie et difficulté pour préparer le prochain lot', t => 
     for (const id of ids) totals[difficulty[id] <= 2 ? 0 : difficulty[id] === 3 ? 1 : 2]++;
     return totals;
   }
-  t.diagnostic('Faciles / intermédiaires / difficiles. Objectif par catégorie 100 / 60 / 40');
+  t.diagnostic('Faciles / intermédiaires / difficiles. Objectif par catégorie 50 / 30 / 20');
   for (const [name, ids] of Object.entries(activeCategoryIndices)) {
+    assert.ok(count(ids).every((n,i)=>n<=[50,30,20][i]),name);
     t.diagnostic(name + ' — ' + count(ids).join(' / '));
   }
   t.diagnostic(activeIds.length + ' actives — ' + count(activeIds).join(' / ') +

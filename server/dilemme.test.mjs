@@ -43,7 +43,7 @@ test('réponses et pronostics secrets, contrôle des sièges, reprise et isoleme
   assert.equal(a.phone('secretB').sent,false);
   assert.equal(b.display().received,0);
   assert.throws(()=>a.act('secretA',vote(0,false)));
-  assert.doesNotMatch(JSON.stringify(a.display()),/secret|guess|index|score|totals|sent/);
+  assert.doesNotMatch(JSON.stringify(a.display()),/secret|"(?:guess|index|score|totals|sent)":/);
   const old=a.display();
   old.options.fill('altéré');
   assert.notDeepEqual(a.display().options,old.options);

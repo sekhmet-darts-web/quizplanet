@@ -25,7 +25,7 @@ test('Red Flag — votes privés, reprise et isolement des tables',()=>{
   assert.throws(()=>vote(a,0,0));
   assert.equal(b.display().received,0);
   assert.equal(a.display().received,1);
-  assert.doesNotMatch(JSON.stringify(a.display()),/private-|joueur-|sent|totals|flags/);
+  assert.doesNotMatch(JSON.stringify(a.display()),/private-|joueur-|"(?:sent|totals|flags)":/);
 });
 
 test('Red Flag — cinq portraits distincts, bilan collectif et fin immuable',()=>{

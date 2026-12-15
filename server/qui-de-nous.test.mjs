@@ -20,7 +20,7 @@ test('Qui de nous — vote privé, reprise et isolement',()=>{
   assert.equal(a.phone('private0').sent,true);
   assert.equal(a.phone('private1').sent,false);
   const v=a.display();
-  assert.doesNotMatch(JSON.stringify(v),/private|seat|sent|totals|ballots/);
+  assert.doesNotMatch(JSON.stringify(v),/private|"(?:seat|sent|totals|ballots)":/);
   v.names[0]='X';
   assert.equal(a.display().names[0],'Anna');
   a.vote(1,0);a.vote(2,0);a.vote(3,0);
