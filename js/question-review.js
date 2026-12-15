@@ -2,6 +2,8 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+498:{"status": "verified", "source": "https://www.amorim.com/xms/files/Amorim_News/Anterior_a_2020/2019_01_fr_publication.pdf#page=10", "explanation": "Le bouchon naturel est taillé dans le liège, la couche externe de l’écorce du chêne-liège.", "checkedAt": "2026-12-15"},
+574:{"status": "verified", "source": "https://microbiologysociety.org/static/uploaded/23cbf9c5-f8c8-4f91-b092a4ad819e6357.pdf#page=26", "explanation": "Le microscope optique agrandit l’image de la préparation. Un grossissement de 400 fois peut suffire pour observer le mouvement de bactéries.", "checkedAt": "2026-12-15"},
 542:{"status": "verified", "source": "https://www.casinosbarriere.com/content/dam/casinos/sites_locaux/montreux/actus/gamr-club/jeux_cartes_gamr_club_casino_barriere_montreux.pdf#page=2", "explanation": "Au blackjack, on peut gagner avec moins de 21 points, par exemple si la banque dépasse 21 et que notre main reste en dessous.", "checkedAt": "2026-12-15"},
 550:{"status": "verified", "source": "https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN.pdf#page=26", "explanation": "La règle 7.3.1 de la FIVB prévoit six joueurs en jeu par équipe. Les remplaçants sur le banc ne sont pas comptés.", "checkedAt": "2026-12-15"},
 573:{"status": "verified", "source": "https://www.parliament.uk/globalassets/documents/commons-enquiry-service/g03.pdf#page=2", "explanation": "À Runnymede en 1215, Jean sans Terre a scellé la Grande Charte. Parler de signature serait anachronique pour cet acte.", "checkedAt": "2026-12-15"},
