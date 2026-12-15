@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+586:{"status":"verified","source":"https://www.larousse.fr/dictionnaires/college/quart/33050","explanation":"Un quart d’heure correspond à une heure divisée en quatre parts égales. On divise donc 60 minutes par 4, ce qui donne 15 minutes.","checkedAt":"2026-12-15"},
+341:{"status":"verified","source":"https://www.dictionnaire-academie.fr/article/A9B0128","explanation":"Quand il désigne un contrat de location, le nom « bail » prend la forme « baux » au pluriel, comme dans « des baux commerciaux ».","checkedAt":"2026-12-15"},
+273:{"status":"verified","source":"https://bowl.com/keeping-score","explanation":"Au bowling à dix quilles, un strike rapporte dix points auxquels on ajoute les points des deux lancers suivants.","checkedAt":"2026-12-15"},
 24:{"status":"verified","source":"https://whc.unesco.org/en/list/274/","explanation":"Le Machu Picchu se situe dans les Andes péruviennes, à la rencontre du massif andin et du bassin amazonien.","checkedAt":"2026-12-15"},
 58:{"status":"verified","source":"https://whc.unesco.org/en/list/603","explanation":"Samarcande s’est développée dans une oasis de la vallée du Zeravchan, en Ouzbékistan.","checkedAt":"2026-12-15"},
 134:{"status":"verified","source":"https://whc.unesco.org/en/statesparties/tz/","explanation":"Le parc national du Kilimandjaro figure depuis 1987 parmi les sites tanzaniens du patrimoine mondial.","checkedAt":"2026-12-15"},
