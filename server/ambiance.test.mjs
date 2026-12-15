@@ -91,3 +91,23 @@ test('Bluff, place et gains détaillés sur le téléphone, masqués sur écran 
   assert.ok(common.find('Victoire · B'));
   assert.ok(!common.nodes.some(n=>/^(Ta place|Bonnes réponses|Personnes piégées par ton récit|Ton score|Ton gain)/.test(n.text)));
 });
+
+test('Bluff annulé, sans fausse révélation ni rang si toutes les manches sont annulées',()=>{
+  const base={kind:'grand-bluff',phase:'fin',names:['A','B','C'],round:3,seat:0,narrator:2,score:0,
+    skipped:'votes incomplets',winners:[],personalResult:{rank:1,tied:true,correct:0,fooled:0},possibleGuesses:0,narratorSkipped:true};
+  const s=screen(base);
+  assert.ok(s.find('Manche annulée · votes incomplets'));
+  assert.ok(s.nodes.every(n=>typeof n.text==='string'&&!/undefined|C’était|Ta place|Bonnes réponses|Ton gain/.test(n.text)));
+  const partial=screen({...base,winners:['B'],possibleGuesses:1});
+  assert.ok(partial.find('Bonnes réponses · 0 / 1'));
+  assert.ok(partial.find('Ton tour de récit a été annulé.'));
+});
+
+test('Les meilleures répliques sont repliables et réservées au résultat final',()=>{
+  const v={kind:'a-cote',phase:'fin',names:['A','B','C'],results:[],scores:[2,2,0],winners:['A','B'],
+    bestLines:[{round:1,name:'A',line:'Une olive',points:2},{round:3,name:'B',line:'Du pain',points:2}]};
+  const s=screen(v);
+  assert.ok(s.find('Les répliques de la soirée · 2 ex æquo'));
+  assert.ok(s.find('Une olive')&&s.find('Du pain'));
+  assert.ok(!screen({...v,phase:'verdict'}).find('Une olive'));
+});

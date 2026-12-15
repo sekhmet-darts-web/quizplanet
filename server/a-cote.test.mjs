@@ -63,6 +63,7 @@ test('cinq manches à dix, 90 cartes distribuées sans remise et ex æquo',()=>{
   assert.equal(cards.size,90);
   assert.equal(prompts.size,5);
   assert.equal(game.display().winners.length,10);
+  assert.equal(game.display().bestLines.length,50);
   assert.equal(game.display().phase,'fin');
 });
 
@@ -132,5 +133,38 @@ test('une table désertée se termine sans vainqueur ni carte inventée',()=>{
   }
   assert.equal(game.display().phase,'fin');
   assert.deepEqual(game.display().winners,[]);
+  assert.deepEqual(game.display().bestLines,[]);
   assert.equal(game.display().deadline,null);
+});
+
+test('meilleures répliques par manche, ex æquo et dernière manche annulée',()=>{
+  let t=0;
+  const group=players.slice(0,4);
+  const game=aCote(group,{clock:()=>t});
+  const expected=[];
+  for(const [i,targets] of [[1,2,3,0],[1,0,0,1],[1,0,0,0],[2,2,0,2],[1]].entries()){
+    const round=i+1;
+    for(const {uid} of group)game.act(uid,{type:'choix',round,index:0});
+    assert.equal(game.display().bestLines,undefined);
+    const indices=group.map(({uid})=>game.phone(uid).own);
+    targets.forEach((target,j)=>game.act(group[j].uid,{type:'vote',round,index:indices[target]}));
+    if(round===5){
+      t+=30000;
+      game.tick();
+      assert.equal(game.display().skipped,'votes insuffisants');
+    }else{
+      assert.equal(game.phone(group[0].uid).bestLines,undefined);
+      if(round===3||round===4){
+        const index=indices[round===3?0:2];
+        expected.push({round,...game.display().results[index]});
+      }
+      game.act(group[0].uid,{type:'suite',round});
+    }
+  }
+  const view=game.display();
+  assert.deepEqual(view.bestLines,expected);
+  assert.deepEqual(view.bestLines.map(row=>row.points),[3,3]);
+  view.bestLines[0].line='modification locale';
+  assert.deepEqual(game.phone(group[1].uid).bestLines,expected);
+  assert.doesNotMatch(JSON.stringify(game.display().bestLines),/private-|"(?:hand|own|votes|uid)":/);
 });

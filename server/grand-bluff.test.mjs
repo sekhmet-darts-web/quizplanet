@@ -164,3 +164,85 @@ test('bilan privé du Bluff, détail des gains et classement partagé uniquement
   result.rank=42;
   assert.equal(game.phone('private1').personalResult.rank,2);
 });
+
+test('Narrateur absent, vote incomplet et hôte parti, puis dernière manche valide',()=>{
+  let t=100;
+  const game=grandBluff(roster.slice(0,3),{clock:()=>t});
+  const first=game.display().deadline;
+  assert.equal(first,120100);
+  t=first-1;
+  game.tick();
+  assert.equal(game.display().phase,'story');
+  t++;
+  assert.throws(()=>game.act('private0',{type:'story',story,round:1,trueStory:false}));
+  assert.equal(game.display().skipped,'récit absent');
+  assert.equal(game.display().deadline,t+12000);
+  assert.equal(game.phone('private0').canAdvance,true);
+  t+=12000;
+  game.tick();
+  assert.equal(game.display().round,2);
+  assert.equal(game.display().deadline,t+120000);
+  game.act('private1',{type:'story',story,round:2,trueStory:false});
+  assert.equal(game.display().deadline,t+45000);
+  t+=44999;
+  game.act('private0',{type:'vote',round:2,guess:false});
+  assert.equal(game.display().received,1);
+  t++;
+  assert.throws(()=>game.act('private2',{type:'vote',round:2,guess:true}));
+  assert.equal(game.display().skipped,'votes incomplets');
+  for(const uid of ['private0','private1','private2']){
+    const v=game.phone(uid);
+    assert.equal(v.score,0);
+    for(const key of ['story','trueStory','fooled','points','received','hasVoted','inspiration','votes']){
+      assert.ok(!(key in v));
+      assert.ok(!(key in game.display()));
+    }
+  }
+  t+=12000;
+  assert.throws(()=>game.act('private0',{type:'suite',round:2}));
+  assert.equal(game.display().round,3);
+  game.act('private2',{type:'story',round:3,story,trueStory:true});
+  game.act('private0',{type:'vote',round:3,guess:true});
+  game.act('private1',{type:'vote',round:3,guess:false});
+  assert.deepEqual(game.display().winners,['Alex','Cam']);
+  assert.equal(game.phone('private2').possibleGuesses,0);
+  assert.equal(game.phone('private2').narratorSkipped,false);
+  assert.equal(game.phone('private0').possibleGuesses,1);
+  assert.equal(game.phone('private0').narratorSkipped,true);
+  assert.equal(game.display().deadline,null);
+});
+
+test('Tous absents, aucune victoire artificielle et verdict final stable',()=>{
+  let t=0;
+  const game=grandBluff(roster,{clock:()=>t});
+  for(let round=1;round<=4;round++){
+    t+=120000;
+    game.tick();
+    if(round<4)game.act('private0',{type:'suite',round});
+  }
+  const end=game.display();
+  assert.equal(end.phase,'fin');
+  assert.deepEqual(end.winners,[]);
+  assert.equal(end.deadline,null);
+  assert.equal(end.skipped,'récit absent');
+  t+=900000;
+  game.tick();
+  assert.deepEqual(game.display(),end);
+});
+
+test('Le verdict complet avance automatiquement après douze secondes sans doubler les points',()=>{
+  let t=0;
+  const game=grandBluff(roster,{clock:()=>t});
+  game.act('private0',{type:'story',story,round:1,trueStory:true});
+  for(const {uid} of roster.slice(1))game.act(uid,{type:'vote',round:1,guess:false});
+  t=11999;
+  game.tick();
+  assert.equal(game.display().phase,'reveal');
+  assert.equal(game.display().deadline,12000);
+  t++;
+  game.tick();
+  game.tick();
+  assert.equal(game.display().phase,'story');
+  assert.equal(game.display().round,2);
+  assert.equal(game.phone('private0').score,3);
+});

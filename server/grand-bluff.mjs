@@ -85,6 +85,7 @@ export function guessBluff(state,uid,guess){
 
 export function publicBluff(state){
   const {phase,seats,narrator}=state;
+  if(state.skipped)return {phase,names:seats.map(p=>p.name),narrator,skipped:state.skipped};
   return {
     phase,names:seats.map(p=>p.name),narrator,
     ...(phase==='story'?{}:{story:state.story}),
@@ -97,12 +98,12 @@ export function playerBluff(state,uid){
   const seat=seatOf(state,uid);
   return {...publicBluff(state),seat,
     ...(state.phase==='vote'&&seat!==state.narrator?{hasVoted:state.votes[seat]!==null}:{}),
-    ...(state.phase==='reveal'?{points:state.points[seat]}:{})};
+    ...(state.phase==='reveal'&&!state.skipped?{points:state.points[seat]}:{})};
 }
 
 // One turn per narrator, in the order supplied by the room. Keep individual
 // scores private so the display cannot expose guesses through score changes.
-export function grandBluff(players){
+export function grandBluff(players,{clock=Date.now}={}){
   let state=startBluff(players);
   const roster=state.seats;
   const prompts=inspirations.slice();
@@ -112,13 +113,38 @@ export function grandBluff(players){
   }
   const scores=roster.map(()=>0);
   const fooledAsNarrator=roster.map(()=>0);
-  let round=1;
+  const completed=new Set();
+  let round=1,deadline=time()+120000;
+  function time(){
+    const now=clock();
+    if(!Number.isSafeInteger(now))throw Error('Horloge invalide');
+    return now;
+  }
+  function advance(now){
+    state=startBluff(roster,round);
+    round++;
+    deadline=now+120000;
+  }
+  function reveal(now){
+    deadline=round===roster.length?null:now+12000;
+  }
+  function expire(now){
+    if(deadline===null||now<deadline)return;
+    if(state.phase==='reveal')return advance(now);
+    // Discard the anecdote, truth and all incomplete ballots. A late poll
+    // starts one new phase only, so returning players still see the verdict.
+    const skipped=state.phase==='story'?'récit absent':'votes incomplets';
+    state={phase:'reveal',seats:roster,narrator:state.narrator,skipped};
+    reveal(now);
+  }
+  function tick(){expire(time());}
   function summary(view){
     view.round=round;
+    view.deadline=deadline;
     if(state.phase==='reveal'&&round===roster.length){
       view.phase='fin';
       const best=Math.max(...scores);
-      view.winners=view.names.filter((_,seat)=>scores[seat]===best);
+      view.winners=best?view.names.filter((_,seat)=>scores[seat]===best):[];
     }
     return view;
   }
@@ -130,6 +156,8 @@ export function grandBluff(players){
     view.score=scores[view.seat];
     if(view.phase==='fin'){
       const fooled=fooledAsNarrator[view.seat];
+      view.narratorSkipped=!completed.has(view.seat);
+      view.possibleGuesses=completed.size-Number(!view.narratorSkipped);
       view.personalResult={
         rank:1+scores.filter(n=>n>view.score).length,
         tied:scores.filter(n=>n===view.score).length>1,
@@ -144,14 +172,19 @@ export function grandBluff(players){
   }
   function act(uid,request){
     const seat=seatOf(state,uid);
+    const now=time();
+    expire(now);
     if(request?.round!==round)throw Error('Manche expirée');
     switch(request.type){
       case 'story':
         state=tellStory(state,uid,request.story,request.trueStory);
+        deadline=now+45000;
         break;
       case 'vote':
         state=guessBluff(state,uid,request.guess);
         if(state.phase==='reveal'){
+          reveal(now);
+          completed.add(state.narrator);
           fooledAsNarrator[state.narrator]=state.points[state.narrator];
           state.points.forEach((value,i)=>{scores[i]+=value;});
         }
@@ -159,13 +192,12 @@ export function grandBluff(players){
       case 'suite':
         if(seat!==0||state.phase!=='reveal'||round>=roster.length)
           throw Error('Transition refusée');
-        state=startBluff(roster,round);
-        round++;
+        advance(now);
         break;
       default:
         throw Error('Commande refusée');
     }
     return phone(uid);
   }
-  return {act,phone,display};
+  return {act,phone,display,tick};
 }
