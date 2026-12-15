@@ -1,0 +1,110 @@
+import {randomInt} from 'node:crypto';
+
+export const questions=Object.freeze([
+  'Qui de nous donnerait un prénom à la dernière frite de la planche ?',
+  'Qui de nous réussirait à lancer une ola à une table de trois ?',
+  'Qui de nous improviserait un solo de guitare avec une baguette de pain ?',
+  'Qui de nous organiserait un tournoi de pierre-feuille-ciseaux pour choisir la prochaine chanson ?',
+  'Qui de nous pourrait reconnaître son vélo au bruit de la sonnette dans une foule ?',
+  'Qui de nous a le plus de chances de finir sur la photo de mariage de parfaits inconnus ?',
+  'Qui de nous saurait encore écrire un SMS les yeux fermés sur un téléphone à touches ?',
+  'Qui de nous transformerait un ticket de caisse en avion de compétition ?',
+  'Qui de nous pourrait faire danser toute la terrasse sur la sonnerie du four ?',
+  'Qui de nous prendrait le micro pour remercier les glaçons à la fin de la soirée ?',
+  'Qui de nous se présenterait à une soirée années 90 avec un vrai magnétoscope ?',
+  'Qui de nous ferait signer un autographe au sosie du sosie de sa star préférée ?',
+  'Qui de nous préparerait un diaporama pour expliquer pourquoi il faut commander des nachos ?',
+  'Qui de nous inventerait une poignée de main secrète avec le serveur ?',
+  'Qui de nous saurait commenter une course de glaçons comme une finale olympique ?',
+  'Qui de nous aurait déjà trouvé un nom de groupe avant même de savoir jouer ?',
+  'Qui de nous ferait du karaoké sur la musique d’attente du dentiste ?',
+  'Qui de nous viendrait en tenue de gala pour inaugurer un nouveau tabouret ?',
+  'Qui de nous garderait un dessous de verre en souvenir de chaque ville visitée ?',
+  'Qui de nous proposerait de rentrer en pédalo après une soirée à Rochefort ?',
+  'Qui de nous inventerait un hymne national pour la table du fond ?',
+  'Qui de nous pourrait faire applaudir une machine à café après un expresso réussi ?',
+  'Qui de nous lancerait une collecte pour offrir un manteau au bonhomme de neige ?',
+  'Qui de nous résoudrait un mystère de chaussette disparue avec un tableau en liège et du fil rouge ?'
+]);
+
+// One server instance per table. Only an authenticated caller supplies uid.
+export function quiDeNous(players,{clock=Date.now}={}){
+  if(!Array.isArray(players)||players.length<3||players.length>10)
+    throw Error('Table invalide');
+  const ids=[],names=[];
+  for(const p of players){
+    if(typeof p?.uid!=='string'||!p.uid.trim()||typeof p.name!=='string'||
+       !p.name.trim()||p.name.trim().length>30)throw Error('Joueur invalide');
+    ids.push(p.uid);
+    names.push(p.name.trim().normalize('NFC'));
+  }
+  if(new Set(ids).size!==ids.length||new Set(names.map(n=>n.toLowerCase())).size!==names.length)
+    throw Error('Doublon');
+  const deck=questions.slice();
+  for(let i=0;i<5;i++){
+    const j=randomInt(i,deck.length);
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  function time(){
+    const t=clock();
+    if(!Number.isSafeInteger(t))throw Error('Horloge invalide');
+    return t;
+  }
+  const scores=names.map(()=>0),ballots=new Map();
+  let round=1,phase='vote',deadline=time()+30000,totals=null;
+  function seat(uid){
+    const i=ids.indexOf(uid);
+    if(i<0)throw Error('Joueur inconnu');
+    return i;
+  }
+  function close(now){
+    // Suppress results when fewer than three ballots were submitted.
+    if(ballots.size>=3){
+      totals=names.map(()=>0);
+      for(const index of ballots.values())totals[index]++;
+      totals.forEach((value,i)=>{scores[i]+=value;});
+    }
+    ballots.clear();
+    phase=round===5?'fin':'verdict';
+    deadline=phase==='fin'?null:now+8000;
+  }
+  function next(now){
+    round++;
+    phase='vote';
+    deadline=now+30000;
+    totals=null;
+  }
+  function advance(now){
+    if(deadline===null||now<deadline)return;
+    if(phase==='vote')close(now);
+    else next(now);
+  }
+  function tick(){advance(time());}
+  function display(){
+    const v={round,phase,deadline,question:deck[round-1],names:names.slice(),scores:scores.slice()};
+    if(phase==='vote')v.received=ballots.size;
+    else if(totals)v.totals=totals.slice();
+    else v.skipped=true;
+    if(phase==='fin')v.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
+    return v;
+  }
+  function phone(uid){
+    const i=seat(uid);
+    return {...display(),seat:i,sent:ballots.has(i),canAdvance:i===0&&phase==='verdict'};
+  }
+  function act(uid,request){
+    const i=seat(uid),now=time();
+    advance(now);
+    if(request?.round!==round)throw Error('Manche expirée');
+    const {type,index}=request;
+    if(type==='vote'&&phase==='vote'){
+      if(!Number.isInteger(index)||index<0||index>=ids.length||i===index||ballots.has(i))
+        throw Error('Vote refusé');
+      ballots.set(i,index);
+      if(ballots.size===names.length)close(now);
+    }else if(type==='suite'&&phase==='verdict'&&i===0)next(now);
+    else throw Error('Commande refusée');
+    return phone(uid);
+  }
+  return {act,phone,display,tick};
+}

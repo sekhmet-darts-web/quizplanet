@@ -1,0 +1,76 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dilemme,dilemmes} from './dilemme.mjs';
+
+const players=Array.from('ABCD',name=>({uid:'secret'+name,name}));
+const vote=(index,guess,round=1)=>({type:'vote',round,index,guess});
+test('24 dilemmes et cinq manches distinctes, pronostic indépendant du choix, ex æquo',()=>{
+  assert.equal(new Set(dilemmes.flat()).size,48);
+  const a=dilemme(players.slice(0,3)),seen=new Set();
+  for(let round=1;round<=5;round++){
+    seen.add(a.display().options.slice().sort().join('|'));
+    a.act('secretA',vote(0,true,round));
+    a.act('secretB',vote(1,false,round));
+    a.act('secretC',vote(1,true,round));
+    assert.deepEqual(a.display().result,{totals:[1,2],majority:1});
+    assert.equal(a.phone('secretA').score,round);
+    assert.equal(a.phone('secretB').score,0);
+    if(round<5){
+      const next={type:'suite',round};
+      assert.throws(()=>a.act('secretC',next));
+      a.act('secretA',next);
+      assert.throws(()=>a.act('secretB',vote(1,true,round)));
+    }
+  }
+  assert.equal(seen.size,5);
+  assert.deepEqual(a.display().winners,['A','C']);
+  assert.equal(a.display().phase,'fin');
+  assert.throws(()=>a.act('secretA',{type:'suite',round:5}));
+});
+
+test('réponses et pronostics secrets, contrôle des sièges, reprise et isolement',()=>{
+  assert.throws(()=>dilemme(players.slice(0,2)));
+  assert.throws(()=>dilemme([...players,players[0]]));
+  const a=dilemme(players),b=dilemme(players);
+  assert.throws(()=>a.phone('intrus'));
+  assert.throws(()=>a.act('intrus',vote(1,true)));
+  assert.throws(()=>a.act('secretA',vote('1',true)));
+  assert.throws(()=>a.act('secretA',vote(1,1)));
+  a.act('secretA',vote(1,true));
+  assert.equal(a.phone('secretA').sent,true);
+  assert.equal(a.phone('secretB').sent,false);
+  assert.equal(b.display().received,0);
+  assert.throws(()=>a.act('secretA',vote(0,false)));
+  assert.doesNotMatch(JSON.stringify(a.display()),/secret|guess|index|score|totals|sent/);
+  const old=a.display();
+  old.options.fill('altéré');
+  assert.notDeepEqual(a.display().options,old.options);
+});
+
+test('partage des voix sans point et délai de verdict sans hôte',()=>{
+  let t=1000;
+  const a=dilemme(players,{clock:()=>t});
+  players.forEach(({uid},i)=>a.act(uid,vote(i%2,i<2)));
+  assert.equal(a.display().result.majority,null);
+  for(const {uid} of players)assert.equal(a.phone(uid).score,0);
+  t+=8000;
+  a.tick();
+  assert.equal(a.display().round,2);
+  assert.equal(a.display().deadline,t+30000);
+});
+
+test('trois suffrages suffisent, aucun point pour les absents et aucun résultat sous le seuil',()=>{
+  let t=0;
+  const a=dilemme(players,{clock:()=>t});
+  for(const {uid} of players.slice(1))a.act(uid,vote(0,false));
+  t=30000;
+  assert.throws(()=>a.act('secretA',vote(1,false)));
+  assert.equal(a.phone('secretA').score,0);
+  assert.equal(a.phone('secretB').score,1);
+  assert.deepEqual(a.display().result,{totals:[3,0],majority:0});
+  t+=8000;a.tick();
+  a.act('secretC',vote(1,true,2));
+  t+=30000;a.tick();
+  assert.deepEqual(a.display().result,{skipped:true});
+  assert.equal(a.phone('secretC').score,1);
+});
