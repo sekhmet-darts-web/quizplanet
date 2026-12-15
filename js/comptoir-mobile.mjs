@@ -5,6 +5,9 @@ export function mount(getToken){
   const room=document.querySelector('#room');
   const key='qp-comptoir';
   let code=sessionStorage.getItem(key), view, busy=false, pending, timer, hideTimer, offset=0;
+  const invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
+  if(invited&&invited!==code)code=null;
+  let invitation;
   let deadline, clock, conceal=()=>{};
   function add(tag,text,parent=area){
     const el=document.createElement(tag);
@@ -45,7 +48,7 @@ export function mount(getToken){
     pin.inputMode='numeric';
     pin.maxLength=6;
     pin.pattern='[0-9]{6}';
-    if(/^#\d{6}$/.test(location.hash))pin.value=location.hash.slice(1);
+    if(invited)pin.value=invited;
     button('Rejoindre',()=>submit('join'),true);
     button('Reprendre avec ce code',()=>{if(pin.reportValidity())send({type:'liveState',code:pin.value});},true);
   }
@@ -62,6 +65,7 @@ export function mount(getToken){
   }
   function render(v){
     conceal();
+    invitation=null;
     area.replaceChildren();
     room.textContent='TABLE '+code;
     deadline=v.deadline??v.voteDeadline??v.resumeAt??v.expiresAt;
@@ -71,6 +75,16 @@ export function mount(getToken){
       add('strong',code);
       add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
       add('p',v.names.length+' à table · '+v.names.join(' · '));
+      if(v.canInvite&&v.host&&v.remote){
+        invitation=add('div','');
+        const show=button('Afficher mon QR code',()=>{
+          if(invitation.querySelector('img')){
+            invitation.replaceChildren();
+            show.textContent='Afficher mon QR code';
+          }else send({type:'invite'});
+        },true);
+        invitation.show=show;
+      }
       if(v.host){
         const select=add('select','',add('label','Durée par indice'));
         for(const n of [15,30,45,60,null])select.add(new Option(n?n+' secondes':'Temps libre',String(n),false,n===30));
@@ -137,6 +151,17 @@ export function mount(getToken){
         return;
       }
       const data=await response.json();
+      if(command.type==='invite'){
+        if(!invitation||document.hidden)return;
+        const img=add('img','',invitation);
+        img.alt='Invitation à la table '+code;
+        img.src=data.image;
+        add('p',data.link,invitation);
+        invitation.show.textContent='Masquer mon QR code';
+        notice.textContent='';
+        return;
+      }
+      if(invited&&location.hash)history.replaceState(null,'',location.pathname+location.search);
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
       sessionStorage.setItem(key,code);
@@ -165,7 +190,14 @@ export function mount(getToken){
   }
   setInterval(countdown,250);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){conceal();clearTimeout(timer);}
+    if(document.hidden){
+      conceal();
+      clearTimeout(timer);
+      if(invitation){
+        invitation.replaceChildren();
+        invitation.show.textContent='Afficher mon QR code';
+      }
+    }
     else if(code)send({type:'liveState'});
   });
   window.addEventListener('pagehide',()=>conceal());

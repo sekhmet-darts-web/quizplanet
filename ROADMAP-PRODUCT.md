@@ -73,3 +73,9 @@ Le stockage dédié est nettoyé à la création et à la consultation d’une s
 La page `comptoir.html` charge `js/comptoir-mobile.mjs`. Avant ce chargement, le menu authentifié doit fournir `window.comptoirToken`, une fonction asynchrone renvoyant le jeton Firebase actuel. Servir la page et POST /api/comptoir sur la même origine HTTPS. Sans fournisseur de jeton, la page reste inactive. Le fragment #123456 préremplit uniquement le code.
 
 Le parcours comprend le salon, le choix du temps par l’hôte, la carte masquée automatiquement après 4,5 secondes ou au passage en arrière-plan, les indices, le vote privé, le départage, le spectateur et le résultat. Seul le code est écrit dans sessionStorage. Le test Node simule le DOM et quatre identités sur HTTP local. Il reste à raccorder le menu connecté et à contrôler le rendu sur de vrais téléphones avant ouverture.
+
+### Invitation du propriétaire sur téléphone
+
+Configurer publicOrigin sur le gestionnaire HTTP du Comptoir avec l’origine HTTPS de confiance, sans chemin. Le lien complet doit tenir dans 78 octets. Sans configuration, seule la saisie manuelle du code est proposée. La commande invite génère le QR localement pour le propriétaire dans son salon ouvert. Le lien /comptoir.html#123456 ne contient aucun jeton. Il préremplit la table même si une autre partie est mémorisée, sans inscription automatique. Toute personne à qui le code est transmis peut demander à rejoindre cette salle privée avant démarrage ou expiration.
+
+Le test HTTP couvre les droits et la durée. Le test mobile simule le navigateur. Le menu authentifié et les essais de lecture sur appareil restent à faire.
