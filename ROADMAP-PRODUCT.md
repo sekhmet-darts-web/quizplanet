@@ -46,9 +46,9 @@ Avant utilisation réelle, raccorder les sessions authentifiées des téléphone
 
 Le service serveur comptoir-rooms.mjs gère des manches successives par salle avec un stockage dédié et un code à six chiffres. Le serveur injecte les identités authentifiées, la présence et la paire de mots. Les invités du propriétaire peuvent jouer à distance dans sa salle uniquement. Les vues des téléphones et de la TV sont séparées.
 
-Règles provisoires du vote : une voix par joueur, sans vote pour soi, jusqu’à réception de tous les bulletins. En cas d’égalité, tous votent de nouveau parmi les premiers ex æquo. Une deuxième égalité clôt la manche sans élimination. Seuls les totaux et le rôle de la personne éliminée sont annoncés. Le détail des votes est retiré de l’état de la manche au dépouillement.
+Règles provisoires du vote : une voix par joueur, sans vote pour soi, jusqu’à réception de tous les bulletins ou après 30 secondes par scrutin. Le champ voteDeadline indique l’échéance, même si les indices sont libres. Les absents s’abstiennent. Si la moitié ou moins des joueurs ont voté, la manche se termine sans élimination ni publication des totaux (noQuorum). Sinon, les bulletins reçus déterminent le résultat. En cas d’égalité, tous votent de nouveau parmi les premiers ex æquo. Une deuxième égalité clôt la manche sans élimination. Seuls les totaux et le rôle de la personne éliminée sont annoncés. Le détail des votes est retiré de l’état de la manche au dépouillement.
 
-À raccorder au serveur HTTP et à la validation de présence. Prévoir le départ d’un votant pour éviter un blocage, un routage des codes et QR entre jeux, et la validation réelle sur deux réseaux. Les simulations en mémoire ne valident pas ces points.
+À raccorder au serveur HTTP et à la validation de présence. Prévoir un routage des codes et QR entre jeux, et la validation réelle sur deux réseaux. Les simulations en mémoire ne valident pas ces points.
 
 ### Fin de partie du Comptoir — règles provisoires du prototype
 

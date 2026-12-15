@@ -117,3 +117,38 @@ test('deux manches sans départage se terminent sans vainqueur',()=>{
   assert.equal(view().phase,'finished');
   assert.equal(view().result.winner,null);
 });
+
+test('un absent ne bloque pas la manche et son abstention ne compte pas pour le siège zéro',()=>{
+  const {api,code,round,view,elapse}=fixture();
+  const {seats}=round();
+  for(const [turn,p] of seats.entries())api.act(code,p.uid,{type:'clue',turn});
+  assert.equal(view().voteDeadline,31000);
+  for(const [i,target] of [1,0,1].entries())
+    api.act(code,seats[i].uid,{type:'vote',ballot:1,target});
+  elapse(29999);
+  assert.equal(view().phase,'vote');
+  elapse(1);
+  assert.deepEqual(view().totals,[1,2,0,0]);
+  assert.equal(view().eliminated,1);
+  assert.equal('votes' in round(),false);
+  elapse(8000);
+  assert.equal(view().roundNumber,2);
+  assert.equal(view().names.length,3);
+});
+
+test('sans majorité de participants, aucun détail publié puis fin après deux scrutins incomplets',()=>{
+  const {api,code,round,view,elapse}=fixture();
+  for(const number of [1,2]){
+    for(let i=0;i<4;i++)elapse(30000);
+    assert.equal(view().phase,'vote');
+    api.act(code,round().seats[0].uid,{type:'vote',roundNumber:number,ballot:1,target:1});
+    elapse(30000);
+    assert.equal(view().noQuorum,true);
+    assert.deepEqual(view().totals,[]);
+    assert.equal(view().eliminated,null);
+    assert.equal('votes' in round(),false);
+    elapse(8000);
+  }
+  assert.equal(view().phase,'finished');
+  assert.equal(view().result.winner,null);
+});

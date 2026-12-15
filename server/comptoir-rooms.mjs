@@ -101,7 +101,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     }else if(type==='clue'&&game.round){
       game.round=finishClue(game.round,uid,request.turn,now);
     }else if(type==='vote'&&game.round){
-      game.round=castVote(game.round,uid,request.ballot,request.target);
+      game.round=castVote(game.round,uid,request.ballot,request.target,now);
       if(game.round.phase==='verdict')settle(game,now);
     }else throw Error('Commande invalide');
     store.write(code,version,game);
@@ -124,7 +124,10 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       return;
     }
     const updated=tickRound(game.round,now);
-    if(updated!==game.round)store.write(code,version,{...game,round:updated});
+    if(updated===game.round)return;
+    game.round=updated;
+    if(updated.phase==='verdict')settle(game,now);
+    store.write(code,version,game);
   }
   // Internal adapter for a separately authorized display, never a player API.
   function display(code){

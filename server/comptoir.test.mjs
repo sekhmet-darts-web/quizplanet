@@ -110,3 +110,17 @@ test('second tour réservé aux ex æquo et refus de la répétition du premier 
   assert.equal(tie.eliminated,null);
   assert.equal(publicRound(tie).role,null);
 });
+
+test('vote refusé à échéance même avant le réveil serveur et second tour de durée complète',()=>{
+  const r=ballotRound();
+  const late=publicRound(r).voteDeadline;
+  assert.throws(()=>castVote(r,r.seats[0].uid,1,1,late),/fermé/);
+  const tied=submit(r,[1,2,0]);
+  const next=tickRound(tied,late+1500);
+  assert.equal(next.ballot,2);
+  assert.deepEqual(next.candidates,[0,1,2]);
+  assert.equal(publicRound(next).voteDeadline,late+31500);
+  assert.equal(publicRound(next).received,0);
+  assert.equal(tickRound(next,late+31499),next);
+  assert.equal(tickRound(next,late+31500).noQuorum,true);
+});
