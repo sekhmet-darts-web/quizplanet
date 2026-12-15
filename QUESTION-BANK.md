@@ -168,3 +168,7 @@ Sur la base 90fb812, 30 fiches actives en attente sont documentées, sans modifi
 - Culture générale (7) — 3, 17, 369, 400, 429, 430, 431.
 
 Sur 736 actives, les fiches vérifiées passent de 306 à 336. Il reste 400 fiches en attente et 89 archives distinctes. Aucun ajout net.
+
+## 15 décembre 2026 — contrôle cinéma
+
+Les fiches 107, 109 et 173 s’appuient sur les pages officielles d’Amblin et du Studio Ghibli. Les sources, explications et dates sont conservées dans js/question-review.js. Le nombre de fiches vérifiées passe de 347 à 350 sur 736 actives. Il reste 386 fiches à vérifier et 89 archives. Aucune modification du catalogue ni des identifiants.

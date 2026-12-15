@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+107:{"status":"verified","source":"https://amblin.com/movie/jurassic-park/","explanation":"Steven Spielberg réalise Jurassic Park en 1993. Michael Crichton, auteur du roman paru en 1990, participe aussi à l’écriture du scénario avec David Koepp.","checkedAt":"2026-12-15"},
+109:{"status":"verified","source":"https://www.ghibli.jp/works/totoro/","explanation":"Le studio Ghibli a produit Mon voisin Totoro, sorti au Japon le 16 avril 1988. Hayao Miyazaki en signe le scénario et la réalisation.","checkedAt":"2026-12-15"},
+173:{"status":"verified","source":"https://www.ghibli.jp/works/chihiro/","explanation":"Hayao Miyazaki a imaginé, écrit et réalisé Le Voyage de Chihiro. Le film est sorti au Japon le 20 juillet 2001.","checkedAt":"2026-12-15"},
 85:{"status":"verified","source":"https://abbasite.com/articles/dancing-queen/","explanation":"ABBA a sorti le single en Suède le 16 août 1976. Sur la face B du disque, on trouvait « That’s Me ».","checkedAt":"2026-12-15"},
 179:{"status":"verified","source":"https://www.thebeatles.com/yesterday","explanation":"« Yesterday » figure sur l’album « Help! » des Beatles. Paul McCartney est le seul membre du groupe à jouer sur cet enregistrement.","checkedAt":"2026-12-15"},
 586:{"status":"verified","source":"https://www.larousse.fr/dictionnaires/college/quart/33050","explanation":"Un quart d’heure correspond à une heure divisée en quatre parts égales. On divise donc 60 minutes par 4, ce qui donne 15 minutes.","checkedAt":"2026-12-15"},
