@@ -55,3 +55,9 @@ Règles provisoires du vote : une voix par joueur, sans vote pour soi, jusqu’�
 Après huit secondes de verdict, le serveur relance les indices entre les survivants avec les mêmes cartes et un premier orateur différent dans la liste restante. Les éliminés deviennent spectateurs. Les commandes indiquent le numéro de manche pour éviter de rejouer un ancien vote ou indice.
 
 Les Piliers gagnent si tous les intrus sont sortis. Si l’Inconnu atteint les deux dernières places, il gagne. Sinon, un Client bourré encore en jeu à deux gagne pour son camp. Deux manches consécutives sans élimination donnent un match nul. Le résultat final montre les rôles et mots de tous, sans identifiant de compte ni choix de vote individuels. Ces règles sont testées en mémoire et restent à éprouver en partie réelle.
+
+### Accès HTTP au Comptoir en environnement de test
+
+Le gestionnaire isolé `comptoirHttp` de `server/comptoir-http.mjs` accepte POST /api/comptoir en JSON avec un jeton Firebase Bearer. Il faut fournir au serveur adminAuth, access, un stockage dédié, choosePair et les adresses wifiIPs de l’établissement. Utiliser uniquement en connexion directe, jamais avec une adresse de proxy autorisée. Aucune route TV ni géolocalisation exposée. Ne pas activer en production avant les essais sur deux réseaux, la configuration HTTPS et la gestion du cycle de vie des salles.
+
+Le téléphone envoie type=create avec name et reçoit code et state. Pour join, fournir code et name. Les autres commandes prennent code et renvoient la vue personnelle. Utiliser start avec seconds et tipsy facultatifs, liveState pour la reprise et les échéances, clue avec roundNumber et turn, vote avec roundNumber, ballot et target. Après un refus de commande, relire la vue personnelle. Limites en mémoire de 180 requêtes et 10 tentatives de jonction par minute et par compte. Les tests utilisent un serveur HTTP local et une identité simulée. Aucun branchement au service déployé.
