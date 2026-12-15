@@ -85,3 +85,7 @@ Le test HTTP couvre les droits et la durée. Le test mobile simule le navigateur
 Sans fonction choosePair injectée, le serveur utilise les 50 paires de comptoir, cuisine, musique, jeux et nostalgie de server/comptoir-words.mjs. Les 100 termes restent côté serveur jusqu’à la distribution des cartes. Les tables d’une même instance partagent un tirage mélangé sans remise. Seul un démarrage enregistré consomme la paire. La dernière paire ne revient pas en tête du cycle suivant. La progression du paquet est en mémoire et repart à zéro au redémarrage. La rotation des questions de quiz reste indépendante.
 
 Ces associations sont des propositions éditoriales à éprouver en groupe. Le serveur doit conserver les modules privés hors des fichiers servis au navigateur.
+
+### Reprise du Comptoir après une erreur de connexion
+
+Dès qu’une requête échoue dans une table ouverte, le téléphone retire la carte, le QR, le code affiché et les commandes de jeu. Il conserve le code de reprise dans l’onglet. La reprise automatique demande uniquement la vue personnelle après quatre secondes ou une minute en cas de limitation. Elle ne renvoie ni vote ni indice. Si le serveur refuse la lecture de la table, le joueur peut réessayer manuellement ou changer de table. Six scénarios de panne ou de refus sont couverts par simulation du navigateur.

@@ -18,7 +18,7 @@ class Element {
   querySelector(tag){return this.all().find(n=>n.tag===tag);}
   reportValidity(){return !!this.value;}
 }
-function phone(uid,url,storage=new Map(),hash=''){
+function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   const nodes={'#play':new Element(),'#notice':new Element(),'#room':new Element()};
   const all=()=>nodes['#play'].all();
   const button=text=>all().find(n=>n.tag==='button'&&n.textContent===text);
@@ -30,14 +30,14 @@ function phone(uid,url,storage=new Map(),hash=''){
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
     sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
-    AbortSignal,fetch:(path,opt)=>fetch(url+path,opt),getToken:async()=>uid,
+    AbortSignal,fetch:(path,opt)=>transport(url+path,opt),getToken:async()=>uid,
     record:p=>{work=p;}};
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
   return {storage,document,button,pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
-    async poll(){const fn=[...timers].find(([,delay])=>delay===1500)?.[0];assert.ok(fn);fn();await work;},
+    async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
       assert.equal(nodes['#notice'].textContent,'');},
     async enter(code){const inputs=all().filter(n=>n.tag==='input');inputs[0].value=uid;inputs[1].value=code;
@@ -117,4 +117,46 @@ test('une nouvelle invitation préremplit le code sans rejoindre ni écraser la 
   assert.equal(p.pin(),'222222');
   assert.equal(p.ready(),undefined);
   assert.equal(storage.get('qp-comptoir'),'111111');
+});
+
+for(const failure of ['network',401,403,429,503]){
+  test('carte verrouillée après '+failure+' et reprise en lecture seule',async()=>{
+    const calls=[];
+    const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async(_,opts)=>{
+      calls.push(JSON.parse(opts.body).type);
+      if(calls.length===2){
+        if(failure==='network')throw Error('offline');
+        return new Response('{}',{status:failure});
+      }
+      return Response.json({phase:'indices',seat:0,speaker:0,roundNumber:1,names:['A','B','C','D'],word:'Carafe'});
+    });
+    await p.ready();
+    await p.click('Voir ma carte');
+    assert.match(p.text(),/Carafe/);
+    p.button('Indice donné').onclick();
+    await p.ready();
+    assert.doesNotMatch(p.text(),/Carafe|Voir ma carte|Indice donné/);
+    await p.poll(failure===429?60000:4000);
+    assert.ok(p.button('Voir ma carte'));
+    assert.doesNotMatch(p.text(),/Carafe/);
+    assert.deepEqual(calls,['liveState','clue','liveState']);
+  });
+}
+
+test('la perte de droits lors de la lecture efface le QR et arrête les tentatives automatiques',async()=>{
+  let n=0;
+  const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async()=>{
+    n++;
+    if(n===1)return Response.json({phase:'lobby',host:true,remote:true,canInvite:true,names:['A']});
+    if(n===2)return Response.json({image:'data:image/svg+xml;base64,',link:'https://quiz.example/comptoir.html#123456'});
+    return new Response('{}',{status:403});
+  });
+  await p.ready();
+  await p.click('Afficher mon QR code');
+  assert.match(p.text(),/123456/);
+  await p.poll();
+  assert.doesNotMatch(p.text(),/123456|QR code/);
+  assert.ok(p.button('Réessayer'));
+  await assert.rejects(p.poll(4000));
+  assert.equal(n,3);
 });

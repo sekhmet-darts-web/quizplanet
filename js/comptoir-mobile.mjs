@@ -122,6 +122,21 @@ export function mount(getToken){
     }
     if(deadline!=null){clock=add('time','');countdown();}
   }
+  // Never leave stale private actions available while access is uncertain.
+  // Recovery only reads state, even if the previous write may have succeeded.
+  function lock(manual=false){
+    conceal();
+    conceal=()=>{};
+    view=null;
+    pending=null;
+    invitation=null;
+    clock=null;
+    room.textContent='';
+    area.replaceChildren();
+    if(manual)button('Réessayer',()=>send({type:'liveState'}));
+    else add('p','Vérification de la connexion en cours…');
+    button('Changer de table',home,true);
+  }
   async function send(command){
     if(busy){
       if(busy==='liveState'&&command.type!=='liveState')pending=command;
@@ -138,16 +153,13 @@ export function mount(getToken){
         headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         body:JSON.stringify({code,...command}),signal:AbortSignal.timeout(9000)});
       if(!response.ok){
+        const denied=poll&&[401,403].includes(response.status);
+        if(code)lock(denied);
         if(response.status===429)delay=60000;
-        if(poll&&code&&[401,403].includes(response.status)){
-          conceal();
-          view=null;
-          clock=null;
-          area.replaceChildren();
-          button('Réessayer',()=>send({type:'liveState'}));
-          button('Changer de table',home,true);
-        }
-        notice.textContent=delay===60000?'Trop de tentatives. Patiente une minute.':'Accès ou action refusée. Vérifie la table, ton pseudo et ta connexion au bar.';
+        else if(code&&!denied)delay=4000;
+        notice.textContent=delay===60000?'Trop de tentatives. Patiente une minute.':
+          delay===4000?'Action non confirmée. Actualisation automatique de la table.':
+          'Accès ou action refusée. Vérifie la table, ton pseudo et ta connexion au bar.';
         return;
       }
       const data=await response.json();
@@ -174,7 +186,7 @@ export function mount(getToken){
         view=next;
       }
     }catch{
-      conceal();
+      if(code)lock();
       delay=4000;
       notice.textContent='Connexion interrompue. '+(code?'Nouvel essai automatique.':'Vérifie ta connexion.');
     }finally{
