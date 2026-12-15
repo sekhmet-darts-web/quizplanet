@@ -164,3 +164,9 @@ Sur le serveur du bar, ouvrir `/bar/{identifiant}/qr` puis imprimer depuis le na
 Le Grand Bluff accorde provisoirement deux minutes au narrateur et 45 secondes aux votants. Un récit absent ou un scrutin incomplet annule la manche sans points ni divulgation du secret. L’hôte peut avancer après le verdict. Au bout de 12 secondes la consultation suivante le fait automatiquement. Les manches annulées sont exclues des statistiques individuelles.
 
 À la fin de Complètement à côté, les joueurs peuvent déplier les répliques ayant reçu le plus de voix en une manche valide. Le classement cumulé reste séparé.
+
+### 16 décembre 2026 — Salons et résultats sur téléphone
+
+- Dans Complètement à côté, Le Grand Bluff, Qui de nous ?, Le Dilemme et Red Flag, un invité peut quitter le salon avant le lancement et libérer son pseudo. L’hôte peut fermer la table après confirmation et en recréer une dans les limites existantes. L’ancien code et son QR ne permettent plus de rejoindre la table. Les membres voient la fermeture au prochain rafraîchissement avant expiration.
+- Qui de nous ? et Le Dilemme affichent le récapitulatif collectif des cinq manches en fin de partie, sans associer un vote à son auteur.
+- Contrôles locaux par API HTTP et téléphones simulés. Le test TV physique reste reporté.
