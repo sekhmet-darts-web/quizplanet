@@ -6,7 +6,23 @@ async function api(path,body){const r=await fetch(path,{signal:AbortSignal.timeo
 async function identity(){if(token){try{await api("/identity");return;}catch(e){if(e.status!==401)throw e;token=null;}}token=(await api("/identity",{})).token;localStorage.setItem("qp-demo-token",token);}
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;$("game").append(n);return n;}
 function btn(text,fn){node("button",text).onclick=()=>run(fn);}
-function render(){const s=state;if(!s)return;$("game").replaceChildren();node("h2","Salle "+code);if(s.phase==="lobby"){const link=new URL(location.href);link.searchParams.set("room",code);const a=node("a","Lien pour rejoindre la partie");a.href=link.href;a.style.color="#a8d8ff";btn("Partager la partie",async()=>{if(navigator.share)await navigator.share({title:"QuizPlanet",url:link.href});else await navigator.clipboard.writeText(link.href);});}node("p",Object.values(s.players).map(p=>p.name).join(" · "));if(s.phase==="lobby"&&s.isOwner)btn("Démarrer",()=>act({type:"start"}));if(s.phase==="question"){node("h2",s.question.text);node("p",Math.max(0,Math.ceil((s.deadline-Date.now())/1000))+" s");s.question.options.forEach((v,i)=>{if(s.myAnswer===null)btn(v,()=>act({type:"answer",choice:i}));else node("p",v+(s.myAnswer===i?" ✓":""));});}if(s.phase==="result"){
+let invitation;
+function render(){const s=state;if(!s)return;$("game").replaceChildren();node("h2","Salle "+code);if(s.phase==="lobby"){const link=new URL("/",location.href);
+if(s.inviteVenue){
+  node("p","Partie sur invitation · accessible à distance");
+  if(s.isOwner){
+    if(invitation?.id===s.sessionId){
+      const img=node("img","");
+      img.src=invitation.image;
+      img.alt="Scanner pour rejoindre la salle "+code;
+      img.width=246;
+    }else btn("Afficher mon QR code",async()=>{
+      const data=await api("/rooms/"+code+"/invite");
+      invitation={id:s.sessionId,image:data.image};
+    });
+  }
+}
+link.searchParams.set("room",code);const a=node("a","Lien pour rejoindre la partie");a.href=link.href;a.style.color="#a8d8ff";btn("Partager la partie",async()=>{if(navigator.share)await navigator.share({title:"QuizPlanet",url:link.href});else await navigator.clipboard.writeText(link.href);});}node("p",Object.values(s.players).map(p=>p.name).join(" · "));if(s.phase==="lobby"&&s.isOwner)btn("Démarrer",()=>act({type:"start"}));if(s.phase==="question"){node("h2",s.question.text);node("p",Math.max(0,Math.ceil((s.deadline-Date.now())/1000))+" s");s.question.options.forEach((v,i)=>{if(s.myAnswer===null)btn(v,()=>act({type:"answer",choice:i}));else node("p",v+(s.myAnswer===i?" ✓":""));});}if(s.phase==="result"){
   node("h2","Bonne réponse : "+s.question.options[s.results[s.index].correct]);
   const review=s.question.review;
   if(review && /^https:\/\//i.test(review.source)){
