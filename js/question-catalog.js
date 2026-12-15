@@ -59,6 +59,7 @@ const duplicatePairs = [
   [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
+  335,363,377, // réponse dans le libellé, remplacées par 759 à 761
   124,188,190,191,208, // audit éditorial du 14 décembre, lot 2
   38,49,101,105,215, // formulations ambiguës ou révélant la réponse, audit 2026-12-14
   132, // Statut de Berne ambigu dans le libellé original, remplacé par 589

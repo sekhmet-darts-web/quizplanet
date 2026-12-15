@@ -104,3 +104,21 @@ test('Seuls des compteurs entiers positifs et fiables attestent une apparition',
     assert.equal(rotationCandidates(activeIds, new Map(activeIds.map(id => [id, invalid]))).length, 0);
   }
 });
+
+
+test('Une réponse de plusieurs lettres ne doit pas être recopiée dans la question', () => {
+  // 290 reste à réécrire (titre du film). En 664, gauche est la donnée de départ.
+  const exceptions = new Set([290, 664]);
+  const words = s => normalize(s).normalize('NFD').replace(/\p{M}/gu, '')
+    .replace(/[^a-z0-9]+/g, ' ').trim();
+  const leaks = [];
+  for (const id of activeIds) {
+    if (exceptions.has(id)) continue;
+    const [question, choices, correct] = bank[id];
+    const answer = words(choices[correct]).replace(/^(?:le|la|les|l|un|une|du|des) /, '');
+    if (answer.length >= 4 && (' ' + words(question) + ' ').includes(' ' + answer + ' ')) {
+      leaks.push(id);
+    }
+  }
+  assert.deepEqual(leaks, [], 'Examiner les réponses présentes dans leur propre libellé');
+});

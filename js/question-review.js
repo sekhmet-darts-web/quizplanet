@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+759:{"status":"verified","source":"https://www.academiedugout.fr/recettes/baba-au-rhum-de-votre_5168_2","explanation":"Le baba est imbibé d’un sirop parfumé aux agrumes et à la vanille. Dans cette recette, le rhum intervient à la finition.","checkedAt":"2026-12-15"},
+760:{"status":"verified","source":"https://www.larousse.fr/dictionnaires/francais/massepain/49726","explanation":"Le massepain est une confiserie réalisée à partir de pâte d’amandes.","checkedAt":"2026-12-15"},
+761:{"status":"verified","source":"https://periodic-table.rsc.org/element/13/aluminium","explanation":"L’aluminium, élément numéro 13, se retrouve dans les feuilles d’emballage, les canettes et certains fûts de bière.","checkedAt":"2026-12-15"},
 709:{"status":"verified","source":"https://www.towerbridge.org.uk/discover/history","explanation":"Ce pont londonien ouvert en 1894 franchit la Tamise.","checkedAt":"2026-12-15"},
 710:{"status":"verified","source":"https://www.nps.gov/havo/learn/nature/volcanoes.htm","explanation":"Tous deux contribuent encore à agrandir l’île d’Hawaï.","checkedAt":"2026-12-15"},
 711:{"status":"verified","source":"https://www.nps.gov/ever/index.htm","explanation":"Ce parc créé en 1947 protège des marais, des forêts et des habitats marins du sud de la Floride.","checkedAt":"2026-12-15"},

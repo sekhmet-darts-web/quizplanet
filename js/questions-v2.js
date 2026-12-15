@@ -276,4 +276,16 @@ for (const [category, question, choices, correct, level] of expansion25) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion26 = [
+  ["Gastronomie","Quel spiritueux Alain Ducasse utilise-t-il en finition de son baba à la crème vanillée ?",["Le cognac","Le rhum","Le kirsch","Le calvados"],1,3],
+  ["Gastronomie","Quel fruit à coque réduit en pâte donne sa base au massepain ?",["La noisette","La noix de cajou","La pistache","L’amande"],3,1],
+  ["Sciences","Quel métal de symbole Al peut servir aussi bien à emballer un sandwich qu’à fabriquer un fût de bière ?",["L’aluminium","L’étain","Le zinc","Le cuivre"],0,1]
+];
+for (const [category, question, choices, correct, level] of expansion26) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
