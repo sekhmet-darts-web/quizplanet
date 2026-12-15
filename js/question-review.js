@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+30:{"status":"verified","source":"https://passport.world.rugby/laws-of-the-game/laws-by-number/8-scoring/","explanation":"Au rugby à XV, un essai vaut cinq points. Si le buteur réussit la transformation, il ajoute deux points et porte le total à sept.","checkedAt":"2026-12-15"},
+34:{"status":"verified","source":"https://www.letour.fr/fr/la-course/enjeux-sportifs","explanation":"Le maillot jaune distingue le premier du classement général au temps. Le leader du classement par points porte le maillot vert.","checkedAt":"2026-12-15"},
+35:{"status":"verified","source":"https://www.fivb.com/wp-content/uploads/2025/01/FIVB-Volleyball_Rules2025_2028-EN-v05.pdf#page=25","explanation":"La première équipe qui remporte trois sets gagne le match. À deux sets partout, le cinquième se joue en quinze points avec deux points d’écart minimum.","checkedAt":"2026-12-15"},
 107:{"status":"verified","source":"https://amblin.com/movie/jurassic-park/","explanation":"Steven Spielberg réalise Jurassic Park en 1993. Michael Crichton, auteur du roman paru en 1990, participe aussi à l’écriture du scénario avec David Koepp.","checkedAt":"2026-12-15"},
 109:{"status":"verified","source":"https://www.ghibli.jp/works/totoro/","explanation":"Le studio Ghibli a produit Mon voisin Totoro, sorti au Japon le 16 avril 1988. Hayao Miyazaki en signe le scénario et la réalisation.","checkedAt":"2026-12-15"},
 173:{"status":"verified","source":"https://www.ghibli.jp/works/chihiro/","explanation":"Hayao Miyazaki a imaginé, écrit et réalisé Le Voyage de Chihiro. Le film est sorti au Japon le 20 juillet 2001.","checkedAt":"2026-12-15"},
