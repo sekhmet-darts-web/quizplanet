@@ -148,3 +148,13 @@ Après ce lot, 775 identifiants dont 89 archivés et 686 actifs. Les 251 fiches 
 Depuis la base 7a0ccc4, ajout de 50 questions actives, cinq par catégorie. Le lot comprend 25 faciles, 15 intermédiaires et 10 difficiles. Chaque fiche de js/question-review.js indique son explication, la référence consultée et la date. Les difficultés sont estimées.
 
 Après ajout, 825 identifiants dont 736 actifs et 89 archivés. Parmi les actives, 301 ont une fiche vérifiée et 435 restent en attente. L’audit des anciennes questions reprend à 480.
+
+## Audit éditorial du 15 décembre 2026 — lot 5
+
+Base b20ca2b. Sur les 100 actives examinées, 78 étaient en attente entre 480 et 588 inclus et 22 avaient déjà une fiche (589 à 610). Le lot couvre les dix rubriques, avec 44 faciles, 34 intermédiaires et 22 difficiles. Les 22 fiches existantes ne sont pas comptées comme nouvelles vérifications.
+
+Comparaison des réponses normalisées et des inversions question/réponse avec les actives. Les questions 389 et 508 se recoupent sur Les Visiteurs, mais seule la seconde demande un surnom. Les questions 596 et 707 portent sur Vénus, respectivement sur sa température et sa rotation. Aucun retrait. À retravailler en priorité, les indices trop transparents « liège » en 498 et « microscopiques » en 574, puis la difficulté des questions 586 et 587.
+
+Trois corrections sourcées à identifiants, réponses et niveaux constants. La 542 autorise une victoire sous 21, la 550 précise le volley en salle et la 573 distingue le sceau royal de la signature. Références, explications et dates dans js/question-review.js.
+
+Le stock reste de 736 actives et 89 archives. Les 304 fiches vérifiées laissent 432 questions à documenter, dont 75 dans ce lot. Le parcours des anciennes questions en attente a atteint la fin de la banque. Pour la suite, sélectionner les fiches encore en attente par statut, sans compter un nouveau passage comme une vérification.
