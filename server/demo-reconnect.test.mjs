@@ -16,7 +16,7 @@ async function openDemo(failAt,search="",status=503){
   });
   const document={createElement:element,getElementById:id=>elements[id]??=element()};
   const cache={getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
-  let failure=failAt,answer=null;
+  let failure=failAt,answer=null,room;
   async function fetch(path,{method,headers}){
     calls.push([path,method,headers.Authorization]);
     if(method==="POST"&&path.startsWith("/rooms/"))answer=1;
@@ -25,12 +25,12 @@ async function openDemo(failAt,search="",status=503){
       return {ok:false,status,json:async()=>({error:"unavailable"})};
     }
     return {ok:true,json:async()=>path==="/config"?{categories:[{name:"Pop",count:5}],enabled:true}:
-      {phase:"question",players:{},myAnswer:answer,question:{text:"Test",options:["A","B"]},deadline:Date.now()+5000}};
+      room??{phase:"question",players:{},myAnswer:answer,question:{text:"Test",options:["A","B"]},deadline:Date.now()+5000}};
   }
   runInNewContext(source,{fetch,document,localStorage:cache,sessionStorage:cache,location:{search},
     window:{addEventListener:(k,v)=>events[k]=v},setInterval:(fn,ms)=>timers[ms]=fn,AbortSignal,URLSearchParams});
   await flush();
-  return {calls,events,timers,storage,elements,fail:path=>failure=path};
+  return {calls,events,timers,storage,elements,show:async state=>{room=state;await timers[1000]();await flush();},fail:path=>failure=path};
 }
 
 for(const path of ["/identity","/config","/rooms/123456"]){
@@ -80,4 +80,21 @@ test("a lost acknowledgement never replays the submitted answer",async()=>{
   await d.elements.retry.onclick();
   assert.equal(d.elements.game.children.at(-1).textContent,"B ✓");
   assert.equal(d.calls.filter(([,method])=>method==="POST").length,1);
+});
+
+test("correction renders a dated source only during results",async()=>{
+  const {elements,show}=await openDemo();
+  const review={source:"https://example.org/ref",checkedAt:"2026-01-03",explanation:"<b>Indice</b>"};
+  const state={phase:"result",players:{},question:{text:"Test",options:["A","B"],review},
+    ranking:[],results:[{correct:1}],index:0};
+  await show(state);
+  const nodes=()=>elements.game.children;
+  assert.ok(nodes().some(n=>n.textContent===review.explanation));
+  const link=nodes().find(n=>n.href===review.source);
+  assert.equal(link.textContent,"Source vérifiée le 03/01/2026");
+  assert.equal(link.rel,"noopener noreferrer");
+  await show({...state,phase:"question",deadline:Date.now()+5000,myAnswer:null});
+  assert.ok(!nodes().some(n=>n.href||n.textContent===review.explanation));
+  await show({...state,question:{...state.question,review:{...review,source:"javascript:void(0)"}}});
+  assert.ok(!nodes().some(n=>n.href));
 });

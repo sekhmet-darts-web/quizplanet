@@ -14,5 +14,17 @@ export function advance(g,questions,now){if(!["question","result"].includes(g.ph
  return {...g,phase:"question",index:g.index+1,appearances:{...g.appearances,[g.index+1]:now},deadline:now+g.seconds*1000};
 }
 export function stop(g,now){return g.phase==="finished"?g:{...g,phase:"finished",finishedAt:now};}
-export function publicView(g,questions){const {ids,answers,appearances,...rest}=g;const q=questions[ids[g.index]];return {...rest,ranking:ranking(g),count:ids.length,question:g.phase==="question"||g.phase==="result"?{text:q.text,options:q.options,points:(q.level<=2?100:q.level===3?200:300)}:null};}
+export function publicView(g,questions){
+ const {ids,answers,appearances,...rest}=g;
+ let question=null;
+ if(g.phase==="question"||g.phase==="result"){
+  const q=questions[ids[g.index]];
+  question={text:q.text,options:q.options,points:q.level<=2?100:q.level===3?200:300};
+  if(g.phase==="result"&&q.review?.status==="verified"){
+   const {explanation,source,checkedAt}=q.review;
+   question.review={explanation,source,checkedAt};
+  }
+ }
+ return {...rest,ranking:ranking(g),count:ids.length,question};
+}
 export function ranking(g){return Object.entries(g.players).map(([uid,p])=>({uid,name:p.name,score:Object.entries(g.results).reduce((s,[i,r])=>s+(g.answers[i]?.[uid]?.choice===r.correct?r.points:0),0)})).sort((a,b)=>b.score-a.score);}
