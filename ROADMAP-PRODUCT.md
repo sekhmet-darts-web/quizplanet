@@ -131,3 +131,14 @@ La connexion Firebase anonyme commence à l’ouverture du jeu. Le propriétaire
 Lancement réservé à un environnement configuré avec Firebase Admin et ses identifiants par défaut côté serveur, via node server/bar-start.mjs. Fournir BAR_OWNER_UID, BAR_VENUE_ID, BAR_PUBLIC_ORIGIN (origine HTTPS), BAR_TLS_KEY et BAR_TLS_CERT (chemins privés), FIREBASE_WEB_API_KEY et FIREBASE_WEB_APP_ID. PORT vaut 8443 par défaut. BAR_WIFI_IPS contient les adresses de sortie du lieu séparées par une virgule. Sans adresse, seules les créations du propriétaire sont autorisées. Connexion directe obligatoire, ne jamais autoriser une adresse de proxy partagé. Ne pas déposer de secrets dans le projet.
 
 Essais locaux avec identités et réseaux simulés. Validation Firebase réelle, deux réseaux physiques, test téléphone, TV et mise en service restent à effectuer.
+
+### Six jeux • deuxième lot du 15 décembre
+
+- Complètement à côté offre 50 situations et 132 répliques. Le téléphone montre la phrase complète avant confirmation.
+- Le Grand Bluff propose 30 idées privées et affiche le nombre de caractères du récit.
+- Qui de nous ? compte 45 questions et met en avant les premiers de chaque manche, égalités comprises.
+- Le Dilemme compte 45 duels. La préférence reste modifiable jusqu’au pronostic qui envoie les deux choix ensemble.
+- Red Flag associe 36 qualités à 36 travers. Les cinq verdicts sont récapitulés à la fin.
+- Les Infiltrés du Comptoir dispose de 80 paires, d’une aide sur les rôles et d’indications sur l’ordre de parole. Les indices restent à 30 secondes par défaut, sans bonus de vitesse.
+
+Les 115 ajouts sont propres aux jeux d’ambiance et exclus des compteurs du quiz. Les combinaisons sont théoriques. Les parcours simulés restent à confronter à un essai en salle.

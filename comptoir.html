@@ -21,12 +21,30 @@ strong,time{display:block;text-align:center;font-size:2rem;color:#91efca;font-va
 [role=alert]{color:#ffb6af}
 footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
 section img{display:block;width:min(100%,287px);height:auto;margin:12px auto}
+details{margin:16px 0;border:1px solid #625174;border-radius:16px;background:#1f192c;padding:0 16px}
+summary{padding:14px 0;cursor:pointer;font-weight:700;color:#aff7dc}
+details b{color:#ffcb8d}
+:focus-visible{outline:3px solid #99ffde;outline-offset:3px}
+.step{font-weight:750;color:#91efca;margin:0 0 8px}
+.meter{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#181325;padding:8px 12px;border-radius:12px;margin:12px 0;position:sticky;top:6px;z-index:1}
+.meter time{font-size:1.35rem;white-space:nowrap}
+button.card{border:1px dashed #91efca;min-height:60px;user-select:none;overflow-wrap:anywhere}
+button.card.open{background:#acefd7;color:#241526}
+@media(max-height:760px){main{padding-top:16px}h1{font-size:1.9rem;margin:16px 0}h1 br{display:none}h1 br+span{margin-left:.22em}section{padding:16px}}
 </style>
 <main>
 <header><a style="color:inherit" href="./bar.html">← MENU</a> <span id="room"></span></header>
-<h1>Les Infiltrés<br>du Comptoir</h1>
+<h1>Les Infiltrés<br><span>du Comptoir</span></h1>
 <p role="alert" id="notice"></p>
 <section id="play">Ouvre cette page depuis le menu connecté du bar.</section>
+<details>
+<summary>Les trois rôles et les règles</summary>
+<p><b>Pilier de bar</b> · Ton mot est celui de la majorité au départ. Repère les indices qui détonnent.</p>
+<p><b>Client bourré</b> · Ton mot est proche du leur. Fonds-toi dans le groupe. Si tu as un mot, ta carte ne te dit jamais dans quel camp tu es.</p>
+<p><b>Inconnu du comptoir</b> · Tu n’as aucun mot. Improvise à partir de ce que tu entends.</p>
+<p>À chaque manche, donne un indice à voix haute, puis vote en secret. Il faut que plus de la moitié de la table vote. En cas d’égalité, on revote entre les ex æquo.</p>
+<p>Un seul camp en jeu gagne. En duel entre deux camps, l’Inconnu gagne s’il est encore là, sinon le Client bourré gagne. Deux manches de suite sans élimination donnent un match nul.</p>
+</details>
 <footer>Sur ton téléphone · Sans bonus de vitesse</footer>
 </main>
 <script type="module">

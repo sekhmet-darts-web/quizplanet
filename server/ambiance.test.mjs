@@ -58,3 +58,16 @@ test('bluff mobile, déclaration privée et verrouillage après vote',()=>{
 test('les trois autres jeux délèguent leurs vues au module dédié',()=>{
   for(const kind of ['dilemme','qui-de-nous','red-flag'])assert.ok(screen({kind,phase:'vote'}).find(kind));
 });
+
+test('la phrase peut être relue et modifiée avant tout envoi',()=>{
+  const s=screen({kind:'a-cote',phase:'choix',situation:'Voici ___.',hand:['une olive','un kiwi'],names:['A','B','C'],round:2,received:0});
+  const submit=s.find('Jouer cette phrase');
+  assert.equal(submit.hidden,true);
+  s.find('une olive').click();
+  assert.ok(s.nodes.some(n=>n.textContent==='Voici une olive.'));
+  s.find('un kiwi').click();
+  assert.ok(s.nodes.some(n=>n.textContent==='Voici un kiwi.'));
+  assert.deepEqual(s.commands,[]);
+  submit.click();
+  assert.deepEqual(s.commands,[{type:'choix',round:2,index:1}]);
+});

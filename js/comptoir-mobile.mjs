@@ -56,16 +56,32 @@ export function mount(getToken){
   function countdown(){
     if(clock)clock.textContent=Math.max(0,Math.ceil((deadline-Date.now()-offset)/1000))+' s';
   }
+  function meter(label){
+    const row=add('div',label);
+    row.className='meter';
+    if(deadline!=null){
+      clock=add('time','',row);
+      countdown();
+    }
+  }
   function card(v){
     const toggle=button('Voir ma carte',()=>{
       if(toggle.textContent!=='Voir ma carte')return conceal();
       toggle.textContent=v.word??'Inconnu du comptoir · improvise !';
+      toggle.className='alt card open';
       hideTimer=setTimeout(conceal,4500);
     },true);
-    conceal=()=>{clearTimeout(hideTimer);toggle.textContent='Voir ma carte';};
+    toggle.className='alt card';
+    conceal=()=>{
+      clearTimeout(hideTimer);
+      toggle.className='alt card';
+      toggle.textContent='Voir ma carte';
+    };
+    toggle.onblur=conceal;
   }
   function render(v){
     conceal();
+    conceal=()=>{};
     invitation=null;
     area.replaceChildren();
     room.textContent='TABLE '+code;
@@ -76,6 +92,8 @@ export function mount(getToken){
       add('strong',code);
       add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
       add('p',v.names.length+' à table · '+v.names.join(' · '));
+      const missing=4-v.names.length;
+      if(missing>0)add('p',missing===1?'Il manque une personne.':'Il manque '+missing+' personnes.').className='step';
       if(v.canInvite&&v.host&&v.remote){
         invitation=add('div','');
         const show=button('Afficher mon QR code',()=>{
@@ -100,37 +118,50 @@ export function mount(getToken){
         if(limit===1)add('p','À partir de 6 joueurs, tu peux choisir plusieurs Clients bourrés.');
         button('Lancer la partie',()=>send({type:'start',seconds,tipsy})).disabled=v.names.length<4;
       }else add('p','En attente du lancement par l’hôte.');
-      add('p','Invitation valable encore');
+      meter('Invitation valable encore');
     }else if(v.phase==='finished'){
       add('h2',v.result.winner?'Victoire · '+v.result.winner:'Match nul');
+      add('p','Fin de partie · Manche '+v.roundNumber).className='step';
+      add('h3','Les cartes de la table');
       for(const p of v.result.reveal)add('p',p.name+' · '+p.role+' · '+(p.word??'Sans mot'));
       button('Retour à l’accueil',home);
     }else{
       const roundNumber=v.roundNumber;
-      add('p','Manche '+roundNumber+(v.spectator?' · Spectateur':''));
+      add('p','Manche '+roundNumber+(v.spectator?' · Spectateur':'')).className='step';
+      if(v.spectator)add('p','Tu suis la partie sans voter. Garde le secret jusqu’à la fin.');
+
       if(v.phase==='indices'){
         const mine=v.speaker===v.seat;
         add('h2',mine?'À toi de parler !':v.names[v.speaker]+' donne un indice');
-        if(!v.spectator)card(v);
+        meter('Indice '+(v.speaker+1)+' sur '+v.names.length+(deadline==null?' · Temps libre':''));
+        if(!v.spectator){
+          add('p',mine?'Donne un indice à voix haute sans prononcer le mot, puis valide.':
+            v.speaker+1===v.seat?'Prépare ton indice, tu passes juste après.':'Écoute les indices et repère les intrus.');
+          card(v);
+        }
         if(mine)button('Indice donné',()=>send({type:'clue',turn:v.speaker,roundNumber}));
-        add('p',v.names.join(' · '));
+        add('p','Ordre de parole · '+v.names.join(' → '));
       }else if(v.phase==='vote'){
         add('h2',v.ballot===2?'Départage':'Vote secret');
+        meter((v.hasVoted?'Vote enregistré · ':'')+v.received+' / '+v.names.length+' votes');
+        if(v.ballot===2)add('p','Égalité au premier vote. Seuls les ex æquo peuvent être éliminés.');
         if(!v.spectator&&!v.hasVoted){
           card(v);
           add('p','Choisis une personne à éliminer. Ton choix est définitif.');
           for(const target of v.candidates)if(target!==v.seat)
             button(v.names[target],()=>send({type:'vote',ballot:v.ballot,target,roundNumber}));
         }
-        add('p',(v.hasVoted?'Vote enregistré · ':'')+v.received+' / '+v.names.length+' votes');
+        if(v.hasVoted)add('p','Patiente jusqu’au dépouillement.');
       }else{
         add('h2',v.noQuorum?'Pas assez de votes':v.eliminated===null?'Égalité':v.names[v.eliminated]+' sort du jeu');
         if(v.role)add('p',v.role);
         v.totals.forEach((n,i)=>add('p',v.names[i]+' · '+n));
-        add('p','Prochaine manche dans');
+        if(v.eliminated===null)add('p','Personne ne sort. Une deuxième manche de suite sans élimination termine la partie sur un nul.');
+        else if(v.eliminated===v.seat)add('p','Tu suivras la prochaine manche en spectateur.');
+        meter('Prochaine manche dans');
       }
     }
-    if(deadline!=null){clock=add('time','');countdown();}
+
   }
   // Never leave stale private actions available while access is uncertain.
   // Recovery only reads state, even if the previous write may have succeeded.

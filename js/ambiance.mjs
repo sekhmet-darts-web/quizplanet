@@ -6,11 +6,19 @@ const games={
   'red-flag':'Red Flag'
 };
 
-export function renderGame(v,add,button,send,renderNew){
+export function renderGame(v,add,button,send,renderNew,draft={}){
+  const rules={
+    'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Chaque voix reçue vaut un point.',
+    'grand-bluff':'Chacun raconte une anecdote à son tour. Gagne un point par personne piégée ou par bonne réponse.',
+    'qui-de-nous':'Désigne une autre personne à chaque question. La personne qui reçoit le plus de voix en cinq manches gagne.',
+    dilemme:'Choisis ton camp, puis devine celui de la majorité. Un bon pronostic rapporte un point.',
+    'red-flag':'Cinq portraits à juger ensemble. Les votes sont secrets et le verdict est collectif.'
+  };
   const {round,phase}=v;
   if(phase==='lobby'){
     add('h2',v.names.length+' / 10 à table');
     add('p',v.names.join(' · '));
+    if(rules[v.kind])add('p',rules[v.kind]);
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
     if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;
     else add('p','L’hôte lance la partie dès que tout le monde est là.');
@@ -21,8 +29,21 @@ export function renderGame(v,add,button,send,renderNew){
       add('h2',phase==='choix'?v.situation:'Vote pour ta phrase préférée');
       if(v.sent)add('p',phase==='choix'?'Carte jouée.':'Vote enregistré.');
       else if(phase==='choix'){
-        add('p','Touche une carte pour compléter la phrase. Garde ta main secrète.');
-        v.hand.forEach((card,index)=>button(card,()=>send({type:'choix',round,index}),true));
+        add('p','Choisis une carte pour lire la phrase avant de la jouer.');
+        const cards=v.hand.map((card,index)=>button(card,()=>select(index),true));
+        const preview=add('p','');
+        const submit=button('Jouer cette phrase',()=>{
+          if(draft.round===round&&v.hand[draft.index])send({type:'choix',round,index:draft.index});
+        });
+        preview.hidden=submit.hidden=true;
+        function select(index){
+          draft.round=round;
+          draft.index=index;
+          cards.forEach((card,i)=>card.setAttribute?.('aria-pressed',String(i===index)));
+          preview.textContent=v.situation.replace('___',()=>v.hand[index]);
+          preview.hidden=submit.hidden=false;
+        }
+        if(draft.round===round&&v.hand[draft.index])select(draft.index);
       }else v.lines.forEach((line,index)=>{
         if(index!==v.own)button(line,()=>send({type:'vote',round,index}),true);
       });
@@ -47,6 +68,9 @@ export function renderGame(v,add,button,send,renderNew){
         const field=add('textarea','',label);
         field.maxLength=280;
         field.required=true;
+        field.placeholder='Raconte la scène sans révéler si elle est vraie…';
+        const counter=add('small','0 / 280');
+        field.oninput=()=>{counter.textContent=field.value.length+' / 280';};
         add('p','Envoie ton récit en indiquant sa nature en secret.');
         for(const trueStory of [true,false])button(trueStory?'Histoire vraie':'Bluff',()=>{
           field.value=field.value.trim();
@@ -58,6 +82,7 @@ export function renderGame(v,add,button,send,renderNew){
       if(phase==='vote'){
         if(!mine&&!v.hasVoted)for(const guess of [true,false])
           button(guess?'Je le crois !':'C’est du bluff !',()=>send({type:'vote',round,guess}));
+        if(mine)add('p','Garde le secret jusqu’au dernier vote.');
         if(v.hasVoted)add('p','Vote enregistré.');
         add('p',v.received+' / '+(v.names.length-1)+' votes reçus');
       }else{
@@ -67,7 +92,7 @@ export function renderGame(v,add,button,send,renderNew){
       }
     }
     add('small','Ton score · '+v.score);
-  }else return renderNew(v,add,button,send);
+  }else return renderNew(v,add,button,send,draft);
   if(phase==='fin')add('h2',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
   else if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
   else if(phase==='reveal')add('p','L’hôte va lancer la suite.');
@@ -83,6 +108,7 @@ export function mount(getToken,renderNew){
   let requested=new URLSearchParams(location.search).get('game');
   let key=roomKey(requested);
   let code=sessionStorage.getItem(key),timer,busy=false,previous='',clock,deadline,offset=0;
+  let draft={};
   let generation=0,ended=false,pending;
   function add(tag,text,parent=area){
     const el=document.createElement(tag);
@@ -104,6 +130,7 @@ export function mount(getToken,renderNew){
     clearTimeout(timer);
   }
   function leave(){
+    draft={};
     generation++;
     sessionStorage.removeItem(key);
     code=null;
@@ -149,14 +176,15 @@ export function mount(getToken,renderNew){
     title.textContent=games[v.kind];
     room.textContent='TABLE '+code;
     if(v.phase==='lobby')add('strong',code);
-    else add('small','Manche '+v.round);
+    else add('small','Manche '+v.round+' / '+(v.kind==='grand-bluff'?v.names.length:5));
     deadline=v.deadline??v.expiresAt;
     if(deadline!=null){
       if(v.phase==='lobby')add('small','Invitation valable encore');
       clock=add('time','');
       countdown();
     }
-    renderGame(v,add,button,send,renderNew);
+    if(v.sent||!['choix','vote'].includes(v.phase)||v.kind==='a-cote'&&v.phase==='vote')draft={};
+    renderGame(v,add,button,send,renderNew,draft);
     ended=v.phase==='fin';
     if(ended)button('Retour aux jeux',leave,true);
     previous=signature;
@@ -217,7 +245,7 @@ export function mount(getToken,renderNew){
   }
   setInterval(countdown,250);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){pending=null;if(code)clear();}
+    if(document.hidden){pending=null;draft={};if(code)clear();}
     else if(code)send({type:'liveState'});
   });
   if(code)send({type:'liveState'});
