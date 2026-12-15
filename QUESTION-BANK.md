@@ -172,3 +172,7 @@ Sur 736 actives, les fiches vérifiées passent de 306 à 336. Il reste 400 fich
 ## 15 décembre 2026 — contrôle cinéma
 
 Les fiches 107, 109 et 173 s’appuient sur les pages officielles d’Amblin et du Studio Ghibli. Les sources, explications et dates sont conservées dans js/question-review.js. Le nombre de fiches vérifiées passe de 347 à 350 sur 736 actives. Il reste 386 fiches à vérifier et 89 archives. Aucune modification du catalogue ni des identifiants.
+
+## 15 décembre 2026 — contrôle sport
+
+Les fiches 30, 34 et 35 documentent le barème du rugby à XV, le maillot jaune du Tour et la victoire au volley en salle. Références officielles de World Rugby, du Tour de France et de la FIVB dans js/question-review.js. Le nombre de fiches vérifiées passe de 350 à 353 sur 736 actives. Il reste 383 fiches en attente et 89 archives. Aucun ajout net.
