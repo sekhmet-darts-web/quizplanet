@@ -4,8 +4,10 @@ import { pathToFileURL } from 'node:url';
 import { activeCategoryIndices } from '../js/question-catalog.js';
 import { difficulty } from '../js/questions-v2.js';
 
-const targets = [100, 60, 40];
+const targets = [50, 30, 20];
 const sum = numbers => numbers.reduce((a,b) => a+b, 0);
+
+const capacity = sum(targets);
 
 export function planQuestions(size = 50, categories = activeCategoryIndices, levels = difficulty) {
   if (!Number.isSafeInteger(size) || size < 0) throw new RangeError('Taille de lot invalide');
@@ -24,17 +26,17 @@ export function planQuestions(size = 50, categories = activeCategoryIndices, lev
   });
   const totals = targets.map((_,i) => sum(rows.map(r => r.active[i])));
   const planned = [0,0,0];
-  const missing = sum(rows.map(r => sum(r.missing)));
+  const missing = sum(rows.map(r => Math.max(0, capacity - sum(r.active))));
   const count = Math.min(size, missing);
   for (let n = 0; n < count; n++) {
     // Rééquilibrer d'abord la répartition globale après chaque ajout simulé.
     const expected = seen.size + n + 1;
     let best, score = -Infinity;
     for (const [i, target] of targets.entries()) {
-      const gap = expected * target - 200 * (totals[i] + planned[i]);
+      const gap = expected * target - capacity * (totals[i] + planned[i]);
       for (const row of rows) {
         const left = row.missing[i] - row.planned[i];
-        if (left <= 0) continue;
+        if (left <= 0 || sum(row.active) + sum(row.planned) >= capacity) continue;
         // À difficulté égale, servir la catégorie la plus déficitaire.
         if (gap > score || (gap === score && left > best.left)) {
           best = {row, i, left};
@@ -59,7 +61,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log('Faciles / intermédiaires / difficiles');
     console.table(plan.rows.map(r => ({
       Catégorie:r.category, Actives:r.active.join(' / '),
-      Manquantes:r.missing.join(' / '), Proposées:r.planned.join(' / ')
+      Écarts:r.missing.join(' / '), Proposées:r.planned.join(' / ')
     })));
     console.log('Lot proposé', plan.planned.join(' / '), '— reste après simulation', plan.remaining);
   }

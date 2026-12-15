@@ -124,3 +124,10 @@ test('Une réponse de plusieurs lettres ne doit pas être recopiée dans la ques
   assert.deepEqual(leaks, [], 'Examiner les réponses présentes dans leur propre libellé');
 });
 
+
+test('Le quiz initial reste sous les plafonds global et par catégorie', () => {
+  assert.ok(activeIds.length <= 1000);
+  for (const [name, ids] of Object.entries(activeCategoryIndices)) {
+    assert.ok(ids.length <= 100, name + ' dépasse 100 questions actives');
+  }
+});

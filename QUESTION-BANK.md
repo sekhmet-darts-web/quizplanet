@@ -1,6 +1,6 @@
 # Banque de questions — QuizPlanet
 
-Objectif : 2 000 questions actives, soit 200 par catégorie : 100 faciles, 60 intermédiaires et 40 difficiles. Rotation adaptative tous les 15 jours, plafonnée à 50 % par catégorie et niveau interne, uniquement parmi les questions jouées.
+Le quiz initial est limité à 1 000 questions actives dans dix catégories de 100 questions chacune. Rotation adaptative tous les 15 jours, plafonnée à 50 % par catégorie et niveau interne, uniquement parmi les questions jouées.
 
 ## Compatibilité
 Les indices historiques sont des identifiants persistants : ne jamais réordonner ni supprimer les entrées existantes. Ajouter les nouvelles questions en fin de banque. Conserver les anciennes versions des modules. Les parties existantes conservent leur ordre et leurs valeurs de points.
@@ -24,7 +24,13 @@ Rotation de 50 % tous les 15 jours exactement, par catégorie et niveau, selon l
 Le taux de 50 % devient un plafond par catégorie et niveau. Une catégorie non utilisée ne subit aucune rotation. La simulation exclut également les questions sans apparition dans la période : quota = min(nombre de questions jouées, moitié du stock actif arrondie à l'entier inférieur). Cette extension préserve les questions inédites. Publication automatique toujours non implémentée.
 
 ## Répartition validée des difficultés
-Pour chaque catégorie de 200 questions : 100 faciles (niveaux internes 1–2, 100 points), 60 intermédiaires (niveau 3, 200 points), 40 difficiles (niveaux 4–5, 300 points). Objectif global sur dix catégories : 1000/600/400. Les nouvelles questions comblent prioritairement les déficits de chaque catégorie et difficulté. Les remplacements tous les 15 jours conservent la difficulté et respectent le plafond de rotation déjà défini. Les questions difficiles doivent rester accessibles à un public de bar, sans spécialisation excessive.
+Chaque catégorie de 100 questions vise 50 faciles (niveaux internes 1–2, 100 points), 30 intermédiaires (niveau 3, 200 points), 20 difficiles (niveaux 4–5, 300 points). Les dix catégories visent ensemble 500 faciles, 300 intermédiaires et 200 difficiles. Les nouvelles questions comblent prioritairement les déficits de chaque catégorie et difficulté. Les remplacements tous les 15 jours conservent la difficulté et respectent le plafond de rotation déjà défini. Les questions difficiles doivent rester accessibles à un public de bar, sans spécialisation excessive.
+
+## Pilotage par les usages — 15 décembre 2026
+
+Avant chaque ajout, exécuter `node server/question-plan.mjs 50`. Le lot proposé tient compte des places restantes. Les archives ne consomment aucune place. À 100 actives dans une catégorie, arrêter les ajouts nets et poursuivre la vérification des questions existantes.
+
+Distinguer les parties lancées avec une catégorie choisie des apparitions dans un tirage toutes catégories. Une forte demande observée pourra justifier davantage de questions ou une rotation plus fréquente après validation. Conserver les thèmes inutilisés sans rotation. Une absence de données ne suffit pas à conclure qu’un thème est délaissé. Aucun retrait ou changement de thème automatique.
 
 ## Suivi documentaire
 Une question intégrée n'est pas nécessairement vérifiée. Le suivi documentaire doit être indexé par identifiant stable et contenir une source précise, une explication, la date de consultation et un statut de validation. Une référence non consultée ne vaut pas validation. Les questions ambiguës ou redondantes sont archivées sans réutiliser leurs identifiants ; les remplacements sont ajoutés en fin de catalogue. État de référence : 508 entrées historiques, 8 archivées, 500 actives (247 faciles, 152 intermédiaires, 101 difficiles). Ce bilan quantitatif ne constitue pas une certification documentaire.

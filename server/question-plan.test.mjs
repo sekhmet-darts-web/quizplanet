@@ -13,7 +13,7 @@ test('Lot de 50 sur catalogue vide et priorité aux catégories déficitaires', 
 test('Plafonds respectés, même avec une difficulté déjà en excédent', () => {
   const ids = Array.from({length:101}, (_,i) => i);
   const plan = planQuestions(500, {A:ids}, ids.map(() => 2));
-  assert.deepEqual(plan.planned, [0,60,40]);
+  assert.deepEqual(plan.planned, [0,0,0]);
   assert.equal(plan.remaining, 0);
 });
 
@@ -21,7 +21,10 @@ test('Catalogue actif, simulation reproductible et plafonnée', () => {
   const plan = planQuestions();
   assert.deepEqual(plan, planQuestions());
   assert.equal(plan.planned.reduce((a,b) => a+b), Math.min(50, plan.missing));
-  for (const row of planQuestions(10000).rows) assert.deepEqual(row.planned,row.missing);
+  for (const row of planQuestions(10000).rows) {
+    assert.equal(row.planned.concat(row.active).reduce((a,b)=>a+b),100);
+    row.planned.forEach((n,i)=>assert.ok(n<=row.missing[i]));
+  }
   assert.deepEqual(planQuestions(0).planned, [0,0,0]);
 });
 
@@ -29,4 +32,21 @@ test('Refus des tailles, niveaux et identifiants invalides', () => {
   for (const size of [-1, 0.1, NaN, Infinity]) assert.throws(() => planQuestions(size), RangeError);
   assert.throws(() => planQuestions(1, {A:[0], B:[0]}, [1]));
   assert.throws(() => planQuestions(1, {A:[0]}, [6]));
+});
+
+test('Dix catégories vides donnent exactement mille places disponibles', () => {
+  const categories=Object.fromEntries(Array.from({length:10},(_,i)=>[i,[]]));
+  const plan=planQuestions(2000,categories,[]);
+  assert.deepEqual(plan.planned,[500,300,200]);
+  assert.equal(plan.missing,1000);
+  assert.equal(plan.remaining,0);
+  for(const row of plan.rows)assert.deepEqual(row.planned,[50,30,20]);
+});
+
+test('Le dernier lot raccourcit même si une difficulté est surreprésentée', () => {
+  const ids=Array.from({length:99},(_,i)=>i);
+  const plan=planQuestions(50,{A:ids},ids.map(()=>1));
+  assert.equal(plan.missing,1);
+  assert.deepEqual(plan.planned,[0,1,0]);
+  assert.equal(plan.remaining,0);
 });
