@@ -1,6 +1,21 @@
 import {randomInt} from 'node:crypto';
 
 export const questions=Object.freeze([
+  'Qui de nous chercherait son téléphone avec la lampe de son téléphone ?',
+  'Qui de nous réussirait à négocier la garde alternée du trophée des fléchettes ?',
+  'Qui de nous dirait « je goûte juste » avant de repartir avec la moitié du dessert ?',
+  'Qui de nous sortirait un mètre pour vérifier la taille du sandwich de trente centimètres ?',
+  'Qui de nous répondrait « toi aussi » au serveur qui lui souhaite bon appétit ?',
+  'Qui de nous aurait encore son mot de passe MSN en tête mais pas son code de vélo ?',
+  'Qui de nous partirait pour un week-end à l’île de Ré avec une valise pour six mois ?',
+  'Qui de nous apprendrait toute une chorégraphie pour huit secondes de vidéo ?',
+  'Qui de nous trouverait un cousin commun avec la personne qui attend derrière au bar ?',
+  'Qui de nous aurait un avis tranché sur le sens du rouleau de papier toilette ?',
+  'Qui de nous finirait par servir de traducteur entre deux touristes qui parlent la même langue ?',
+  'Qui de nous prétexterait une poussière dans l’œil devant une pub de Noël ?',
+  'Qui de nous pourrait faire tenir toute une soirée dans un message vocal de vingt minutes ?',
+  'Qui de nous réserverait le dernier créneau du bowling pour jouer avec les barrières sans témoins ?',
+  'Qui de nous saurait faire croire à toute la table que le fort Boyard a un code postal secret ?',
   'Qui de nous annoncerait « je suis devant » depuis la terrasse du mauvais bar ?',
   'Qui de nous demanderait la revanche au baby-foot après avoir juré que le score ne comptait pas ?',
   'Qui de nous retrouverait le titre du tube oublié en faisant « na na na » à la table voisine ?',

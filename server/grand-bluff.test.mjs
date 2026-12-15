@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {grandBluff,startBluff,tellStory,guessBluff,publicBluff,playerBluff} from './grand-bluff.mjs';
+import {inspirations,grandBluff,startBluff,tellStory,guessBluff,publicBluff,playerBluff} from './grand-bluff.mjs';
 
 const roster=['Alex','Lou','Cam','Sam'].map((name,i)=>({name,uid:'private'+i}));
 const story='J’ai fini un karaoké avec le micro éteint.';
@@ -112,6 +112,13 @@ test('tables isolées, commandes périmées, récupération du téléphone et ex
   assert.equal(other.phone('private0').score,0);
 });
 
+test('trente amorces courtes et distinctes pour le téléphone',()=>{
+  assert.equal(inspirations.length,30);
+  const normalized=inspirations.map(line=>line.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''));
+  assert.equal(new Set(normalized).size,inspirations.length);
+  for(const line of inspirations)assert.ok(line.trim()&&line.length<=90);
+});
+
 test('dix idées privées distinctes, stables à la reconnexion, libres de toute obligation',()=>{
   const table=Array.from({length:10},(_,i)=>({uid:'uid'+i,name:'Nom'+i}));
   const game=grandBluff(table);
@@ -119,7 +126,7 @@ test('dix idées privées distinctes, stables à la reconnexion, libres de toute
   for(const [i,{uid}] of table.entries()){
     const round=i+1;
     const idea=game.phone(uid).inspiration;
-    assert.ok(idea.trim());
+    assert.ok(inspirations.includes(idea));
     assert.equal(game.phone(uid).inspiration,idea);
     seen.add(idea);
     assert.ok(!('inspiration' in game.display()));

@@ -5,7 +5,7 @@ import {dilemme,dilemmes} from './dilemme.mjs';
 const players=Array.from('ABCD',name=>({uid:'secret'+name,name}));
 const vote=(index,guess,round=1)=>({type:'vote',round,index,guess});
 test('Dilemmes variés et cinq manches distinctes, pronostic indépendant du choix, ex æquo',()=>{
-  assert.ok(dilemmes.length>=30);
+  assert.ok(dilemmes.length>=45);
   assert.ok(dilemmes.every(pair=>pair.length===2));
   assert.equal(new Set(dilemmes.flat().map(s=>s.trim().normalize().toLowerCase())).size,dilemmes.length*2);
   const a=dilemme(players.slice(0,3)),seen=new Set();

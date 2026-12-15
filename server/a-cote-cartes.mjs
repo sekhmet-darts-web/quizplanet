@@ -40,7 +40,20 @@ export const situations = Object.freeze([
   'Le barman a refusé ma carte. En échange de la tournée, il a accepté ___.',
   'Mon date m’a dit « Tu me reconnaîtras, sur la table il y aura ___ ».',
   'J’ai demandé un peu d’ombre en terrasse. Le serveur a déplié ___.',
-  'Le nouveau règlement du tournoi interdit les tongs et ___.'
+  'Le nouveau règlement du tournoi interdit les tongs et ___.',
+
+  'On pensait que la table était bancale. Sous le pied, il y avait ___.',
+  'Le groupe exige une loge avec douze serviettes blanches, du thé au miel et ___.',
+  'Le serveur m’a demandé si je voulais garder la monnaie ou tenter de gagner ___ en grattant.',
+  'Pour départager les finalistes du concours de danse, le public réclame ___.',
+  'Le testament de tonton est formel. Pour toucher ma part, je dois épouser ___.',
+  'En voulant partager mon écran en réunion, j’ai montré à la direction ma recherche sur ___.',
+  'J’ai laissé mon fils choisir le thème de son anniversaire. On cherche un gâteau qui représente ___.',
+  'Au péage, la barrière se lève dès que la caméra reconnaît ___.',
+  'Sur le port de Rochefort, un plongeur vient de remonter ___.',
+  'Je voulais juste éteindre la lumière. Mon enceinte connectée vient de commander ___.',
+  'En regardant la cassette de mes premiers pas, j’ai compris ce qui me faisait courir. C’était ___.',
+  'Le kiné m’a demandé de noter ma douleur de zéro à dix. J’ai préféré lui dessiner ___.'
 ]);
 
 export const repliques = Object.freeze([
@@ -165,5 +178,27 @@ export const repliques = Object.freeze([
   'la ceinture de champion de France de mauvaise foi',
   'une rondelle de citron avec un gilet de sauvetage',
   'un videur de poche qui filtre mes appels après minuit',
-  'la carte grise du chariot à desserts'
+  'la carte grise du chariot à desserts',
+
+  'un paquet de cacahuètes ouvert avec les dents du DJ',
+  'le petit drapeau blanc de mon foie',
+  'un tire-bouchon avec un éthylotest intégré',
+  'la tranche de saucisson qui tient le reste de la planche',
+  'une olive repêchée en eaux internationales',
+  'la chaise de camping du premier arrivé au concert',
+  'un batteur qui compte jusqu’à cinq pour déstabiliser le groupe',
+  'une standing ovation de deux personnes assises',
+  'un bracelet de festival qui a connu trois présidents',
+  'le karaoké intégral des annonces de la SNCF',
+
+  'une disquette avec trois secondes du clip de la Macarena',
+  'le catalogue de Noël de 1996 avec tout le rayon jouets entouré',
+  'une photo de profil prise au radar automatique',
+  'un groupe WhatsApp qui cherche encore une date depuis 2017',
+  'le dernier exemplaire du mode d’emploi de mon grille-pain',
+  'une bouillotte en cuir de canapé',
+  'un crabe qui marche droit depuis sa promotion',
+  'la marée basse en conserve',
+  'un short de bain qui devient transparent à la moindre émotion',
+  'une mouette sous le coup d’une interdiction de terrasse'
 ]);
