@@ -1,4 +1,5 @@
 import {randomInt} from 'node:crypto';
+import {wordDeck} from './comptoir-words.mjs';
 import {roomAccess} from './room-access.mjs';
 import {startRound,finishClue,tickRound,castVote,publicRound,playerRound} from './comptoir.mjs';
 
@@ -9,6 +10,8 @@ const resultMs=24*60*60*1000;
 // Dedicated store. The caller authenticates uid, verifies presence and enables
 // the game for this venue. Only request is untrusted.
 export function comptoirRooms({store,access,choosePair,clock=Date.now}){
+  const deck=choosePair===undefined?wordDeck():null;
+  const draw=deck?deck.peek:choosePair;
   const allows=roomAccess(access);
   const {ownerUid,venueId}=access;
   function check(uid,action,game,onsite){
@@ -111,7 +114,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
         throw Error('Pseudo déjà pris');
       game.players={...game.players,[uid]:p};
     }else if(type==='start'){
-      game.round=startRound(Object.values(game.players),choosePair(),now,
+      game.round=startRound(Object.values(game.players),draw(),now,
         {seconds:request.seconds,tipsy:request.tipsy});
       Object.assign(game,{phase:'playing',roundNumber:1,out:[],stalemates:0});
     }else if(type==='clue'&&game.round){
@@ -121,6 +124,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       if(game.round.phase==='verdict')settle(game,now);
     }else throw Error('Commande invalide');
     store.write(code,version,game);
+    if(type==='start')deck?.consume();
     return state(game,uid);
   }
   function tick(code){
