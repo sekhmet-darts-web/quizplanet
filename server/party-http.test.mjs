@@ -2,15 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
+import {inviteImage} from './room-invite.mjs';
 import {partyHttp} from './party-http.mjs';
 
-async function fixture(t,wifiIPs=[]){
+async function fixture(t,wifiIPs=[],publicOrigin,clock){
   const aud='quizplanet-6cc60';
   const adminAuth={async verifyIdToken(uid,revoked){
     if(!revoked||uid==='invalid')throw Error();
     return {uid,aud,iss:'https://securetoken.google.com/'+aud};
   }};
-  const server=createServer(partyHttp({adminAuth,wifiIPs,access:{venueId:'alpha',ownerUid:'a'}}));
+  const server=createServer(partyHttp({adminAuth,wifiIPs,publicOrigin,clock,access:{venueId:'alpha',ownerUid:'a'}}));
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>server.close());
@@ -91,3 +92,127 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
     }
   });
 }
+
+const origin='https://bar.example';
+for(const kind of ['a-cote','grand-bluff','qui-de-nous','dilemme','red-flag']){
+  test('QR privé à la demande dans le salon du propriétaire · '+kind,async t=>{
+    const post=await fixture(t,[],origin);
+    const {code,state}=await post('a',{type:'create',kind,name:'A'},201);
+    assert.equal(state.canInvite,true);
+    const request={type:'invite',code,uid:'a',host:true,remote:true,publicOrigin:'https://other.example'};
+    await post('invalid',request,401);
+    await post('stranger',request,403);
+    const url=origin+'/ambiance.html#'+code;
+    assert.deepEqual(await post('a',request),{url,image:inviteImage(url)});
+    for(const name of ['B','C']){
+      const guest=await post(name,{type:'join',code,name});
+      assert.equal(guest.canInvite,undefined);
+      await post(name,request,403);
+    }
+    const poll=await post('a',{type:'liveState',code});
+    assert.equal(poll.canInvite,true);
+    assert.equal(poll.image,undefined);
+    assert.equal(poll.url,undefined);
+    assert.equal((await post('a',{type:'start',code})).canInvite,undefined);
+    await post('a',request,403);
+  });
+}
+
+test('QR refusé pour un hôte ordinaire, une origine absente ou un salon expiré',async t=>{
+  let time=0;
+  const post=await fixture(t,['127.0.0.1'],origin,()=>time);
+  const create={type:'create',kind:'dilemme',name:'A'};
+  const local=await post('B',create,201);
+  assert.equal(local.state.canInvite,undefined);
+  await post('B',{type:'invite',code:local.code},403);
+  const {code}=await post('a',create,201);
+  time+=15*60*1000;
+  await post('a',{type:'invite',code},403);
+  const fallback=await fixture(t);
+  const room=await fallback('a',create,201);
+  assert.equal(room.state.canInvite,undefined);
+  await fallback('a',{type:'invite',code:room.code},403);
+});
+
+test('Origine HTTPS simple et longueur du QR contrôlées avant le service',()=>{
+  for(const publicOrigin of ['http://bar.example','https://user:pass@bar.example',
+    origin+'/path',origin+'?a=1',origin+'#123456','https://'+'a'.repeat(60)+'.example']){
+    assert.throws(()=>partyHttp({publicOrigin}),/Origine publique|Invitation trop longue/);
+  }
+});
+
+import {runInNewContext} from 'node:vm';
+import {readFileSync} from 'node:fs';
+
+const mobile=readFileSync(new URL('../js/ambiance.mjs',import.meta.url),'utf8').replace(/^export /gm,'');
+function phone(post,uid,hash=''){
+  class Element{
+    constructor(tag){this.tag=tag;this.children=[];}
+    append(child){child.parentElement=this;this.children.push(child);}
+    replaceChildren(){this.children=[];}
+    all(){return [this,...this.children.flatMap(n=>n.all())];}
+    add(option){this.value??=option.value;}
+    reportValidity(){return !!this.value;}
+  }
+  const play=new Element(),notice=new Element();
+  const nodes={'#play':play,'#notice':notice,'#room':new Element(),'#title':new Element()};
+  const storage=new Map(),calls=[];
+  let poll,visibility;
+  const document={querySelector:id=>nodes[id],createElement:t=>new Element(t),
+    addEventListener:(type,fn)=>{if(type==='visibilitychange')visibility=fn;}};
+  const location={origin,hash,pathname:'/ambiance.html',search:''};
+  const context={document,location,URLSearchParams,AbortSignal,
+    history:{replaceState(){location.hash='';}},
+    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    setInterval(){},clearTimeout(){},setTimeout(fn){poll=fn;},
+    Option:class{constructor(label,value){this.value=value;}},
+    getToken:async()=>uid,
+    fetch:async(path,options)=>{
+      const body=JSON.parse(options.body);
+      calls.push(body.type);
+      const data=await post(options.headers.Authorization.slice(7),body,body.type==='create'?201:200);
+      return Response.json(data);
+    }};
+  runInNewContext(mobile+'\nmount(getToken);',context);
+  return {calls,storage,location,notice,poll:()=>poll(),hide(){document.hidden=true;visibility();},
+    inputs:()=>play.all().filter(n=>n.tag==='input'),
+    button:label=>play.all().find(n=>n.textContent===label),
+    image:()=>play.all().find(n=>n.tag==='img')};
+}
+
+test('Téléphones simulés et API réelle, du QR privé au salon sans inscription automatique',async t=>{
+  const post=await fixture(t,[],origin);
+  const host=phone(post,'a');
+  host.inputs()[0].value='Alice';
+  host.button('Créer une table').onclick();
+  async function ready(predicate){
+    for(let n=0;n<100;n++){
+      if(predicate())return;
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }
+    assert.fail('Écran attendu indisponible');
+  }
+  await ready(()=>host.button('Afficher mon QR code'));
+  await host.button('Afficher mon QR code').onclick();
+  const link=host.inputs()[0].value;
+  assert.equal(host.image().src,inviteImage(link));
+  const guest=phone(post,'B',new URL(link).hash);
+  assert.equal(guest.location.hash,'');
+  assert.equal(guest.inputs()[1].value,link.slice(-6));
+  assert.deepEqual(guest.calls,[]);
+  assert.equal(guest.button('Créer une table'),undefined);
+  guest.inputs()[0].value='Béa';
+  guest.button('Rejoindre').onclick();
+  await ready(()=>guest.storage.size);
+  assert.equal(guest.button('Afficher mon QR code'),undefined);
+  await host.poll();
+  assert.ok(host.image());
+  assert.deepEqual(host.calls,['create','invite','liveState']);
+  host.button('Masquer mon QR code').onclick();
+  assert.equal(host.image(),undefined);
+  await host.button('Afficher mon QR code').onclick();
+  host.hide();
+  assert.equal(host.image(),undefined);
+  assert.equal(host.inputs().length,0);
+  assert.ok(phone(post,'C','#1234567').button('Créer une table'));
+});

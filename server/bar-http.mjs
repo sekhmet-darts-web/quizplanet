@@ -25,7 +25,7 @@ export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new Room
   const menu='/bar/'+access.venueId;
   const config=webConfig(firebaseConfig);
   const render=themeRenderer(venueTheme);
-  const party=partyHttp({adminAuth,access,wifiIPs});
+  const party=partyHttp({adminAuth,access,wifiIPs,publicOrigin});
   const comptoir=comptoirHttp({adminAuth,access,wifiIPs,publicOrigin,store});
   return async function handle(req,res){
     res.setHeader('X-Content-Type-Options','nosniff');
