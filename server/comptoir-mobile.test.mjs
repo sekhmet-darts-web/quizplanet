@@ -13,7 +13,7 @@ class Element {
   constructor(tag){this.tag=tag;this.children=[];}
   append(child){this.children.push(child);}
   replaceChildren(){this.children=[];}
-  add(option){if(option.selected)this.value=option.value;}
+  add(option){(this.options??=[]).push(option.value);if(option.selected)this.value=option.value;}
   all(){return [this,...this.children.flatMap(n=>n.all())];}
   querySelector(tag){return this.all().find(n=>n.tag===tag);}
   reportValidity(){return !!this.value;}
@@ -35,7 +35,7 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {storage,document,button,pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
+  return {storage,document,button,settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -69,6 +69,8 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
   assert.ok(!clients.a.text().includes('https://'));
   await clients.a.click('Lancer la partie');
   assert.equal(game().round.seconds,30);
+  assert.equal(game().round.seats.filter(s=>s.card.role==='Client bourré').length,1);
+  assert.equal(clients.b.settings().length,0);
   const secret=game().round.seats.find(s=>s.uid==='a').card.word??'Inconnu du comptoir · improvise !';
   assert.ok(!clients.a.text().includes(secret));
   await clients.a.click('Voir ma carte');
@@ -159,4 +161,31 @@ test('la perte de droits lors de la lecture efface le QR et arrête les tentativ
   assert.ok(p.button('Réessayer'));
   await assert.rejects(p.poll(4000));
   assert.equal(n,3);
+});
+
+test('l’hôte ajuste les Clients bourrés selon la taille de la table et garde les réglages',async()=>{
+  let size=4,command;
+  const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async(_,opts)=>{
+    command=JSON.parse(opts.body);
+    return Response.json({phase:'lobby',host:true,names:Array.from({length:size},(_,i)=>'J'+i)});
+  });
+  await p.ready();
+  const adjust=(field,value)=>{field.value=value;field.onchange();};
+  assert.deepEqual(p.settings()[1].options,['1']);
+  assert.ok(p.settings()[1].disabled);
+  adjust(p.settings()[0],'45');
+  size=6;
+  await p.poll();
+  assert.deepEqual(p.settings()[1].options,['1','2']);
+  assert.equal(p.settings()[1].disabled,false);
+  adjust(p.settings()[1],'2');
+  size=7;
+  await p.poll();
+  assert.deepEqual(p.settings()[1].options,['1','2']);
+  size=8;
+  await p.poll();
+  assert.deepEqual(p.settings()[1].options,['1','2','3']);
+  assert.deepEqual(p.settings().map(f=>f.value),['45','2']);
+  await p.click('Lancer la partie');
+  assert.deepEqual(command,{code:'123456',type:'start',seconds:45,tipsy:2});
 });

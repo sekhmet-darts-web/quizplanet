@@ -8,6 +8,7 @@ export function mount(getToken){
   const invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
   if(invited&&invited!==code)code=null;
   let invitation;
+  let seconds=30,tipsy=1;
   let deadline, clock, conceal=()=>{};
   function add(tag,text,parent=area){
     const el=document.createElement(tag);
@@ -87,8 +88,17 @@ export function mount(getToken){
       }
       if(v.host){
         const select=add('select','',add('label','Durée par indice'));
-        for(const n of [15,30,45,60,null])select.add(new Option(n?n+' secondes':'Temps libre',String(n),false,n===30));
-        button('Lancer la partie',()=>send({type:'start',seconds:JSON.parse(select.value)})).disabled=v.names.length<4;
+        for(const n of [15,30,45,60,null])select.add(new Option(n?n+' secondes':'Temps libre',String(n),false,n===seconds));
+        select.onchange=()=>{seconds=JSON.parse(select.value);};
+        // One Unknown, and strictly more Pillars than tipsy players.
+        const limit=Math.max(1,Math.floor((v.names.length-2)/2));
+        tipsy=Math.min(tipsy,limit);
+        const count=add('select','',add('label','Nombre de Clients bourrés'));
+        for(let n=1;n<=limit;n++)count.add(new Option(String(n),String(n),false,n===tipsy));
+        count.disabled=limit===1;
+        count.onchange=()=>{tipsy=Number(count.value);};
+        if(limit===1)add('p','À partir de 6 joueurs, tu peux choisir plusieurs Clients bourrés.');
+        button('Lancer la partie',()=>send({type:'start',seconds,tipsy})).disabled=v.names.length<4;
       }else add('p','En attente du lancement par l’hôte.');
       add('p','Invitation valable encore');
     }else if(v.phase==='finished'){
@@ -180,9 +190,7 @@ export function mount(getToken){
       notice.textContent='';
       const next=data.state??data;
       if(JSON.stringify(next)!==JSON.stringify(view)){
-        const previous=area.querySelector('select')?.value;
         render(next);
-        if(previous&&next.phase==='lobby'&&next.host)area.querySelector('select').value=previous;
         view=next;
       }
     }catch{
