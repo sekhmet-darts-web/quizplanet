@@ -6,13 +6,13 @@ import {barHttp} from './bar-http.mjs';
 import {barSettings} from './bar-start.mjs';
 
 const web={apiKey:'web-key',authDomain:'example.test',projectId:'quizplanet-6cc60',appId:'web-app'};
-async function fixture(t,firebaseConfig,wifiIPs=[]){
+async function fixture(t,firebaseConfig,wifiIPs=[],publicOrigin,venueId='alpha'){
   const adminAuth={async verifyIdToken(uid,revoked){
     if(!revoked)throw Error();
     return {uid,aud:web.projectId,iss:'https://securetoken.google.com/'+web.projectId};
   }};
-  const access={venueId:'alpha',ownerUid:'owner'};
-  const server=createServer(barHttp({adminAuth,access,firebaseConfig,wifiIPs}));
+  const access={venueId,ownerUid:'owner'};
+  const server=createServer(barHttp({adminAuth,access,firebaseConfig,wifiIPs,publicOrigin}));
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>server.close());
@@ -129,4 +129,29 @@ test('Les six liens du menu ouvrent les bons salons et gardent des codes de repr
   }
   assert.equal(keys.size,5);
   assert.equal(roomKey('constructor'),'qp-ambiance');
+});
+
+import {inviteImage} from './room-invite.mjs';
+test('Affichette permanente, origine configurée sans jeton ni salle, QR stable et imprimable',async t=>{
+  const get=await fixture(t,web,[],'https://bar.example');
+  const res=await get('/bar/alpha/qr?code=123456',{headers:{'x-forwarded-host':'other.example',authorization:'Bearer private-token'}});
+  assert.equal(res.status,200);
+  assert.match(res.headers.get('content-security-policy'),/default-src 'none'/);
+  const html=await res.text();
+  assert.ok(html.includes(inviteImage('https://bar.example/bar/alpha')));
+  assert.ok(html.includes('href="https://bar.example/bar/alpha"'));
+  assert.match(html,/@media print/);
+  assert.doesNotMatch(html,/123456|private-token|other\.example|web-key|<script/);
+  assert.equal(await (await get('/bar/alpha/qr')).text(),html);
+  assert.equal((await get('/bar/beta/qr')).status,404);
+  assert.equal((await get('/bar/alpha/qr',{method:'POST'})).status,405);
+});
+
+test('Le menu reste accessible sans origine ou si son adresse dépasse la capacité du QR',async t=>{
+  const local=await fixture(t,web);
+  assert.equal((await local('/bar/alpha/qr')).status,503);
+  const id='a'.repeat(80);
+  const long=await fixture(t,web,[],'https://bar.example',id);
+  assert.equal((await long('/bar/'+id+'/qr')).status,422);
+  assert.equal((await long('/bar/'+id)).status,200);
 });

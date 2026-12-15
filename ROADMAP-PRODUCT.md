@@ -99,7 +99,7 @@ Deux prototypes serveur indépendants avancent en parallèle du Comptoir. Règle
 
 ### Salles communes aux deux jeux — prototype du 15 décembre
 
-Le Grand Bluff fait passer chaque joueur au rôle de narrateur une fois. Le score cumulé reste personnel et les gagnants sont annoncés au terme du dernier récit. L’hôte avance après chaque révélation. Prévoir encore les départs du narrateur et des votants.
+Le Grand Bluff fait passer chaque joueur au rôle de narrateur une fois. Le score cumulé reste personnel et les gagnants sont annoncés au terme du dernier récit. L’hôte avance après chaque révélation. Les absences sont traitées par les délais décrits ci-dessous.
 
 Complètement à côté accorde 30 secondes au choix puis 30 secondes au vote. Il faut trois cartes et au moins deux votes pour attribuer des points. La manche est annulée si le seuil manque. Après huit secondes de verdict, une consultation suffit à lancer la manche suivante même sans l’hôte. Ces délais et seuils sont provisoires.
 
@@ -156,3 +156,11 @@ Pour les cinq jeux de la page ambiance.html, le propriétaire peut afficher puis
 Le service doit être accessible à son origine publique configurée, sans réécriture du nom d’hôte. Sans origine, le code reste utilisable. Les essais locaux couvrent le parcours mobile simulé et des décodages logiciels sur des liens fictifs. Essai sur deux réseaux avec appareils physiques et authentification réelle à réaliser avant mise en service.
 
 Le bilan Red Flag compare les proportions de votes pour distinguer les portraits qui divisent le plus et ceux qui font consensus. Les manches sans quorum sont ignorées et les ex æquo signalés.
+
+### Affichette et fins de manche — 15 décembre
+
+Sur le serveur du bar, ouvrir `/bar/{identifiant}/qr` puis imprimer depuis le navigateur. Le QR permanent encode uniquement l’adresse publique du menu issue de BAR_PUBLIC_ORIGIN et BAR_VENUE_ID. Il ne contient ni jeton ni invitation de partie. Le nom et la ville suivent les réglages du lieu. Sans origine configurée ou au-delà de 78 octets, la génération est indisponible et le menu reste accessible. Avant impression en série, vérifier l’adresse déployée et le scan sur place.
+
+Le Grand Bluff accorde provisoirement deux minutes au narrateur et 45 secondes aux votants. Un récit absent ou un scrutin incomplet annule la manche sans points ni divulgation du secret. L’hôte peut avancer après le verdict. Au bout de 12 secondes la consultation suivante le fait automatiquement. Les manches annulées sont exclues des statistiques individuelles.
+
+À la fin de Complètement à côté, les joueurs peuvent déplier les répliques ayant reçu le plus de voix en une manche valide. Le classement cumulé reste séparé.
