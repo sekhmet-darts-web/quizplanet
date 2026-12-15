@@ -71,3 +71,61 @@ test('les préférences suivent les auteurs malgré le mélange, un point par vo
   assert.equal(a.display().results[targets[0]].name,group[0].name);
   assert.equal(new Set(situations.flatMap(s=>repliques.map(r=>s.replace('___',r)))).size,3000);
 });
+
+test('hôte absent, trois choix réels et deux bulletins, reprise automatique',()=>{
+  let t=1000;
+  const game=aCote(players.slice(0,4),{clock:()=>t});
+  const hand=game.phone(players[0].uid).hand;
+  for(const p of players.slice(1,4))game.act(p.uid,{type:'choix',round:1,index:0});
+  t=30999;
+  game.tick();
+  assert.equal(game.display().phase,'choix');
+  t++;
+  assert.throws(()=>game.act(players[0].uid,{type:'choix',round:1,index:1}));
+  assert.equal(game.display().lines.length,3);
+  assert.equal(game.phone(players[0].uid).own,-1);
+  assert.equal(game.display().deadline,61000);
+  const index=game.phone(players[3].uid).own;
+  for(const p of players.slice(1,3))game.act(p.uid,{type:'vote',round:1,index});
+  t=61000;
+  assert.throws(()=>game.act(players[0].uid,{type:'vote',round:1,index}));
+  assert.deepEqual(game.display().scores,[0,0,0,2]);
+  t+=7999;
+  game.tick();
+  assert.equal(game.display().phase,'verdict');
+  t++;
+  game.tick();
+  assert.equal(game.display().round,2);
+  assert.deepEqual(game.phone(players[0].uid).hand,hand);
+  assert.deepEqual(game.display().scores,[0,0,0,2]);
+});
+
+test('un bulletin isolé ne révèle ni la cible ni les scores individuels du vote',()=>{
+  let t=0;
+  const game=aCote(players.slice(0,3),{clock:()=>t});
+  for(const p of players.slice(0,3))game.act(p.uid,{type:'choix',round:1,index:0});
+  game.act(players[0].uid,{type:'vote',round:1,index:game.phone(players[1].uid).own});
+  t=30000;
+  game.tick();
+  assert.equal(game.display().skipped,'votes insuffisants');
+  assert.deepEqual(game.display().results,[]);
+  assert.deepEqual(game.display().scores,[0,0,0]);
+});
+
+test('une table désertée se termine sans vainqueur ni carte inventée',()=>{
+  let t=0;
+  const game=aCote(players.slice(0,3),{clock:()=>t});
+  for(let round=1;round<=5;round++){
+    game.act(players[0].uid,{type:'choix',round,index:1});
+    t+=60000;
+    game.tick();
+    assert.equal(game.display().skipped,'choix insuffisants');
+    assert.deepEqual(game.display().results,[]);
+    if(round<5)assert.equal(game.display().deadline,t+8000);
+    t+=8000;
+    game.tick();
+  }
+  assert.equal(game.display().phase,'fin');
+  assert.deepEqual(game.display().winners,[]);
+  assert.equal(game.display().deadline,null);
+});

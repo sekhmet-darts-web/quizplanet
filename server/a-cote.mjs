@@ -12,7 +12,7 @@ function mix(items){
 
 // Server only. Pass the authenticated uid separately from the request.
 // Never serialize internal hands, the draw pile or individual votes.
-export function aCote(players){
+export function aCote(players,{clock=Date.now}={}){
   if(!Array.isArray(players)||players.length<3||players.length>10||
     !players.every(p=>typeof p?.uid==='string'&&p.uid.trim()&&
       typeof p.name==='string'&&p.name.trim()&&p.name.length<=30)||
@@ -23,20 +23,62 @@ export function aCote(players){
   const prompts=mix(situations), deck=mix(repliques);
   const hands=ids.map(()=>deck.splice(0,5)),scores=ids.map(()=>0);
   let round=1, phase='choix', choices=[], votes=[], results=[];
+  let deadline=nowMs()+30000, skipped=null;
+  function nowMs(){
+    const t=clock();
+    if(!Number.isSafeInteger(t))throw Error('Horloge invalide');
+    return t;
+  }
+  function verdict(now,reason=null){
+    skipped=reason;
+    // Do not publish a lone ballot through score changes.
+    results=reason?[]:choices.map(({i,card},j)=>{
+      const points=votes.filter(b=>b.index===j).length;
+      scores[i]+=points;
+      return {name:names[i],line:prompts[round-1].replace('___',card),points};
+    });
+    votes=[];
+    choices=[];
+    phase=round===5?'fin':'verdict';
+    deadline=phase==='fin'?null:now+8000;
+  }
+  function closeChoices(now){
+    // With only two entries, each author could identify the other's line.
+    if(choices.length<3)return verdict(now,'choix insuffisants');
+    choices=mix(choices);
+    phase='vote';
+    deadline=now+30000;
+  }
+  function advance(now){
+    round++;
+    results=[];
+    skipped=null;
+    phase='choix';
+    deadline=now+30000;
+  }
+  function expire(now){
+    if(deadline===null||now<deadline)return;
+    // One transition per tick gives the next phase its full duration.
+    if(phase==='choix')closeChoices(now);
+    else if(phase==='vote')verdict(now,votes.length<2?'votes insuffisants':null);
+    else if(phase==='verdict')advance(now);
+  }
+  function tick(){expire(nowMs());}
   function seat(uid){
     const i=ids.indexOf(uid);
     if(i===-1)throw Error('Accès refusé');
     return i;
   }
   function display(){
-    const view={round,phase,situation:prompts[round-1],names:names.slice(),scores:scores.slice()};
+    const view={round,phase,deadline,situation:prompts[round-1],names:names.slice(),scores:scores.slice()};
     if(phase==='choix')view.received=choices.length;
     if(phase==='vote'){
       view.received=votes.length;
       view.lines=choices.map(c=>view.situation.replace('___',c.card));
     }
     if(phase==='verdict'||phase==='fin')view.results=structuredClone(results);
-    if(phase==='fin')view.winners=names.filter((_,i)=>scores[i]===Math.max(...scores));
+    if(skipped)view.skipped=skipped;
+    if(phase==='fin')view.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
     return view;
   }
   function phone(uid){
@@ -55,6 +97,8 @@ export function aCote(players){
   }
   function act(uid,request){
     const i=seat(uid);
+    const now=nowMs();
+    expire(now);
     if(request?.round!==round)throw Error('Manche expirée');
     const {type,index}=request;
     if(phase==='choix'&&type==='choix'){
@@ -62,30 +106,16 @@ export function aCote(players){
         throw Error('Carte refusée');
       choices.push({i,card:hands[i][index]});
       if(round<5)hands[i][index]=deck.pop();
-      if(choices.length===ids.length){
-        choices=mix(choices);
-        phase='vote';
-      }
+      if(choices.length===ids.length)closeChoices(now);
     }else if(phase==='vote'&&type==='vote'){
       if(!Number.isInteger(index)||!choices[index]||choices[index].i===i||votes.some(b=>b.i===i))
         throw Error('Vote refusé');
       votes.push({i,index});
-      if(votes.length===ids.length){
-        results=choices.map(({i,card},j)=>{
-          const points=votes.filter(b=>b.index===j).length;
-          scores[i]+=points;
-          return {name:names[i],line:prompts[round-1].replace('___',card),points};
-        });
-        votes=[];
-        choices=[];
-        phase=round===5?'fin':'verdict';
-      }
+      if(votes.length===ids.length)verdict(now);
     }else if(phase==='verdict'&&type==='suite'&&i===0){
-      round++;
-      results=[];
-      phase='choix';
+      advance(now);
     }else throw Error('Commande refusée');
     return phone(uid);
   }
-  return {display,phone,act};
+  return {display,phone,act,tick};
 }
