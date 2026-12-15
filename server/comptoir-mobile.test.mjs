@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {once} from 'node:events';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {RoomStore} from './room-store.mjs';
+import {comptoirHttp} from './comptoir-http.mjs';
+
+// Minimal DOM, separate contexts and a real loopback HTTP request per action.
+const source=readFileSync(new URL('../js/comptoir-mobile.mjs',import.meta.url),'utf8');
+class Element {
+  constructor(tag){this.tag=tag;this.children=[];}
+  append(child){this.children.push(child);}
+  replaceChildren(){this.children=[];}
+  add(option){if(option.selected)this.value=option.value;}
+  all(){return [this,...this.children.flatMap(n=>n.all())];}
+  querySelector(tag){return this.all().find(n=>n.tag===tag);}
+  reportValidity(){return !!this.value;}
+}
+function phone(uid,url,storage=new Map()){
+  const nodes={'#play':new Element(),'#notice':new Element(),'#room':new Element()};
+  const all=()=>nodes['#play'].all();
+  const button=text=>all().find(n=>n.tag==='button'&&n.textContent===text);
+  const timers=new Map();
+  const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
+    addEventListener(type,fn){this[type]=fn;}};
+  let work;
+  const ctx={document,location:{hash:''},window:{addEventListener(){}},
+    Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
+    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
+    AbortSignal,fetch:(path,opt)=>fetch(url+path,opt),getToken:async()=>uid,
+    record:p=>{work=p;}};
+  runInNewContext(source.replace('export function mount','function mount')
+    .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
+    '\nmount(getToken);',ctx);
+  return {storage,document,button,ready:()=>work,
+    text:()=>all().map(n=>n.textContent).join(' '),
+    async poll(){const fn=[...timers].find(([,delay])=>delay===1500)?.[0];assert.ok(fn);fn();await work;},
+    async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
+      assert.equal(nodes['#notice'].textContent,'');},
+    async enter(code){const inputs=all().filter(n=>n.tag==='input');inputs[0].value=uid;inputs[1].value=code;
+      await this.click(code?'Rejoindre':'Créer une table');}
+  };
+}
+
+test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans TV',async t=>{
+  let now=Date.now();
+  const store=new RoomStore(),aud='quizplanet-6cc60';
+  const server=createServer(comptoirHttp({store,clock:()=>now,access:{ownerUid:'a',venueId:'local'},
+    choosePair:()=>['Guitare','Ukulélé'],
+    adminAuth:{async verifyIdToken(uid){return {uid,aud,iss:'https://securetoken.google.com/'+aud}}}}));
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>server.close());
+  const url='http://127.0.0.1:'+server.address().port;
+  const clients={};
+  for(const uid of 'abcd'){
+    const p=clients[uid]=phone(uid,url);
+    await p.enter(store.codes()[0]);
+  }
+  const game=()=>store.read(store.codes()[0]).game;
+  await clients.a.poll();
+  await clients.a.click('Lancer la partie');
+  assert.equal(game().round.seconds,30);
+  const secret=game().round.seats.find(s=>s.uid==='a').card.word??'Inconnu du comptoir · improvise !';
+  assert.ok(!clients.a.text().includes(secret));
+  await clients.a.click('Voir ma carte');
+  assert.ok(clients.a.text().includes(secret));
+  clients.a.document.hidden=true;
+  clients.a.document.visibilitychange();
+  assert.ok(!clients.a.text().includes(secret));
+  clients.a.document.hidden=false;
+  clients.a.document.visibilitychange();
+  await clients.a.ready();
+  for(const role of ['Client bourré','Inconnu du comptoir']){
+    const seats=game().round.seats;
+    for(const {uid} of seats){
+      await clients[uid].poll();
+      await clients[uid].click('Indice donné');
+    }
+    const target=seats.find(s=>s.card.role===role).uid;
+    for(const [i,{uid}] of seats.entries()){
+      const p=clients[uid];
+      await p.poll();
+      assert.ok(!p.button(uid));
+      await p.click(uid===target?seats[(i+1)%seats.length].uid:target);
+      if(!i){
+        clients[uid]=phone(uid,url,p.storage);
+        await clients[uid].ready();
+        assert.match(clients[uid].text(),/Vote enregistré/);
+      }
+    }
+    if(role==='Client bourré'){
+      now+=8000;
+      await clients[target].poll();
+      assert.match(clients[target].text(),/Spectateur/);
+      assert.ok(!clients[target].button('Voir ma carte'));
+    }
+  }
+  for(const p of Object.values(clients)){
+    if(!p.text().includes('Victoire'))await p.poll();
+    assert.match(p.text(),/Victoire · Pilier de bar/);
+    assert.deepEqual([...p.storage.values()],store.codes());
+  }
+});

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Les Infiltrés du Comptoir · QuizPlanet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0,#452248,transparent 55%),#120f20;color:#fff7e6;font:1rem/1.45 system-ui,sans-serif;min-height:100svh}
+main{width:min(100%,480px);margin:auto;padding:28px 18px 48px;overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;color:#91efca;font-size:.8rem;letter-spacing:.13em;font-weight:800}
+h1{font:italic 700 clamp(2.2rem,10vw,3rem)/1 Georgia,serif;margin:24px 0}
+section{padding:20px;border:1px solid #55435e;border-radius:22px;background:#231d32}
+h2{margin:0 0 14px;font-size:1.55rem;line-height:1.2}
+p{margin:12px 0;color:#e3d8ef}
+button,input,select{display:block;width:100%;margin:8px 0 15px;border:1px solid #807290;border-radius:14px;padding:13px;font:inherit;background:#171224;color:inherit;min-height:50px}
+button{background:#ffbc69;color:#241526;font-weight:800;cursor:pointer;border:none}
+button.alt{color:#aff7dc;background:#313346}
+button:disabled{opacity:.55}
+strong,time{display:block;text-align:center;font-size:2rem;color:#91efca;font-variant-numeric:tabular-nums}
+[role=alert]{color:#ffb6af}
+footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
+</style>
+<main>
+<header>QUIZPLANET <span id="room"></span></header>
+<h1>Les Infiltrés<br>du Comptoir</h1>
+<p role="alert" id="notice"></p>
+<section id="play">Ouvre cette page depuis le menu connecté du bar.</section>
+<footer>Sur ton téléphone · Sans bonus de vitesse</footer>
+</main>
+<script type="module">
+import {mount} from './js/comptoir-mobile.mjs';
+if(typeof window.comptoirToken==='function')mount(window.comptoirToken);
+</script>
+</html>

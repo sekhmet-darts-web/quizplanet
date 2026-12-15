@@ -67,3 +67,9 @@ Le téléphone envoie type=create avec name et reçoit code et state. Pour join,
 Le salon d’attente expire quinze minutes après sa création, y compris pour le propriétaire. Le téléphone reçoit expiresAt en millisecondes Unix. Une arrivée ou une reconnexion ne prolonge pas le code. Une partie démarrée échappe à cette limite. Le résultat reste accessible aux membres pendant 24 heures après la fin.
 
 Le stockage dédié est nettoyé à la création et à la consultation d’une salle expirée. Il ne s’agit pas d’une purge en arrière-plan. Pour les anciens salons sans date, la restauration reprend la dernière création enregistrée pour l’hôte si elle existe. Sans aucune date fiable, l’accès est refusé et le salon doit être examiné avant migration. Les parties en cours abandonnées restent à traiter.
+
+### Interface mobile du Comptoir en test isolé
+
+La page `comptoir.html` charge `js/comptoir-mobile.mjs`. Avant ce chargement, le menu authentifié doit fournir `window.comptoirToken`, une fonction asynchrone renvoyant le jeton Firebase actuel. Servir la page et POST /api/comptoir sur la même origine HTTPS. Sans fournisseur de jeton, la page reste inactive. Le fragment #123456 préremplit uniquement le code.
+
+Le parcours comprend le salon, le choix du temps par l’hôte, la carte masquée automatiquement après 4,5 secondes ou au passage en arrière-plan, les indices, le vote privé, le départage, le spectateur et le résultat. Seul le code est écrit dans sessionStorage. Le test Node simule le DOM et quatre identités sur HTTP local. Il reste à raccorder le menu connecté et à contrôler le rendu sur de vrais téléphones avant ouverture.
