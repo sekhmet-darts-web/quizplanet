@@ -62,3 +62,54 @@ export function playerBluff(state,uid){
     ...(state.phase==='vote'&&seat!==state.narrator?{hasVoted:state.votes[seat]!==null}:{}),
     ...(state.phase==='reveal'?{points:state.points[seat]}:{})};
 }
+
+// One turn per narrator, in the order supplied by the room. Keep individual
+// scores private so the display cannot expose guesses through score changes.
+export function grandBluff(players){
+  let state=startBluff(players);
+  const roster=state.seats;
+  const scores=roster.map(()=>0);
+  let round=1;
+  function summary(view){
+    view.round=round;
+    if(state.phase==='reveal'&&round===roster.length){
+      view.phase='fin';
+      const best=Math.max(...scores);
+      view.winners=view.names.filter((_,seat)=>scores[seat]===best);
+    }
+    return view;
+  }
+  function display(){
+    return summary(publicBluff(state));
+  }
+  function phone(uid){
+    const view=summary(playerBluff(state,uid));
+    view.score=scores[view.seat];
+    if(view.phase==='reveal')view.canAdvance=view.seat===0;
+    return view;
+  }
+  function act(uid,request){
+    const seat=seatOf(state,uid);
+    if(request?.round!==round)throw Error('Manche expirée');
+    switch(request.type){
+      case 'story':
+        state=tellStory(state,uid,request.story,request.trueStory);
+        break;
+      case 'vote':
+        state=guessBluff(state,uid,request.guess);
+        if(state.phase==='reveal')
+          state.points.forEach((value,i)=>{scores[i]+=value;});
+        break;
+      case 'suite':
+        if(seat!==0||state.phase!=='reveal'||round>=roster.length)
+          throw Error('Transition refusée');
+        state=startBluff(roster,round);
+        round++;
+        break;
+      default:
+        throw Error('Commande refusée');
+    }
+    return phone(uid);
+  }
+  return {act,phone,display};
+}
