@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {renderGame} from '../js/ambiance.mjs';
+
+function screen(v){
+  const commands=[],nodes=[];
+  function add(tag,text){
+    const node={tag,text};
+    nodes.push(node);
+    return node;
+  }
+  function button(text,click){return Object.assign(add('button',text),{click});}
+  renderGame(v,add,button,cmd=>commands.push(cmd),other=>add('other',other.kind));
+  return {nodes,commands,find:label=>nodes.find(n=>n.text===label)};
+}
+
+test('salon mobile, démarrage réservé à l’hôte à partir de trois joueurs',()=>{
+  const v={phase:'lobby',names:['A','B'],host:true};
+  assert.ok(screen(v).find('Lancer la partie').disabled);
+  v.names.push('C');
+  const s=screen(v);
+  assert.equal(s.find('Lancer la partie').disabled,false);
+  s.find('Lancer la partie').click();
+  assert.deepEqual(s.commands,[{type:'start'}]);
+  assert.ok(!screen({...v,host:false}).find('Lancer la partie'));
+});
+
+test('cartes mobiles, vote sans auto-vote et classement final',()=>{
+  const v={kind:'a-cote',phase:'vote',names:['A','B','C'],round:3,lines:['X','Y','Z'],own:1,received:1};
+  const s=screen(v);
+  assert.ok(!s.find('Y'));
+  s.find('Z').click();
+  assert.deepEqual(s.commands,[{type:'vote',round:3,index:2}]);
+  assert.ok(!screen({...v,sent:true}).find('X'));
+  assert.ok(screen({...v,phase:'fin',results:[],scores:[1,3,3],winners:['B','C']}).find('Victoire · B et C'));
+});
+
+test('bluff mobile, déclaration privée et verrouillage après vote',()=>{
+  const v={kind:'grand-bluff',phase:'story',round:1,names:['A','B','C'],seat:0,narrator:0,score:0};
+  const narrator=screen(v);
+  const field=narrator.nodes.find(n=>n.tag==='textarea');
+  field.value='  anecdote  ';
+  field.reportValidity=()=>true;
+  narrator.find('Bluff').click();
+  assert.deepEqual(narrator.commands,[{type:'story',round:1,story:'anecdote',trueStory:false}]);
+  const vote={...v,phase:'vote',seat:1,story:'<test>',received:0};
+  const other=screen(vote);
+  assert.ok(other.find('<test>'));
+  other.find('Je le crois !').click();
+  assert.deepEqual(other.commands,[{type:'vote',round:1,guess:true}]);
+  assert.ok(!screen({...vote,hasVoted:true}).find('Je le crois !'));
+  assert.ok(!screen({...vote,seat:0}).find('Je le crois !'));
+});
+
+test('les trois autres jeux délèguent leurs vues au module dédié',()=>{
+  for(const kind of ['dilemme','qui-de-nous','red-flag'])assert.ok(screen({kind,phase:'vote'}).find(kind));
+});

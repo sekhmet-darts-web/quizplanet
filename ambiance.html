@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Jeux d’ambiance · QuizPlanet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 90% 0,#452248,transparent 58%),#120f20;color:#fff7e6;font:1rem/1.45 system-ui,sans-serif}
+main{width:min(100%,510px);margin:auto;padding:26px 16px 48px;overflow-wrap:anywhere}
+header{display:flex;justify-content:space-between;color:#91efca;font-size:.8rem;letter-spacing:.13em;font-weight:800}
+h1{font:italic 700 clamp(2.2rem,10vw,3rem)/1 Georgia,serif;margin:24px 0}
+section{padding:20px;border:1px solid #55435e;border-radius:22px;background:#231d32}
+h2{font-size:1.35rem;line-height:1.25;margin:14px 0}
+p{margin:12px 0;color:#e3d8ef}
+label,small{display:block;color:#b9afd1;margin-top:14px}
+button,input,textarea,select{display:block;width:100%;margin:8px 0 12px;border:1px solid #807290;border-radius:14px;padding:13px;font:inherit;background:#171224;color:inherit;min-height:50px;overflow-wrap:anywhere}
+textarea{min-height:8rem;resize:vertical}
+button{background:#ffbc69;color:#241526;font-weight:800;cursor:pointer;border:none}
+button.alt{color:#aff7dc;background:#313346}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid #91efca;outline-offset:3px}
+strong,time{display:block;text-align:center;font-size:1.8rem;color:#91efca;font-variant-numeric:tabular-nums}
+[role=alert]{color:#ffb6af}
+footer{margin-top:20px;font-size:.88rem;color:#c9bcd6;text-align:center}
+</style>
+<main>
+<header>QUIZPLANET <span id="room"></span></header>
+<h1 id="title">Jeux d’ambiance</h1>
+<p role="alert" id="notice"></p>
+<section id="play">Ouvre cette page depuis le menu connecté du bar.</section>
+<footer>De 3 à 10 joueurs · Télévision facultative</footer>
+</main>
+<script type="module">
+import {mount} from './js/ambiance.mjs';
+import {renderNew} from './js/ambiance-nouveaux.mjs';
+if(typeof window.comptoirToken==='function')mount(window.comptoirToken,renderNew);
+</script>
+</html>

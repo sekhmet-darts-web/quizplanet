@@ -66,3 +66,28 @@ test('HTTP — Wi-Fi local, une seule main par téléphone, reprise et refus des
   await post('x',choice,403);
   assert.equal((await post('x',{type:'liveState',code})).sent,true);
 });
+
+for(const kind of ['qui-de-nous','dilemme','red-flag']){
+  test('HTTP — cinq manches et reconnexion pour '+kind,async t=>{
+    const post=await fixture(t);
+    const {code}=await post('a',{type:'create',kind,name:'A'},201);
+    for(const name of ['B','C'])await post(name,{type:'join',code,name});
+    await post('a',{type:'start',code});
+    for(let round=1;round<=5;round++){
+      for(const [i,uid] of ['a','B','C'].entries()){
+        const index=kind==='qui-de-nous'?(i+1)%3:i%2;
+        await post(uid,{type:'vote',round,code,index,guess:false});
+        if(!i){
+          const view=await post(uid,{type:'liveState',code});
+          assert.equal(view.sent,true);
+          assert.equal(view.kind,kind);
+          assert.equal(view.result,undefined);
+          assert.equal(view.totals,undefined);
+        }
+      }
+      const result=await post('B',{type:'liveState',code});
+      assert.equal(result.phase,round===5?'fin':'verdict');
+      if(round<5)await post('a',{type:'suite',round,code});
+    }
+  });
+}
