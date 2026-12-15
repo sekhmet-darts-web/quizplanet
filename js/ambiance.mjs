@@ -9,7 +9,7 @@ const games={
 export function renderGame(v,add,button,send,renderNew,draft={}){
   const rules={
     'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Chaque voix reçue vaut un point.',
-    'grand-bluff':'Chacun raconte une anecdote à son tour. Gagne un point par personne piégée ou par bonne réponse.',
+    'grand-bluff':'Deux minutes pour raconter une anecdote, puis 45 secondes pour voter. Un point par personne piégée ou par bonne réponse. Si un vote manque, la manche est annulée.',
     'qui-de-nous':'Désigne une autre personne à chaque question. La personne qui reçoit le plus de voix en cinq manches gagne.',
     dilemme:'Choisis ton camp, puis devine celui de la majorité. Un bon pronostic rapporte un point.',
     'red-flag':'Cinq portraits à juger ensemble. Les votes sont secrets et le verdict est collectif.'
@@ -64,8 +64,11 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     }
   }else if(v.kind==='grand-bluff'){
     const mine=v.seat===v.narrator;
-    add('h2',mine?'À toi de raconter !':v.names[v.narrator]+' raconte');
-    if(phase==='story'){
+    if(v.skipped){
+      add('h2','Manche annulée · '+v.skipped);
+      add('p','Aucun point attribué. Le secret est gardé.');
+    }else if(phase==='story'){
+      add('h2',mine?'À toi de raconter !':v.names[v.narrator]+' raconte');
       if(!mine)add('p','Une anecdote se prépare…');
       else{
         if(v.inspiration)add('p','Besoin d’une idée ? '+v.inspiration);
@@ -83,6 +86,7 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
         });
       }
     }else{
+      add('h2','Le récit de '+v.names[v.narrator]);
       add('p',v.story);
       if(phase==='vote'){
         if(!mine&&!v.hasVoted)for(const guess of [true,false])
@@ -98,17 +102,26 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     }
     if(v.seat>=0){
       add('small','Ton score · '+v.score);
-      if(phase==='fin'&&v.personalResult){
+      if(phase==='fin'&&v.personalResult&&v.winners.length){
         const {rank,tied,correct,fooled}=v.personalResult;
         add('h3','Ta place · '+rank+' sur '+v.names.length+(tied?' · ex æquo':''));
-        add('p','Bonnes réponses · '+correct+' / '+(v.names.length-1));
-        add('p','Personnes piégées par ton récit · '+fooled);
+        const possible=v.possibleGuesses??(v.names.length-1);
+        if(possible)add('p','Bonnes réponses · '+correct+' / '+possible);
+        add('p',v.narratorSkipped?'Ton tour de récit a été annulé.':'Personnes piégées par ton récit · '+fooled);
       }
     }
   }else return renderNew(v,add,button,send,draft);
   if(phase==='fin')add('h2',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
   else if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
-  else if(phase==='reveal')add('p','L’hôte va lancer la suite.');
+  else if(phase==='reveal')add('p','La manche suivante démarrera automatiquement.');
+  if(phase==='fin'&&v.bestLines?.length){
+    const list=add('details','');
+    add('summary',v.bestLines.length===1?'La réplique de la soirée':'Les répliques de la soirée · '+v.bestLines.length+' ex æquo',list);
+    for(const entry of v.bestLines){
+      add('small',entry.name+' · Manche '+entry.round+' · '+entry.points+' voix',list);
+      add('p',entry.line,list);
+    }
+  }
 }
 
 export function roomKey(game){

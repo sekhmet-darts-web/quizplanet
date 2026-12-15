@@ -23,6 +23,7 @@ export function aCote(players,{clock=Date.now}={}){
   const prompts=mix(situations), deck=mix(repliques);
   const hands=ids.map(()=>deck.splice(0,5)),scores=ids.map(()=>0);
   let round=1, phase='choix', choices=[], votes=[], results=[];
+  const bestLines=[];
   let deadline=nowMs()+30000, skipped=null;
   function nowMs(){
     const t=clock();
@@ -37,6 +38,13 @@ export function aCote(players,{clock=Date.now}={}){
       scores[i]+=points;
       return {name:names[i],line:prompts[round-1].replace('___',card),points};
     });
+    // Keep only lines already revealed in a valid verdict.
+    for(const {name,line,points} of results){
+      const record=bestLines[0]?.points??0;
+      if(!points||points<record)continue;
+      if(points>record)bestLines.length=0;
+      bestLines.push({round,name,line,points});
+    }
     votes=[];
     choices=[];
     phase=round===5?'fin':'verdict';
@@ -78,7 +86,10 @@ export function aCote(players,{clock=Date.now}={}){
     }
     if(phase==='verdict'||phase==='fin')view.results=structuredClone(results);
     if(skipped)view.skipped=skipped;
-    if(phase==='fin')view.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
+    if(phase==='fin'){
+      view.winners=scores.some(Boolean)?names.filter((_,i)=>scores[i]===Math.max(...scores)):[];
+      view.bestLines=structuredClone(bestLines);
+    }
     return view;
   }
   function phone(uid){
