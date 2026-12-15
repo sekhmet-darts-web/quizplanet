@@ -1,3 +1,24 @@
+import {randomInt} from 'node:crypto';
+
+// Optional starting points for the narrator, never part of the submitted story.
+const inspirations=[
+  'Un faux prénom qui t’est resté toute la soirée.',
+  'La pire chanson à dédier à quelqu’un au karaoké.',
+  'Une rencontre improbable dans la file des toilettes.',
+  'Ce que tu as dû faire pour récupérer ton manteau.',
+  'Un pari remporté sans comprendre les règles.',
+  'La fois où tu as salué la mauvaise table.',
+  'Un message vocal envoyé au pire destinataire.',
+  'Ton excuse pour être en retard à ton propre anniversaire.',
+  'Une victoire au blind test grâce à un bruit bizarre.',
+  'Ce que tu as retrouvé le lendemain dans ta poche.',
+  'Une demande en mariage qui ne te concernait pas.',
+  'Le trajet le plus compliqué pour rentrer à deux rues de là.',
+  'La fois où on t’a pris pour le patron.',
+  'Une photo de vacances qui a refait surface au mauvais moment.',
+  'Le jour où ton surnom est passé au micro.'
+];
+
 // Server-only state. The room supplies the roster, narrator and verified UID.
 // Render names and anecdote as text. Never send the state object to a client.
 export function startBluff(players, narrator=0) {
@@ -68,6 +89,11 @@ export function playerBluff(state,uid){
 export function grandBluff(players){
   let state=startBluff(players);
   const roster=state.seats;
+  const prompts=inspirations.slice();
+  for(let i=prompts.length-1;i>0;i--){
+    const j=randomInt(i+1);
+    [prompts[i],prompts[j]]=[prompts[j],prompts[i]];
+  }
   const scores=roster.map(()=>0);
   let round=1;
   function summary(view){
@@ -85,6 +111,8 @@ export function grandBluff(players){
   function phone(uid){
     const view=summary(playerBluff(state,uid));
     view.score=scores[view.seat];
+    if(view.phase==='story'&&view.seat===view.narrator)
+      view.inspiration=prompts[view.seat%prompts.length];
     if(view.phase==='reveal')view.canAdvance=view.seat===0;
     return view;
   }

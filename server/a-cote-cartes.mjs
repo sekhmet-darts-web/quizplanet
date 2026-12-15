@@ -31,7 +31,16 @@ export const situations = Object.freeze([
   'Mon premier groupe de rock a explosé après une dispute concernant ___.',
   'Les extraterrestres ont laissé la tour Eiffel et emporté ___.',
   'Le guide a baissé la voix pour nous montrer le trésor du musée. Derrière la vitre, on voyait ___.',
-  'Je ramène les glaçons. Qui ramène ___ ?'
+  'Je ramène les glaçons. Qui ramène ___ ?',
+
+  'Au karaoké, le micro est tombé en panne. Pour finir le refrain, il a fallu ___ !',
+  'Le nouveau mot de passe du Wi-Fi est trop long. Pour le retenir, le patron conseille ___.',
+  'Après le blind test, notre équipe a été disqualifiée pour avoir utilisé ___.',
+  'À la fermeture, on a retrouvé dans les objets perdus trois vestes, une poussette et ___.',
+  'Le barman a refusé ma carte. En échange de la tournée, il a accepté ___.',
+  'Mon date m’a dit « Tu me reconnaîtras, sur la table il y aura ___ ».',
+  'J’ai demandé un peu d’ombre en terrasse. Le serveur a déplié ___.',
+  'Le nouveau règlement du tournoi interdit les tongs et ___.'
 ]);
 
 export const repliques = Object.freeze([
@@ -143,5 +152,18 @@ export const repliques = Object.freeze([
   'un robot aspirateur qui réclame sa part du loyer',
   'la boule à neige du festival de Cannes',
   'un détecteur de mensonges spécial repas de famille',
-  'un génie qui exauce les vœux dans un délai de trois à cinq jours ouvrés'
+  'un génie qui exauce les vœux dans un délai de trois à cinq jours ouvrés',
+
+  'un bol de chips sous vidéosurveillance',
+  'la photo de mon ex plastifiée en guise de sous-bock',
+  'un permis de danser valable uniquement en terrasse',
+  'le dernier bus de nuit privatisé par ma mère',
+  'une addition en douze mensualités',
+  'un bouquet de pailles mâchouillées',
+  'le mot d’excuse de mon partenaire de fléchettes',
+  'un karaoké portable qui note aussi les gens qui toussent',
+  'la ceinture de champion de France de mauvaise foi',
+  'une rondelle de citron avec un gilet de sauvetage',
+  'un videur de poche qui filtre mes appels après minuit',
+  'la carte grise du chariot à desserts'
 ]);

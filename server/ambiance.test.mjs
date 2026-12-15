@@ -37,7 +37,10 @@ test('cartes mobiles, vote sans auto-vote et classement final',()=>{
 
 test('bluff mobile, déclaration privée et verrouillage après vote',()=>{
   const v={kind:'grand-bluff',phase:'story',round:1,names:['A','B','C'],seat:0,narrator:0,score:0};
+  v.inspiration='Un karaoké';
   const narrator=screen(v);
+  assert.ok(narrator.find('Besoin d’une idée ? Un karaoké'));
+  assert.ok(!screen({...v,seat:1}).find('Besoin d’une idée ? Un karaoké'));
   const field=narrator.nodes.find(n=>n.tag==='textarea');
   field.value='  anecdote  ';
   field.reportValidity=()=>true;

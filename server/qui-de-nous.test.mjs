@@ -45,8 +45,8 @@ test('Qui de nous — moins de trois bulletins, aucun résultat ni point',()=>{
 });
 
 test('Qui de nous — cinq questions distinctes, ex æquo et aucun bonus de vitesse',()=>{
-  assert.ok(questions.length>=20);
-  assert.equal(new Set(questions).size,questions.length);
+  assert.ok(questions.length>=30);
+  assert.equal(new Set(questions.map(q=>q.trim().normalize().toLowerCase())).size,questions.length);
   const a=fixture(3),seen=new Set();
   for(let round=1;round<=5;round++){
     seen.add(a.display().question);

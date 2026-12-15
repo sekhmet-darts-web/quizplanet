@@ -1,6 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {redFlag} from './red-flag.mjs';
+import {redFlag,talents,quirks} from './red-flag.mjs';
+
+test('Red Flag — au moins 676 combinaisons de traits distincts',()=>{
+  assert.ok(talents.length>=26 && quirks.length>=26);
+  const traits=[...talents,...quirks].map(s=>s.trim().normalize().toLowerCase());
+  assert.ok(traits.every(Boolean));
+  assert.equal(new Set(traits).size,traits.length);
+});
 
 const players=['A','B','C','D'].map(name=>({name:'joueur-'+name,uid:'private-'+name}));
 const vote=(game,i,index,round=1)=>game.act(players[i].uid,{type:'vote',round,index});
