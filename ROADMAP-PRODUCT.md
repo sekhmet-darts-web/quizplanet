@@ -89,3 +89,12 @@ Ces associations sont des propositions éditoriales à éprouver en groupe. Le s
 ### Reprise du Comptoir après une erreur de connexion
 
 Dès qu’une requête échoue dans une table ouverte, le téléphone retire la carte, le QR, le code affiché et les commandes de jeu. Il conserve le code de reprise dans l’onglet. La reprise automatique demande uniquement la vue personnelle après quatre secondes ou une minute en cas de limitation. Elle ne renvoie ni vote ni indice. Si le serveur refuse la lecture de la table, le joueur peut réessayer manuellement ou changer de table. Six scénarios de panne ou de refus sont couverts par simulation du navigateur.
+
+### Jeux d’ambiance en parallèle — 15 décembre 2026
+
+Deux prototypes serveur indépendants avancent en parallèle du Comptoir. Règles à éprouver en groupe, sans bonus de vitesse.
+
+- Complètement à côté (server/a-cote.mjs). De trois à dix joueurs, cinq manches. Chacun complète la phrase avec une des cinq cartes de sa main. Le serveur mélange les réponses avant le vote secret. Une voix par personne, sans vote pour soi. Un point par voix reçue. Les ex æquo partagent la victoire. Seul l’hôte passe à la manche suivante. Paquet original de 30 situations et 100 répliques.
+- Le Grand Bluff (server/grand-bluff.mjs). À partir de trois joueurs. Le narrateur saisit une anecdote de 280 caractères maximum et indique en privé si elle est vraie. Les autres devinent. Une bonne réponse rapporte un point, chaque personne trompée rapporte un point au narrateur. Seul le résultat collectif est public.
+
+Prochaines étapes en parallèle : gérer les absences et la reprise, faire tourner le narrateur sur une partie complète du Grand Bluff puis raccorder les deux jeux aux salles authentifiées et aux téléphones. Les modules seuls ne donnent aucun accès en ligne. Utiliser uniquement les vues prévues pour chaque écran.
