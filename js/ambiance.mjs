@@ -121,6 +121,12 @@ export function mount(getToken,renderNew){
   let requested=new URLSearchParams(location.search).get('game');
   let key=roomKey(requested);
   let code=sessionStorage.getItem(key),timer,busy=false,previous='',clock,deadline,offset=0;
+  let invited=/^#[0-9]{6}$/.test(location.hash)?location.hash.slice(1):null;
+  if(invited){
+    code=null;
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+  let invitation=null,qr=null;
   let draft={};
   let generation=0,ended=false,pending;
   function add(tag,text,parent=area){
@@ -136,6 +142,7 @@ export function mount(getToken,renderNew){
     return b;
   }
   function clear(){
+    qr=null;
     area.replaceChildren();
     room.textContent='';
     previous='';
@@ -143,6 +150,7 @@ export function mount(getToken,renderNew){
     clearTimeout(timer);
   }
   function leave(){
+    invitation=null;
     draft={};
     generation++;
     sessionStorage.removeItem(key);
@@ -170,14 +178,33 @@ export function mount(getToken,renderNew){
       if(create)send({type:'create',kind:select.value,name:name.value});
       else if(pin.reportValidity())send({type:'join',name:name.value,code:pin.value});
     }
-    button('Créer une table',()=>submit(true));
+    if(invited){
+      title.textContent='Invitation à une table';
+      select.parentElement.hidden=true;
+    }else button('Créer une table',()=>submit(true));
     const pin=add('input','',add('label','Code à 6 chiffres pour une table existante'));
     pin.inputMode='numeric';
     pin.maxLength=6;
     pin.pattern='[0-9]{6}';
     pin.required=true;
+    if(invited)pin.value=invited;
     button('Rejoindre',()=>submit(false),true);
     button('Reprendre ma partie',()=>{if(pin.reportValidity())send({type:'liveState',code:pin.value});},true);
+  }
+  function showInvitation(){
+    if(!qr)return;
+    const {box,toggle}=qr;
+    box.replaceChildren();
+    toggle.textContent=invitation?'Masquer mon QR code':'Afficher mon QR code';
+    if(!invitation)return;
+    const img=add('img','',box);
+    img.alt='Invitation à la table '+code;
+    img.src=invitation.image;
+    const link=add('input','',add('label','Lien de la table',box));
+    link.readOnly=true;
+    link.value=invitation.url;
+    link.onclick=()=>link.select();
+    add('p','Partage ce lien uniquement avec tes invités.',box);
   }
   function countdown(){
     if(clock)clock.textContent=Math.max(0,Math.ceil((deadline-Date.now()-offset)/1000))+' s';
@@ -188,6 +215,8 @@ export function mount(getToken,renderNew){
     clear();
     title.textContent=games[v.kind];
     room.textContent='TABLE '+code;
+    const eligible=v.phase==='lobby'&&v.canInvite&&v.host&&v.remote;
+    if(!eligible)invitation=null;
     if(v.phase==='lobby')add('strong',code);
     else add('small','Manche '+v.round+' / '+(v.kind==='grand-bluff'?v.names.length:5));
     deadline=v.deadline??v.expiresAt;
@@ -195,6 +224,15 @@ export function mount(getToken,renderNew){
       if(v.phase==='lobby')add('small','Invitation valable encore');
       clock=add('time','');
       countdown();
+    }
+    if(eligible){
+      const toggle=button('Afficher mon QR code',()=>{
+        if(!invitation)return send({type:'invite'});
+        invitation=null;
+        showInvitation();
+      },true);
+      qr={toggle,box:add('div','')};
+      showInvitation();
     }
     if(v.sent||!['choix','vote'].includes(v.phase)||v.kind==='a-cote'&&v.phase==='vote')draft={};
     renderGame(v,add,button,send,renderNew,draft);
@@ -222,6 +260,15 @@ export function mount(getToken,renderNew){
       if(!response.ok)throw Object.assign(Error(),{status:response.status});
       const data=await response.json();
       if(current!==generation)return;
+      if(command.type==='invite'){
+        if(!qr||document.hidden)return;
+        if(data.url!==location.origin+'/ambiance.html#'+code||
+          typeof data.image!=='string'||!data.image.startsWith('data:image/svg+xml;base64,'))throw Error();
+        invitation=data;
+        showInvitation();
+        return;
+      }
+      invited=null;
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
       const state=data.state??data;
@@ -242,6 +289,7 @@ export function mount(getToken,renderNew){
       notice.textContent=error.status===429?'Trop de tentatives. Patiente une minute.':
         error.status===403?'Action refusée. Vérifie le code, ton pseudo et ta connexion au bar.':'Connexion indisponible.';
       if(code){
+        invitation=null;
         clear();
         if(manual)button('Réessayer',()=>send({type:'liveState'}));
         else add('p','Actualisation automatique en attente…');
@@ -258,7 +306,7 @@ export function mount(getToken,renderNew){
   }
   setInterval(countdown,250);
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){pending=null;draft={};if(code)clear();}
+    if(document.hidden){pending=null;invitation=null;draft={};if(code)clear();}
     else if(code)send({type:'liveState'});
   });
   if(code)send({type:'liveState'});
