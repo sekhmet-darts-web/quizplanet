@@ -5,14 +5,14 @@ import {once} from 'node:events';
 import {RoomStore} from './room-store.mjs';
 import {comptoirHttp} from './comptoir-http.mjs';
 
-async function fixture(t,wifiIPs=[]){
+async function fixture(t,wifiIPs=[],publicOrigin){
   let time=0;
   const aud='quizplanet-6cc60';
   const adminAuth={async verifyIdToken(token,revoked){
     if(!revoked||token==='invalid')throw Error();
     return {uid:token,aud,iss:'https://securetoken.google.com/'+aud};
   }};
-  const server=createServer(comptoirHttp({adminAuth,wifiIPs,store:new RoomStore(),
+  const server=createServer(comptoirHttp({adminAuth,wifiIPs,publicOrigin,store:new RoomStore(),
     access:{venueId:'alpha',ownerUid:'owner'},choosePair:()=>['Plat','Assiette'],clock:()=>time}));
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
@@ -86,4 +86,31 @@ test('une invitation expire à quinze minutes, même après une arrivée tardive
   const next=await post('owner',create,201);
   assert.equal(next.state.expiresAt,1800000);
   assert.deepEqual(next.state.names,['A']);
+});
+
+test('QR privé du propriétaire, origine imposée et fin des invitations au démarrage',async t=>{
+  const {post}=await fixture(t,['127.0.0.1'],'https://quiz.example');
+  const {code}=await post('owner',{type:'create',name:'A'},201);
+  const local=await post('local',{type:'create',name:'L'},201);
+  const request={type:'invite',code,origin:'https://untrusted.invalid',uid:'owner'};
+  await post('local',{...request,code:local.code},403);
+  await post('local',request,403);
+  const data=await post('owner',request);
+  assert.equal(data.link,'https://quiz.example/comptoir.html#'+code);
+  assert.match(data.image,/^data:image\/svg\+xml;base64,/);
+  for(const name of ['b','c','d'])await post(name,{type:'join',code,name});
+  await post('b',request,403);
+  await post('owner',{type:'start',code});
+  await post('owner',request,403);
+});
+
+test('pas de QR sans origine HTTPS de confiance ni après expiration',async t=>{
+  for(const publicOrigin of ['http://quiz.example','https://user@quiz.example','https://quiz.example/path'])
+    assert.throws(()=>comptoirHttp({publicOrigin}),/Origine/);
+  for(const origin of [undefined,'https://quiz.example']){
+    const {post,advance}=await fixture(t,[],origin);
+    const {code}=await post('owner',{type:'create',name:'A'},201);
+    if(origin)advance(900000);
+    await post('owner',{type:'invite',code},403);
+  }
 });

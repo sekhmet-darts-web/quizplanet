@@ -18,7 +18,7 @@ class Element {
   querySelector(tag){return this.all().find(n=>n.tag===tag);}
   reportValidity(){return !!this.value;}
 }
-function phone(uid,url,storage=new Map()){
+function phone(uid,url,storage=new Map(),hash=''){
   const nodes={'#play':new Element(),'#notice':new Element(),'#room':new Element()};
   const all=()=>nodes['#play'].all();
   const button=text=>all().find(n=>n.tag==='button'&&n.textContent===text);
@@ -26,7 +26,7 @@ function phone(uid,url,storage=new Map()){
   const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
     addEventListener(type,fn){this[type]=fn;}};
   let work;
-  const ctx={document,location:{hash:''},window:{addEventListener(){}},
+  const ctx={document,location:{hash},history:{replaceState(){}},window:{addEventListener(){}},
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
     sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
@@ -35,7 +35,7 @@ function phone(uid,url,storage=new Map()){
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {storage,document,button,ready:()=>work,
+  return {storage,document,button,pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(){const fn=[...timers].find(([,delay])=>delay===1500)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -48,7 +48,7 @@ function phone(uid,url,storage=new Map()){
 test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans TV',async t=>{
   let now=Date.now();
   const store=new RoomStore(),aud='quizplanet-6cc60';
-  const server=createServer(comptoirHttp({store,clock:()=>now,access:{ownerUid:'a',venueId:'local'},
+  const server=createServer(comptoirHttp({store,publicOrigin:'https://quiz.example',clock:()=>now,access:{ownerUid:'a',venueId:'local'},
     choosePair:()=>['Guitare','Ukulélé'],
     adminAuth:{async verifyIdToken(uid){return {uid,aud,iss:'https://securetoken.google.com/'+aud}}}}));
   server.listen(0,'127.0.0.1');
@@ -62,6 +62,11 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
   }
   const game=()=>store.read(store.codes()[0]).game;
   await clients.a.poll();
+  await clients.a.click('Afficher mon QR code');
+  assert.ok(clients.a.text().includes('https://quiz.example/comptoir.html#'+store.codes()[0]));
+  assert.ok(!clients.b.button('Afficher mon QR code'));
+  await clients.a.click('Masquer mon QR code');
+  assert.ok(!clients.a.text().includes('https://'));
   await clients.a.click('Lancer la partie');
   assert.equal(game().round.seconds,30);
   const secret=game().round.seats.find(s=>s.uid==='a').card.word??'Inconnu du comptoir · improvise !';
@@ -104,4 +109,12 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
     assert.match(p.text(),/Victoire · Pilier de bar/);
     assert.deepEqual([...p.storage.values()],store.codes());
   }
+});
+
+test('une nouvelle invitation préremplit le code sans rejoindre ni écraser la table précédente',()=>{
+  const storage=new Map([['qp-comptoir','111111']]);
+  const p=phone('a','https://quiz.example',storage,'#222222');
+  assert.equal(p.pin(),'222222');
+  assert.equal(p.ready(),undefined);
+  assert.equal(storage.get('qp-comptoir'),'111111');
 });
