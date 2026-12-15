@@ -7,7 +7,7 @@ const html=await readFile(new URL("./demo.html",import.meta.url),"utf8");
 const source=html.split('<script type="module">')[1].split("</script>")[0];
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 
-async function openDemo(failAt,search="",status=503){
+async function openDemo(failAt,search="",status=503,categories=[{name:"Pop",count:5}]){
   const events={},timers={},calls=[],elements={};
   const storage=new Map([["qp-room","123456"],["qp-demo-token","original"]]);
   const element=()=>({
@@ -24,7 +24,7 @@ async function openDemo(failAt,search="",status=503){
       if(!status)throw TypeError("offline");
       return {ok:false,status,json:async()=>({error:"unavailable"})};
     }
-    return {ok:true,json:async()=>path==="/config"?{categories:[{name:"Pop",count:5}],enabled:true}:
+    return {ok:true,json:async()=>path==="/config"?{categories,enabled:true}:
       room??{phase:"question",players:{},myAnswer:answer,question:{text:"Test",options:["A","B"]},deadline:Date.now()+5000}};
   }
   runInNewContext(source,{fetch,document,localStorage:cache,sessionStorage:cache,location:{search},
@@ -97,4 +97,27 @@ test("correction renders a dated source only during results",async()=>{
   assert.ok(!nodes().some(n=>n.href||n.textContent===review.explanation));
   await show({...state,question:{...state.question,review:{...review,source:"javascript:void(0)"}}});
   assert.ok(!nodes().some(n=>n.href));
+});
+
+test("verified filter updates availability and remains enforced after a room refresh",async()=>{
+  const {elements:e,timers}=await openDemo(null,"",503,[{name:"Pop",count:15,verified:5},{name:"Sport",count:10,verified:7}]);
+  assert.equal(e.reviewFilter.hidden,false);
+  e.count.value="10";
+  e.verifiedOnly.checked=true;
+  e.verifiedOnly.onchange();
+  assert.match(e.availability.textContent,/12 questions vérifiées/);
+  assert.equal(e.create.disabled,false);
+  e.category.value="Pop";
+  e.category.onchange();
+  assert.match(e.availability.textContent,/5 questions vérifiées/);
+  assert.equal(e.create.disabled,true);
+  await timers[1000]();
+  await flush();
+  assert.equal(e.create.disabled,true);
+  e.count.value="5";
+  e.count.onchange();
+  assert.equal(e.create.disabled,false);
+  e.verifiedOnly.checked=false;
+  e.verifiedOnly.onchange();
+  assert.equal(e.availability.textContent,"");
 });

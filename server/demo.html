@@ -1,4 +1,6 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizPlanet autonome — test local</title><style>body{font:18px system-ui;background:#171728;color:white;max-width:650px;margin:auto;padding:20px}button,input{font:inherit;padding:12px;margin:6px;border-radius:8px}button{cursor:pointer}#game button{display:block;width:95%}#game a{color:#a8d8ff}</style><h1>QuizPlanet autonome</h1><p>Démo locale, sans lots ni comptes réels.</p><input id="name" placeholder="Pseudo" maxlength="30"><input id="code" placeholder="Code à 6 chiffres" maxlength="6"><div><label>Catégorie <select id="category"><option value="">Toutes</option></select></label><label>Questions <select id="count"><option>5</option><option selected>10</option><option>20</option></select></label><label>Temps <select id="seconds"><option>10</option><option selected>20</option><option>30</option></select></label><label><input id="progressive" type="checkbox" checked> Difficulté progressive</label></div><button id="create">Créer</button><button id="join">Rejoindre</button><select id="period"><option value="week">Semaine</option><option value="month">Mois</option><option value="year">Année</option></select><button id="champ">Championnat</button><section id="leaders"></section><p id="status" role="status"></p><button id="retry" hidden>Réessayer maintenant</button><section id="game"></section><script type="module">
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QuizPlanet autonome — test local</title><style>body{font:18px system-ui;background:#171728;color:white;max-width:650px;margin:auto;padding:20px}button,input{font:inherit;padding:12px;margin:6px;border-radius:8px}button{cursor:pointer}#game button{display:block;width:95%}#game a{color:#a8d8ff}</style><h1>QuizPlanet autonome</h1><p>Démo locale, sans lots ni comptes réels.</p><input id="name" placeholder="Pseudo" maxlength="30"><input id="code" placeholder="Code à 6 chiffres" maxlength="6"><div><label>Catégorie <select id="category"><option value="">Toutes</option></select></label><label>Questions <select id="count"><option>5</option><option selected>10</option><option>20</option></select></label><label>Temps <select id="seconds"><option>10</option><option selected>20</option><option>30</option></select></label><label><input id="progressive" type="checkbox" checked> Difficulté progressive</label>
+<label id="reviewFilter" hidden><input id="verifiedOnly" type="checkbox"> Questions vérifiées uniquement</label>
+<p id="availability" aria-live="polite"></p></div><button id="create">Créer</button><button id="join">Rejoindre</button><select id="period"><option value="week">Semaine</option><option value="month">Mois</option><option value="year">Année</option></select><button id="champ">Championnat</button><section id="leaders"></section><p id="status" role="status"></p><button id="retry" hidden>Réessayer maintenant</button><section id="game"></section><script type="module">
 const $=id=>document.getElementById(id);let token=localStorage.getItem("qp-demo-token"),code,state,busy=false;const invited=new URLSearchParams(location.search).get("room");if(/^\d{6}$/.test(invited||""))$("code").value=invited;
 async function api(path,body){const r=await fetch(path,{signal:AbortSignal.timeout(8000),method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Object.assign(Error(data.error),{status:r.status});return data;}
 async function identity(){if(token){try{await api("/identity");return;}catch(e){if(e.status!==401)throw e;token=null;}}token=(await api("/identity",{})).token;localStorage.setItem("qp-demo-token",token);}
@@ -20,11 +22,25 @@ let recovering=false,configured=false,creationEnabled=false;
 function transient(e){return !e.status||e.status>=500||e.status===408||e.status===429;}
 async function run(fn){if(busy||recovering)return;busy=true;try{await fn();$("status").textContent="";render();}catch(e){$("status").textContent=e.message;}finally{busy=false;}}
 async function act(body){state=await api("/rooms/"+code,body);}
-$("create").onclick=()=>run(async()=>{await identity();const r=await api("/rooms",{name:$("name").value,category:$("category").value||undefined,count:Number($("count").value),seconds:Number($("seconds").value),progressive:$("progressive").checked});code=r.code;state=r.state;sessionStorage.setItem("qp-room",code);});
+$("create").onclick=()=>run(async()=>{await identity();const r=await api("/rooms",{name:$("name").value,category:$("category").value||undefined,count:Number($("count").value),seconds:Number($("seconds").value),progressive:$("progressive").checked,verifiedOnly:$("verifiedOnly").checked===true});code=r.code;state=r.state;sessionStorage.setItem("qp-room",code);});
 $("join").onclick=()=>run(async()=>{await identity();const c=$("code").value;const s=await api("/rooms/"+c,{type:"join",name:$("name").value});code=c;state=s;sessionStorage.setItem("qp-room",code);});
 $("champ").onclick=()=>run(async()=>{await identity();const rows=await api("/championship?period="+$("period").value);$("leaders").replaceChildren();for(const p of rows){const n=document.createElement("p");n.textContent=p.rank+". "+p.name+" — "+p.score+" pts ("+p.games+" parties)";$("leaders").append(n);}if(!rows.length)$("leaders").textContent="Aucun résultat pour cette période.";});
 const previous=sessionStorage.getItem("qp-room");
 if(/^\d{6}$/.test(previous)&&(!invited||invited===previous))code=previous;
+
+let categories=[];
+function updateAvailability(){
+  const filtered=$("verifiedOnly").checked;
+  const category=$("category").value;
+  const available=categories.reduce((total,c)=>total+(!category||c.name===category?c.verified||0:0),0);
+  const insufficient=filtered&&available<Number($("count").value);
+  $("availability").textContent=filtered
+    ? available+(available===1?" question vérifiée":" questions vérifiées")+" avec explication et source."+
+      (insufficient?" Réduisez le nombre ou changez de catégorie.":"")
+    :"";
+  $("create").disabled=recovering||!creationEnabled||insufficient;
+}
+for(const id of ["verifiedOnly","category","count"])$(id).onchange=updateAvailability;
 
 async function syncRoom(){
   if(busy)return;
@@ -33,7 +49,9 @@ async function syncRoom(){
     if(!configured){
       await identity();
       const config=await api("/config");
-      for(const c of config.categories){
+      categories=config.categories;
+      $("reviewFilter").hidden=!categories.some(c=>c.verified>0);
+      for(const c of categories){
         const o=document.createElement("option");
         o.value=c.name;
         o.textContent=c.name+" ("+c.count+")";
@@ -62,7 +80,8 @@ async function syncRoom(){
     for(const button of $("game").querySelectorAll("button"))button.disabled=true;
   }finally{
     $("retry").hidden=!recovering;
-    for(const id of ["create","join","champ"])$(id).disabled=recovering||(id==="create"&&!creationEnabled);
+    for(const id of ["join","champ"])$(id).disabled=recovering;
+    updateAvailability();
     busy=false;
   }
 }
