@@ -142,3 +142,25 @@ test('dix idées privées distinctes, stables à la reconnexion, libres de toute
   assert.equal(seen.size,10);
   assert.equal(game.display().phase,'fin');
 });
+
+test('bilan privé du Bluff, détail des gains et classement partagé uniquement en fin de partie',()=>{
+  const game=grandBluff(roster);
+  for(let round=1;round<=roster.length;round++){
+    game.act(roster[round-1].uid,{type:'story',round,story,trueStory:true});
+    for(const [i,p] of roster.entries()){
+      if(i===round-1)continue;
+      assert.equal(game.phone(p.uid).personalResult,undefined);
+      game.act(p.uid,{type:'vote',round,guess:i===0});
+    }
+    if(round<roster.length){
+      assert.equal(game.phone('private1').personalResult,undefined);
+      game.act('private0',{type:'suite',round});
+    }
+  }
+  assert.equal(game.display().personalResult,undefined);
+  assert.deepEqual(game.phone('private0').personalResult,{rank:1,tied:false,correct:3,fooled:3});
+  const result=game.phone('private1').personalResult;
+  assert.deepEqual(result,{rank:2,tied:true,correct:0,fooled:2});
+  result.rank=42;
+  assert.equal(game.phone('private1').personalResult.rank,2);
+});

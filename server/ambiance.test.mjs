@@ -71,3 +71,23 @@ test('la phrase peut être relue et modifiée avant tout envoi',()=>{
   submit.click();
   assert.deepEqual(s.commands,[{type:'choix',round:2,index:1}]);
 });
+
+test('classement des cartes par points décroissants et rang partagé sans modifier les places',()=>{
+  const names=['A','B','C','D'];
+  const s=screen({kind:'a-cote',phase:'fin',names,results:[],scores:[1,3,3,0],winners:['B','C']});
+  assert.deepEqual(s.nodes.filter(n=>n.tag==='p').map(n=>n.text),
+    ['1. B · 3 points','1. C · 3 points','3. A · 1 point','4. D · 0 point']);
+  assert.deepEqual(names,['A','B','C','D']);
+});
+
+test('Bluff, place et gains détaillés sur le téléphone, masqués sur écran partagé',()=>{
+  const v={kind:'grand-bluff',phase:'fin',names:['A','B','C'],round:3,seat:0,narrator:2,story:'Mon récit',
+    score:2,points:0,fooled:2,winners:['B'],personalResult:{rank:2,tied:true,correct:1,fooled:1}};
+  const s=screen(v);
+  assert.ok(s.find('Ta place · 2 sur 3 · ex æquo'));
+  assert.ok(s.find('Bonnes réponses · 1 / 2'));
+  assert.ok(s.find('Personnes piégées par ton récit · 1'));
+  const common=screen({...v,seat:-1});
+  assert.ok(common.find('Victoire · B'));
+  assert.ok(!common.nodes.some(n=>/^(Ta place|Bonnes réponses|Personnes piégées par ton récit|Ton score|Ton gain)/.test(n.text)));
+});

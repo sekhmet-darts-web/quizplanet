@@ -121,7 +121,9 @@ export function dilemme(players,{clock=Date.now}={}){
   }
   function phone(uid){
     const i=seat(uid);
-    return {...display(),score:scores[i],sent:votes.has(i),canAdvance:i===0&&phase==='verdict'};
+    const view={...display(),score:scores[i],sent:votes.has(i),canAdvance:i===0&&phase==='verdict'};
+    if(phase==='fin')view.scores=scores.slice();
+    return view;
   }
   function act(uid,request){
     const i=seat(uid),now=time();

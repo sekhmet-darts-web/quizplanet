@@ -54,8 +54,13 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
         add('small',row.name+' · +'+row.points);
         add('p',row.line);
       }
-      add('h2','Scores');
-      v.names.forEach((name,i)=>add('p',name+' · '+v.scores[i]));
+      add('h2',phase==='fin'?'Classement final':'Classement provisoire');
+      const rows=v.names.map((name,i)=>({name,score:v.scores[i]})).sort((a,b)=>b.score-a.score);
+      let rank=0;
+      rows.forEach(({name,score},i)=>{
+        if(i===0||rows[i-1].score!==score)rank=i+1;
+        add('p',rank+'. '+name+' · '+score+' point'+(score>1?'s':''));
+      });
     }
   }else if(v.kind==='grand-bluff'){
     const mine=v.seat===v.narrator;
@@ -88,10 +93,18 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
       }else{
         add('strong',v.trueStory?'C’était vrai !':'C’était du bluff !');
         add('p','Personnes piégées · '+v.fooled);
-        add('p','Ton gain · +'+v.points);
+        if(v.seat>=0)add('p','Ton gain · +'+v.points);
       }
     }
-    add('small','Ton score · '+v.score);
+    if(v.seat>=0){
+      add('small','Ton score · '+v.score);
+      if(phase==='fin'&&v.personalResult){
+        const {rank,tied,correct,fooled}=v.personalResult;
+        add('h3','Ta place · '+rank+' sur '+v.names.length+(tied?' · ex æquo':''));
+        add('p','Bonnes réponses · '+correct+' / '+(v.names.length-1));
+        add('p','Personnes piégées par ton récit · '+fooled);
+      }
+    }
   }else return renderNew(v,add,button,send,draft);
   if(phase==='fin')add('h2',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
   else if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
