@@ -6,12 +6,12 @@ import {RoomStore} from './room-store.mjs';
 import {comptoirRooms} from './comptoir-rooms.mjs';
 
 const players=['a','b','c','d'].map(uid=>({uid,name:uid}));
-test('62 paires jouables et 124 mots distincts par cycle, sans répétition à la frontière',()=>{
+test('80 paires jouables et 160 mots distincts par cycle, sans répétition à la frontière',()=>{
   const deck=wordDeck();
   let last;
   for(let cycle=0;cycle<3;cycle++){
     const words=new Set();
-    for(let i=0;i<62;i++){
+    for(let i=0;i<80;i++){
       const pair=deck.peek();
       assert.notDeepEqual(pair,last);
       assert.deepEqual(pair,deck.peek());
@@ -21,7 +21,7 @@ test('62 paires jouables et 124 mots distincts par cycle, sans répétition à l
       last=pair;
       deck.consume();
     }
-    assert.equal(words.size,124);
+    assert.equal(words.size,160);
   }
 });
 
@@ -34,11 +34,11 @@ test('la copie obtenue avant validation ne permet pas de modifier le paquet',()=
   assert.throws(()=>deck.consume());
 });
 
-test('62 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
+test('80 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
   const store=new RoomStore();
   const api=comptoirRooms({store,access:{ownerUid:'owner',venueId:'alpha'}});
   const seen=new Set();
-  for(let i=0;i<62;i++){
+  for(let i=0;i<80;i++){
     const host='host'+i;
     const {code}=api.create(host,'Alice',true);
     if(i===17)assert.throws(()=>api.act(code,host,{type:'start'},true));
@@ -51,6 +51,6 @@ test('62 tables sans fournisseur externe, démarrages refusés et cartes privée
       if(word!==null)seen.add(word);
     }
   }
-  assert.equal(seen.size,124);
+  assert.equal(seen.size,160);
   assert.ok(!seen.has('bidon'));
 });

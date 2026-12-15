@@ -2,6 +2,21 @@ import {randomInt} from 'node:crypto';
 
 // Chaque paire complète « Tu préfères… ». L’ordre des réponses est aléatoire.
 export const dilemmes=Object.freeze([
+  ['Oublier le prénom de ton rendez-vous','Croiser six personnes qui te connaissent sous un surnom honteux'],
+  ['Avoir les mains pleines de sauce quand ton téléphone sonne','Avoir la bouche pleine quand le micro passe à ta table'],
+  ['Trouver la réponse du quiz une seconde trop tard','Donner la bonne réponse à la mauvaise équipe'],
+  ['Être en chaussons sur toutes tes photos de vacances','Porter un bonnet de bain sur ta photo de permis'],
+  ['Ne plus jamais avoir à faire la vaisselle','Ne plus jamais entendre « on mange où ? »'],
+  ['Danser le slow sur du métal','Jouer de la guitare imaginaire sur une berceuse'],
+  ['Perdre une partie d’échecs contre ton grille-pain','Te faire corriger en orthographe par ton frigo'],
+  ['Raconter une blague en oubliant la chute','Raconter un film en commençant par la fin'],
+  ['Avoir une poche qui fabrique des confettis','Avoir des chaussures qui laissent des traces de paillettes'],
+  ['Connaître exactement la durée de chaque file d’attente','Savoir quelle place de parking va se libérer'],
+  ['Récupérer ta collection de cartes de cour de récré','Rejouer une heure dans ta salle d’arcade préférée'],
+  ['Avoir le hoquet pendant un spectacle de mime','Éternuer à chaque tentative de cache-cache'],
+  ['Être la seule personne déguisée à la soirée','Être la troisième personne en costume de crevette'],
+  ['Vivre au-dessus d’une école de claquettes','Habiter à côté d’un perroquet qui répète ton réveil'],
+  ['Recevoir une raclette pour deux en plein mois d’août','Manger une glace sur le port en pleine tempête'],
   ['Laisser ta table choisir ton pseudo pour la soirée','Laisser le DJ choisir ta photo de profil pour une semaine'],
   ['Gagner le tournoi de fléchettes devant une salle vide','Rater la cible sous une ovation debout'],
   ['Passer la soirée à la table qui boite','Avoir la chaise qui grince à chaque fou rire'],

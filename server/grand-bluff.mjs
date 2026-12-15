@@ -1,7 +1,7 @@
 import {randomInt} from 'node:crypto';
 
 // Optional starting points for the narrator, never part of the submitted story.
-const inspirations=[
+export const inspirations=Object.freeze([
   'Un faux prénom qui t’est resté toute la soirée.',
   'La pire chanson à dédier à quelqu’un au karaoké.',
   'Une rencontre improbable dans la file des toilettes.',
@@ -16,8 +16,24 @@ const inspirations=[
   'Le trajet le plus compliqué pour rentrer à deux rues de là.',
   'La fois où on t’a pris pour le patron.',
   'Une photo de vacances qui a refait surface au mauvais moment.',
-  'Le jour où ton surnom est passé au micro.'
-];
+  'Le jour où ton surnom est passé au micro.',
+
+  'Le jour où ton covoiturage a fini en tournée de chorale.',
+  'Une recette improvisée pour sauver un apéro sans courses.',
+  'La fois où tu as dû mimer ta commande à l’étranger.',
+  'Ton plus gros mensonge pour échapper à la danse des canards.',
+  'Une coupe de cheveux décidée à pile ou face.',
+  'Le cadeau que tu as offert à la personne qui te l’avait donné.',
+  'Un fou rire que tu as tenté de faire passer pour une toux.',
+  'Le jour où tu as signé ton premier et dernier autographe.',
+  'Une panne de courant qui a arrangé tes affaires.',
+  'Ton meilleur bluff au poker avec tes cartes à l’envers.',
+  'Un animal qui a choisi le menu à ta place.',
+  'La fois où tu as pris la parole au mauvais enterrement de vie de garçon.',
+  'Une annonce de vente entre particuliers qui a fini en amitié.',
+  'La pire chose que tu aies tenté de réparer avec du scotch.',
+  'Un appel en visio qui aurait mérité un pantalon.'
+]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
 // Render names and anecdote as text. Never send the state object to a client.

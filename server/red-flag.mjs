@@ -2,6 +2,16 @@ import {randomInt} from 'node:crypto';
 
 // All portraits are fictional. Neither the story nor the verdict uses a player's name.
 export const talents = Object.freeze([
+  'réussit à faire entrer tout le monde dans la conversation sans interrompre personne',
+  'sait réaliser un portrait ressemblant avec trois traits de ketchup',
+  'se rappelle exactement qui a avancé quoi pour les vacances de 2012',
+  'sait porter trois pizzas à vélo sans que le fromage glisse',
+  'devine le poids du panier garni au gramme près',
+  'transforme les restes du dimanche en brunch de palace',
+  'peut démêler une guirlande de Noël en moins de trente secondes',
+  'sait apprendre la salsa à quelqu’un qui a deux pieds gauches',
+  'a toujours une bonne excuse pour te sortir d’un rendez-vous interminable',
+  'réussit à rattraper une assiette qui tombe sans perdre une seule cacahuète',
   'retrouve le morceau que tu cherches avec seulement deux mots du refrain',
   'sait gagner une partie de billard sans froisser la personne qui perd',
   'tient une table de douze en haleine avec une anecdote de trois secondes',
@@ -30,6 +40,16 @@ export const talents = Object.freeze([
   'fait rire toute une salle avec une seule marionnette en chaussette'
 ]);
 export const quirks = Object.freeze([
+  'coupe les spaghettis avec les ciseaux du bureau',
+  'répond « présent » dès que son prénom passe dans une chanson',
+  'refuse de monter dans une voiture sans connaître le signe astrologique du conducteur',
+  'souffle sur les sushis par habitude',
+  'garde les films sous plastique pour ne pas gâcher la surprise',
+  'envoie des invitations de réunion pour les siestes à deux',
+  'range les livres de ses amis par taille pendant les apéros',
+  'prend la défense du moustique après chaque piqûre',
+  'raconte les ronds-points de son trajet dans l’ordre exact',
+  'insiste pour que le chat valide toutes les décisions de couple',
   'demande à voir le ralenti après chaque but au baby-foot',
   'met une alarme pour retourner son dessous de verre toutes les dix minutes',
   'fait payer le vestiaire chez soi',

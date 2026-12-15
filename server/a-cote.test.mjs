@@ -3,11 +3,16 @@ import assert from 'node:assert/strict';
 import {aCote} from './a-cote.mjs';
 import {situations,repliques} from './a-cote-cartes.mjs';
 const players=Array.from({length:10},(_,i)=>({uid:'private-'+i,name:'Joueur '+i}));
-test('38 situations et 112 répliques distinctes',()=>{
-  for(const [list,count] of [[situations,38],[repliques,112]]){
+test('50 situations et 132 répliques distinctes',()=>{
+  for(const [list,count] of [[situations,50],[repliques,132]]){
     assert.equal(list.length,count);
     assert.equal(new Set(list.map(s=>s.trim().toLowerCase())).size,count);
     assert.ok(list.every(s=>s.trim()&&s.split('___').length===(list===situations?2:1)));
+  }
+});
+test('chaque réplique peut remplir un blanc sans accord ni ponctuation finale',()=>{
+  for(const line of repliques){
+    assert.match(line,/^(un|une|le|la) .+[^.!?… ]$/u);
   }
 });
 test('tables séparées, aucune carte privée sur la TV, votes anonymes',()=>{
