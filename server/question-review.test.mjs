@@ -32,3 +32,16 @@ test("chaque ajout actif depuis la fin du stock historique a une fiche complète
   const incomplete=activeIds.filter(id=>id>=589 && !validReview(reviewFor(id)));
   assert.deepEqual(incomplete,[],"Fiches absentes ou incomplètes pour les ID "+incomplete.join(", "));
 });
+
+test('Une vérification prend effet à minuit à Paris, en hiver comme en été',t=>{
+  for(const [instant,today,tomorrow] of [
+    ['2026-12-15T23:15:00Z','2026-12-16','2026-12-17'],
+    ['2026-06-30T22:00:00Z','2026-07-01','2026-07-02'],
+    ['2026-06-30T21:59:59Z','2026-06-30','2026-07-01']
+  ]){
+    const stub=t.mock.method(Date,'now',()=>Date.parse(instant));
+    assert.equal(validReview({...valid,checkedAt:today}),true);
+    assert.equal(validReview({...valid,checkedAt:tomorrow}),false);
+    stub.mock.restore();
+  }
+});

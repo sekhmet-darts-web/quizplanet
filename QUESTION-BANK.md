@@ -176,3 +176,9 @@ Les fiches 107, 109 et 173 s’appuient sur les pages officielles d’Amblin et 
 ## 15 décembre 2026 — contrôle sport
 
 Les fiches 30, 34 et 35 documentent le barème du rugby à XV, le maillot jaune du Tour et la victoire au volley en salle. Références officielles de World Rugby, du Tour de France et de la FIVB dans js/question-review.js. Le nombre de fiches vérifiées passe de 350 à 353 sur 736 actives. Il reste 383 fiches en attente et 89 archives. Aucun ajout net.
+
+## 16 décembre 2026 — nostalgie et culture populaire
+
+Dix questions originales actives et vérifiées, identifiants 825 à 834, dont cinq faciles, trois intermédiaires et deux difficiles. Les fiches de js/question-review.js donnent la date, une explication et la source (Official Charts, Nintendo, Pixar ou PlayStation). Les dates de vérification suivent désormais le jour civil à Paris.
+
+Le plan de répartition comptait 264 places avant ce lot. Il en reste 254. Les 835 entrées comprennent 89 archives et 746 actives (373 faciles, 224 intermédiaires et 149 difficiles). Parmi les actives, 363 sont vérifiées et 383 restent en attente. Aucun des 825 identifiants précédents n’a changé.
