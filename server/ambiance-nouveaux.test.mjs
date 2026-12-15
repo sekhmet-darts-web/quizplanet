@@ -83,3 +83,33 @@ test('Dilemme sépare préférence et pronostic, conserve le brouillon uniquemen
   assert.deepEqual(actions,[{type:'vote',round:1,index:1,guess:false}]);
   assert.equal(draw(2)[2].hidden,true);
 });
+
+function redSummary(ballots){
+  const results=ballots.map((totals,i)=>({
+    round:i+1,portrait:'Portrait '+(i+1),totals,
+    verdict:!totals?'sans verdict':totals[0]===totals[1]?'partagés':totals[0]>totals[1]?'ça passe':'red flag'
+  }));
+  const texts=[];
+  renderNew({kind:'red-flag',phase:'fin',round:5,results},(_,text)=>texts.push(text));
+  return texts;
+}
+
+test('Red Flag compare les proportions et signale les ex æquo dans les deux sens',()=>{
+  const texts=redSummary([[1,2],[5,3],[3,5],[6,2],[1,3]]);
+  const entries=texts.flatMap((t,i)=>t.startsWith('Le plus')?[[t,texts[i+1]]]:[]);
+  assert.deepEqual(entries,[
+    ['Le plus controversé · ex æquo','2 · Portrait 2'],
+    ['Le plus controversé · ex æquo','3 · Portrait 3'],
+    ['Le plus consensuel · ex æquo','4 · Portrait 4'],
+    ['Le plus consensuel · ex æquo','5 · Portrait 5']
+  ]);
+});
+
+test('Red Flag écarte les manches sans verdict, conserve les votes à égalité et évite les faux extrêmes',()=>{
+  const texts=redSummary([null,[2,2],[0,3],null,null]);
+  assert.equal(texts[texts.indexOf('Le plus controversé')+1],'2 · Portrait 2');
+  assert.equal(texts[texts.indexOf('Le plus consensuel')+1],'3 · Portrait 3');
+  for(const ballots of [[null,null,null,null,null],[[2,2],null,null,null,null],[[3,0],[0,4],null,null,null]]){
+    assert.ok(!redSummary(ballots).some(t=>t.startsWith('Le plus')));
+  }
+});

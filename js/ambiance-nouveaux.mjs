@@ -19,6 +19,28 @@ function dilemmaVote(v,add,button,vote,draft){
   add('p','Ton pronostic valide le vote. Un bon pronostic rapporte un point. Égalité, zéro point.');
 }
 
+// Compare the winning share, not the raw margin: participation can vary.
+function portraitHighlights(results,add){
+  const shares=new Map();
+  for(const {round,totals,verdict} of results){
+    if(!totals||verdict==='sans verdict')continue;
+    const [yes,no]=totals;
+    if(yes+no>=3)shares.set(round,Math.max(yes,no)/(yes+no));
+  }
+  const labels=new Map();
+  if(shares.size<2)return labels;
+  const min=Math.min(...shares.values()),max=Math.max(...shares.values());
+  if(min===max){
+    add('p',max===1?'Unanimité sur chaque portrait départagé.':'Tous les portraits évalués ont autant divisé la table.');
+    return labels;
+  }
+  for(const [share,label] of [[min,'Le plus controversé'],[max,'Le plus consensuel']]){
+    const tied=[...shares.values()].filter(value=>value===share).length>1;
+    for(const [round,value] of shares)if(value===share)labels.set(round,label+(tied?' · ex æquo':''));
+  }
+  return labels;
+}
+
 export function renderNew(v,add,button,send,draft={}){
   const who=v.kind==='qui-de-nous', dilemma=v.kind==='dilemme';
   const round=v.round;
@@ -57,7 +79,9 @@ export function renderNew(v,add,button,send,draft={}){
       add('strong',count('red flag')+' / '+v.results.length+' red flags');
       add('p',count('ça passe')+' acceptés · '+count('partagés')+' égalités · '+count('sans verdict')+' sans verdict');
     }
+    const highlights=portraitHighlights(v.results??[],add);
     for(const result of v.results??[v.result]){
+      if(highlights.has(result.round))add('small',highlights.get(result.round));
       if(v.results)add('p',result.round+' · '+result.portrait);
       add('h3',result.verdict);
       if(result.totals)add('p','Ça passe · '+result.totals[0]+' / Red flag · '+result.totals[1]);
