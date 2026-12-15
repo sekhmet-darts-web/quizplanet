@@ -25,3 +25,10 @@ test("reject malformed URLs and embedded credentials without losing valid refere
     assert.equal(validReview({...valid,source}),true,source);
   }
 });
+
+test("chaque ajout actif depuis la fin du stock historique a une fiche complète",()=>{
+  // 588 is the last pending ID in the historical bank on 2026-12-15.
+  // Stable IDs are append-only. A missing record must not silently become pending.
+  const incomplete=activeIds.filter(id=>id>=589 && !validReview(reviewFor(id)));
+  assert.deepEqual(incomplete,[],"Fiches absentes ou incomplètes pour les ID "+incomplete.join(", "));
+});
