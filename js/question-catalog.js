@@ -59,6 +59,7 @@ const duplicatePairs = [
   [522,428], // Narval : même identification, indice anatomique plus précis
 ];
 export const archivedIds = Object.freeze([
+  364,371,401,408,441,458,460,473, // audit 4, remplacées par 767 à 774
   258,290,299,315,318, // audit 3, remplacées par 762 à 766
   335,363,377, // réponse dans le libellé, remplacées par 759 à 761
   124,188,190,191,208, // audit éditorial du 14 décembre, lot 2

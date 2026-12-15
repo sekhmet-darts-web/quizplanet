@@ -2,6 +2,14 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+767:{"status":"verified","source":"https://www.bbcgoodfood.com/recipes/welsh-rarebit","explanation":"Dans cette recette, la bière brune entre dans la sauce au cheddar. On en nappe le pain avant de le faire gratiner.","checkedAt":"2026-12-15"},
+768:{"status":"verified","source":"https://www.nintendo.com/en-gb/Games/Nintendo-Switch-2-games/Yoshi-and-the-Mysterious-Book-2915259.html","explanation":"Dans Yoshi and the Mysterious Book, avaler certaines créatures permet à Yoshi de produire un œuf qu’il peut lancer.","checkedAt":"2026-12-15"},
+769:{"status":"verified","source":"https://www.museumofplay.org/toys/rubiks-cube/","explanation":"Ernő Rubik a assemblé son premier prototype en 1974. Le nom Magic Cube signifie « cube magique ».","checkedAt":"2026-12-15"},
+770:{"status":"verified","source":"https://www.nba.com/news/players-with-multiple-nba-finals-mvps","explanation":"Avec les Bulls, Jordan a réalisé deux séries de trois titres consécutifs, de 1991 à 1993 puis de 1996 à 1998.","checkedAt":"2026-12-15"},
+771:{"status":"verified","source":"https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-904","explanation":"Le jury du Salon avait refusé le tableau. Manet l’a alors exposé sous le titre Le Bain au Salon des Refusés.","checkedAt":"2026-12-15"},
+772:{"status":"verified","source":"https://sonic.sega.jp/SonicChannelOld/chara/tails/index.html","explanation":"Miles Prower, surnommé Tails, utilise ses deux queues comme une hélice pour prendre son envol.","checkedAt":"2026-12-15"},
+773:{"status":"verified","source":"https://www.nobelprize.org/uploads/2020/06/annual-review-2019.pdf#page=25","explanation":"La cérémonie du prix de la paix se tient à l’hôtel de ville d’Oslo. Les autres prix sont remis à Stockholm.","checkedAt":"2026-12-15"},
+774:{"status":"verified","source":"https://news.disneylandparis.com/histoire/","explanation":"À son ouverture, la destination comptait un seul parc à thèmes, plusieurs hôtels et un espace de divertissement.","checkedAt":"2026-12-15"},
 762:{"status":"verified","source":"https://www.acbl.org/learn/","explanation":"Les cartes sont distribuées une à une entre les quatre joueurs. Chacun termine avec treize cartes en main.","checkedAt":"2026-12-15"},
 763:{"status":"verified","source":"https://d23.com/a-to-z/lion-king-the-film/","explanation":"Simba est le fils du roi Mufasa. Il rencontre Timon et Pumbaa pendant son exil.","checkedAt":"2026-12-15"},
 764:{"status":"verified","source":"https://www.bbcgoodfood.com/recipes/gazpacho","explanation":"Le gaspacho est une soupe froide. Dans cette recette, les tomates sont mixées avec les autres légumes avant le passage au frais.","checkedAt":"2026-12-15"},

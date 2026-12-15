@@ -302,4 +302,22 @@ for (const [category, question, choices, correct, level] of expansion27) {
   bank.push(item);
   difficulty.push(level);
 }
+// Audit 4 — remplacements 767 à 774
+const expansion28 = [
+  ["Gastronomie","Du pain grillé, de la bière et du cheddar fondu… Quel plat gallois arrive sur la table ?",["Le colcannon","Le Welsh rarebit","Le haggis","Le bubble and squeak"],1,3],
+  ["Culture générale","Chez Nintendo, qui gobe des créatures avec sa longue langue et peut ensuite lancer des œufs ?",["Toad","Luigi","Wario","Yoshi"],3,1],
+  ["Culture générale","Avant de porter le nom de Rubik, sous quel nom anglais le célèbre casse-tête était-il connu ?",["Magic Cube","Twist Box","Colour Block","Puzzle Dice"],0,4],
+  ["Sport","Avec quelle équipe Michael Jordan a-t-il remporté six titres NBA dans les années 1990 ?",["Les Lakers de Los Angeles","Les Celtics de Boston","Les Bulls de Chicago","Les Knicks de New York"],2,1],
+  ["Culture","Sous quel titre Manet a-t-il présenté son Déjeuner sur l’herbe au Salon des Refusés de 1863 ?",["La Partie de campagne","Le Bain","Les Canotiers","La Sieste"],1,4],
+  ["Culture générale","Dans les aventures de Sonic, quel petit renard vole en faisant tourner ses deux queues ?",["Knuckles","Shadow","Tails","Amy"],2,1],
+  ["Culture générale","Quelle ville accueille traditionnellement la remise du prix Nobel de la paix ?",["Stockholm","Copenhague","Helsinki","Oslo"],3,3],
+  ["Histoire","Le 12 avril 1992, quel parc a ouvert ses portes en région parisienne avec Mickey en tête d’affiche ?",["Le Parc Disneyland","Le Parc Astérix","Le Futuroscope","Le Puy du Fou"],0,1]
+];
+for (const [category, question, choices, correct, level] of expansion28) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

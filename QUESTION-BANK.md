@@ -115,3 +115,24 @@ Lecture des libellés, des quatre choix et des corrigés. Comparaison aux 686 ac
 Chaque remplacement garde la catégorie et le niveau interne de l’original. Les cinq fiches de `js/question-review.js` indiquent la référence consultée, la date et l’explication. Les 95 autres questions restent en attente documentaire. Lors de leur vérification, préciser en particulier le contexte des règles du bowling en 273 et l’usage du mot « bail » en 341.
 
 Le test de détection couvre désormais le pluriel régulier en « s ». Il ne traite pas toutes les flexions ni les indices indirects. Le cas 664 reste admis car le pied de départ est une donnée nécessaire.
+
+## Audit éditorial du 15 décembre 2026 — lot 4
+
+Base `e1e81b24236a2fca36d98adaa15c5e65c1213fee`. Les 100 premières questions actives en attente à partir de 351, par ID croissant, se terminent en 479. **Reprendre à 480**. Les dix catégories sont représentées, avec 47 faciles, 36 intermédiaires et 17 difficiles.
+
+Lecture des quatre propositions et du corrigé de chaque question. Comparaison aux 686 actives par mots communs, réponses normalisées et relations inversées. Les questions 382 et 442 demandent Lucky Luke à partir de deux animaux différents. Les questions 353 et 726 portent sur le peintre et le nombre de personnages du même tableau. Ces paires sont conservées.
+
+| Archive | Remplacement | Motif |
+| --- | --- | --- |
+| 364 | 767 | Même légumineuse de la feijoada qu’en 507, au singulier. |
+| 371 | 768 | Fraternité de Mario et Luigi déjà demandée en sens inverse en 543. |
+| 401 | 769 | Le nom du créateur figurait dans la question. |
+| 408 | 770 | Le surnom Air Jordan donnait le nom du joueur. |
+| 441 | 771 | Le musée conserve aussi des fragments du tableau homonyme de [Claude Monet](https://www.musee-orsay.fr/fr/oeuvres/le-dejeuner-sur-lherbe-25651), proposé parmi les choix. |
+| 458 | 772 | Le couple Sonic et hérisson était inversé en 396. |
+| 460 | 773 | Le nom du prix donnait celui de son fondateur. |
+| 473 | 774 | L’association entre 1889 et la tour Eiffel était déjà demandée en 384. |
+
+Les huit nouvelles fiches conservent chacune la catégorie et le niveau de la question retirée. Références et explications dans `js/question-review.js`. Les 92 autres questions du lot restent en attente documentaire. Pour la 437, distinguer la mesure directe de pression de son utilisation par un altimètre barométrique.
+
+Après ce lot, 775 identifiants dont 89 archivés et 686 actifs. Les 251 fiches vérifiées incluent les huit remplacements. Gain net de zéro question active.
