@@ -2,6 +2,13 @@
 import {randomInt} from 'node:crypto';
 
 const pairs=[
+  ['Décapsuleur','Tire-bouchon'], ['Vestiaire','Porte-manteau'],
+  ['Cacahuètes','Noix de cajou'], ['Saucisson','Chorizo'],
+  ['Expresso','Café allongé'], ['Sirop de grenadine','Sirop de fraise'],
+  ['Paille','Touillette'], ['Rondelle de citron','Feuille de menthe'],
+  ['Carte des boissons','Ardoise du jour'], ['Réservation','Liste d’attente'],
+  ['Banquette','Canapé'], ['Guirlande','Néon'],
+
   ['Karaoké','Blind test'], ['Micro','Mégaphone'], ['Concert','Festival'],
   ['Guitare','Ukulélé'], ['Batterie','Tambourin'], ['DJ','Animateur'],
   ['Refrain','Couplet'], ['Disque vinyle','Cassette audio'],
