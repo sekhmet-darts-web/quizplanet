@@ -1,0 +1,55 @@
+// Server only. No pair list or deck position belongs in the mobile payload.
+import {randomInt} from 'node:crypto';
+
+const pairs=[
+  ['Karaoké','Blind test'], ['Micro','Mégaphone'], ['Concert','Festival'],
+  ['Guitare','Ukulélé'], ['Batterie','Tambourin'], ['DJ','Animateur'],
+  ['Refrain','Couplet'], ['Disque vinyle','Cassette audio'],
+  ['Bal','Boîte de nuit'], ['Rappel','Première partie'],
+
+  ['Terrasse','Balcon'], ['Tabouret','Chaise haute'], ['Comptoir','Guichet'],
+  ['Plateau','Planche à découper'], ['Sous-bock','Dessous de plat'],
+  ['Chope','Verre à pied'], ['Carafe','Gourde'], ['Glaçon','Glace pilée'],
+  ['Addition','Ticket de caisse'], ['Pourboire','Monnaie'],
+
+  ['Frites','Chips'], ['Pizza','Flammekueche'], ['Croque-monsieur','Panini'],
+  ['Raclette','Fondue'], ['Bretzel','Gressin'], ['Crêpe','Gaufre'],
+  ['Pop-corn','Barbe à papa'], ['Sauce piquante','Moutarde'],
+  ['Olive','Cornichon'], ['Citronnade','Limonade'],
+
+  ['Baby-foot','Billard'], ['Bowling','Pétanque'], ['Dominos','Dés'],
+  ['Échecs','Dames'], ['Bingo','Tombola'], ['Manette','Télécommande'],
+  ['Salle d’arcade','Fête foraine'], ['Casse-tête en bois','Puzzle'],
+  ['Patins à roulettes','Patins à glace'], ['Trampoline','Château gonflable'],
+
+  ['Minitel','Ordinateur'], ['Téléphone à clapet','Téléphone à cadran'],
+  ['Baladeur','Autoradio'], ['Magnétoscope','Lecteur DVD'],
+  ['Carte postale','Lettre d’amour'], ['Réveil','Minuteur'],
+  ['Cabine photo','Selfie'], ['Camping','Colonie de vacances'],
+  ['Bouée','Matelas gonflable'], ['Parasol','Parapluie']
+];
+
+// One cycle per service instance, shared across tables. Commit only after
+// the game has been saved. A failed start must not consume a pair.
+export function wordDeck(){
+  let remaining=[],last,pending=false;
+  function peek(){
+    if(!remaining.length){
+      do {
+        remaining=pairs.slice();
+        for(let i=remaining.length-1;i>0;i--){
+          const j=randomInt(i+1);
+          [remaining[i],remaining[j]]=[remaining[j],remaining[i]];
+        }
+      } while(remaining.at(-1)===last);
+    }
+    pending=true;
+    return remaining.at(-1).slice();
+  }
+  function consume(){
+    if(!pending)throw Error('Aucun tirage en attente');
+    pending=false;
+    last=remaining.pop();
+  }
+  return {peek,consume};
+}

@@ -22,7 +22,7 @@ Le module serveur `server/comptoir.mjs` distribue les cartes et orchestre les in
 
 Hypothèses du prototype à éprouver en jeu : au moins quatre participants, un Inconnu, un Client bourré par défaut et nombre de Clients bourrés configurable. Le serveur choisit les mots et identifie chaque joueur. Seules les vues publicRound et playerRound doivent être transmises. Le module reste indépendant du quiz.
 
-Restent les routes authentifiées et les écrans mobiles. La TV reste facultative.
+Les routes et écrans mobiles sont testés en isolation. Le raccordement au menu connecté reste à faire. La TV reste facultative.
 
 ## Accès par établissement — décision du 15 décembre 2026
 
@@ -58,7 +58,7 @@ Les Piliers gagnent si tous les intrus sont sortis. Si l’Inconnu atteint les d
 
 ### Accès HTTP au Comptoir en environnement de test
 
-Le gestionnaire isolé `comptoirHttp` de `server/comptoir-http.mjs` accepte POST /api/comptoir en JSON avec un jeton Firebase Bearer. Il faut fournir au serveur adminAuth, access, un stockage dédié, choosePair et les adresses wifiIPs de l’établissement. Utiliser uniquement en connexion directe, jamais avec une adresse de proxy autorisée. Aucune route TV ni géolocalisation exposée. Ne pas activer en production avant les essais sur deux réseaux, la configuration HTTPS et la gestion du cycle de vie des salles.
+Le gestionnaire isolé `comptoirHttp` de `server/comptoir-http.mjs` accepte POST /api/comptoir en JSON avec un jeton Firebase Bearer. Il faut fournir au serveur adminAuth, access, un stockage dédié et les adresses wifiIPs de l’établissement. Le choix externe des mots via choosePair est facultatif. Utiliser uniquement en connexion directe, jamais avec une adresse de proxy autorisée. Aucune route TV ni géolocalisation exposée. Ne pas activer en production avant les essais sur deux réseaux, la configuration HTTPS et la gestion du cycle de vie des salles.
 
 Le téléphone envoie type=create avec name et reçoit code et state. Pour join, fournir code et name. Les autres commandes prennent code et renvoient la vue personnelle. Utiliser start avec seconds et tipsy facultatifs, liveState pour la reprise et les échéances, clue avec roundNumber et turn, vote avec roundNumber, ballot et target. Après un refus de commande, relire la vue personnelle. Limites en mémoire de 180 requêtes et 10 tentatives de jonction par minute et par compte. Les tests utilisent un serveur HTTP local et une identité simulée. Aucun branchement au service déployé.
 
@@ -79,3 +79,9 @@ Le parcours comprend le salon, le choix du temps par l’hôte, la carte masqué
 Configurer publicOrigin sur le gestionnaire HTTP du Comptoir avec l’origine HTTPS de confiance, sans chemin. Le lien complet doit tenir dans 78 octets. Sans configuration, seule la saisie manuelle du code est proposée. La commande invite génère le QR localement pour le propriétaire dans son salon ouvert. Le lien /comptoir.html#123456 ne contient aucun jeton. Il préremplit la table même si une autre partie est mémorisée, sans inscription automatique. Toute personne à qui le code est transmis peut demander à rejoindre cette salle privée avant démarrage ou expiration.
 
 Le test HTTP couvre les droits et la durée. Le test mobile simule le navigateur. Le menu authentifié et les essais de lecture sur appareil restent à faire.
+
+### Mots des Infiltrés
+
+Sans fonction choosePair injectée, le serveur utilise les 50 paires de comptoir, cuisine, musique, jeux et nostalgie de server/comptoir-words.mjs. Les 100 termes restent côté serveur jusqu’à la distribution des cartes. Les tables d’une même instance partagent un tirage mélangé sans remise. Seul un démarrage enregistré consomme la paire. La dernière paire ne revient pas en tête du cycle suivant. La progression du paquet est en mémoire et repart à zéro au redémarrage. La rotation des questions de quiz reste indépendante.
+
+Ces associations sont des propositions éditoriales à éprouver en groupe. Le serveur doit conserver les modules privés hors des fichiers servis au navigateur.
