@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>À table · QuizPlanet</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 100% 0,#452248,transparent 58%),#120f20;color:#fff7e6;font:1rem/1.45 system-ui,sans-serif;min-height:100svh}
+main{width:min(100%,560px);margin:auto;padding:28px 18px 48px}
+header,small{font-size:.8rem;color:#91efca;letter-spacing:.1em;font-weight:800}
+h1{font:italic 700 clamp(2.4rem,10vw,3.2rem)/1 Georgia,serif;margin:20px 0}
+p,span{color:#d9cce6}
+nav{display:grid;gap:10px;margin:20px 0}
+a{display:grid;grid-template-columns:1fr auto;background:#282037;color:inherit;padding:15px 18px;border:1px solid #55435e;border-radius:18px;text-decoration:none;font-weight:750;font-size:1.13rem}
+a::after{content:'→';grid-area:1/2/3/3;align-self:center;color:#ffbc69}
+a span{display:block;font-size:.92rem;font-weight:400;grid-area:2/1/3/2}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #91efca}
+button,input{width:100%;margin:6px 0;padding:13px;border:1px solid #807290;border-radius:14px;font:inherit;background:#171224;color:inherit}
+button,summary{cursor:pointer;color:#ffbc69}
+</style>
+<main>
+<header>QUIZPLANET · JEUX D’AMBIANCE</header>
+<h1>On joue à quoi ?</h1>
+<p>Chacun sur son téléphone, avec ou sans télé. Choisis un jeu puis crée une table ou saisis le code à six chiffres de tes amis.</p>
+<nav aria-label="Choisir un jeu">
+<a href="/ambiance.html?game=a-cote">Complètement à côté<span>Complète la phrase qui fera rire la table.</span></a>
+<a href="/ambiance.html?game=grand-bluff">Le Grand Bluff<span>Anecdote vécue ou bluff monumental ?</span></a>
+<a href="/comptoir.html">Les Infiltrés du Comptoir<span>Démasque l’inconnu dès 4 joueurs.</span></a>
+<a href="/ambiance.html?game=qui-de-nous">Qui de nous ?<span>Désigne la personne qui colle au portrait.</span></a>
+<a href="/ambiance.html?game=dilemme">Le Dilemme<span>Choisis ton camp et devine la majorité.</span></a>
+<a href="/ambiance.html?game=red-flag">Red Flag<span>Un charme fou et un gros défaut. Ça passe ?</span></a>
+</nav>
+<small>ACCÈS À LA TABLE</small>
+<p>Connecte-toi au Wi-Fi du bar. Si le propriétaire a créé la table, son invitation fonctionne aussi à distance.</p>
+<p id="status" role="status">Vérification de la connexion…</p>
+<button hidden id="exit">Se déconnecter</button>
+<details hidden><summary>Connexion du propriétaire</summary>
+<form method="post">
+<label>Adresse e-mail<input name="email" type="email" required autocomplete="username"></label>
+<label>Mot de passe<input name="password" type="password" required autocomplete="current-password"></label>
+<button name="submitButton">Se connecter</button>
+</form></details>
+</main>
+<script type="module">import {menu} from '/js/bar-auth.mjs'; menu();</script>
+</html>

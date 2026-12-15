@@ -22,7 +22,7 @@ Le module serveur `server/comptoir.mjs` distribue les cartes et orchestre les in
 
 Hypothèses du prototype à éprouver en jeu : au moins quatre participants, un Inconnu, un Client bourré par défaut et nombre de Clients bourrés configurable. Le serveur choisit les mots et identifie chaque joueur. Seules les vues publicRound et playerRound doivent être transmises. Le module reste indépendant du quiz.
 
-Les routes et écrans mobiles sont testés en isolation. Le raccordement au menu connecté reste à faire. La TV reste facultative.
+Le menu mobile dédié est raccordé au routeur HTTPS en environnement de test. La TV reste facultative.
 
 ## Accès par établissement — décision du 15 décembre 2026
 
@@ -114,10 +114,20 @@ Les salles sont en mémoire et disparaissent au redémarrage. Le prototype limit
 
 ### Cinq jeux sur le même écran d’accueil mobile — prototype du 15 décembre
 
-Le service de salles accepte désormais cinq jeux. La page ambiance.html utilise js/ambiance.mjs et js/ambiance-nouveaux.mjs pour créer, rejoindre ou reprendre une table par code. Le menu authentifié doit fournir window.comptoirToken avant le chargement de la page. Servir POST /api/party sur la même origine HTTPS. Sans ce raccordement, la page reste inactive. Le Comptoir conserve sa propre page.
+Le service de salles accepte désormais cinq jeux. La page ambiance.html utilise js/ambiance.mjs et js/ambiance-nouveaux.mjs pour créer, rejoindre ou reprendre une table par code. La session Firebase du menu est restaurée sur la même origine HTTPS. Le fournisseur window.comptoirToken reste accepté pour une intégration existante. Le Comptoir conserve sa propre page.
 
-- Qui de nous ? propose 24 questions bienveillantes. Chacun désigne une autre personne. Une voix reçue rapporte un point.
-- Le Dilemme propose 24 choix impossibles. Un point récompense un pronostic correct sur la majorité. Une égalité ne rapporte rien.
-- Red Flag combine 20 qualités et 20 travers fictifs. La table rend un verdict collectif sans classement individuel.
+- Qui de nous ? propose 30 questions bienveillantes. Chacun désigne une autre personne. Une voix reçue rapporte un point.
+- Le Dilemme propose 30 choix impossibles. Un point récompense un pronostic correct sur la majorité. Une égalité ne rapporte rien.
+- Red Flag combine 26 qualités et 26 travers fictifs. La table rend un verdict collectif sans classement individuel.
 
 Ces trois propositions se jouent en cinq manches avec 30 secondes pour voter et huit secondes de verdict. En dessous de trois bulletins, les totaux restent masqués. Les tests simulent les commandes mobiles et les échanges HTTP. Restent l’authentification réelle du menu, les essais de rendu et deux réseaux distincts. Aucune mise en ligne effectuée dans ce lot.
+
+### Menu dédié des six jeux — 15 décembre 2026
+
+Le serveur HTTPS autonome sert le menu à la racine et sous /bar/{identifiant}. Le quiz classique garde son accueil et son hébergement existants. La page bar.html seule sur un hébergement statique ne suffit pas. Le menu dirige vers le Comptoir (62 paires) ou présélectionne un des cinq autres jeux. Le Grand Bluff propose 15 inspirations privées au narrateur. Une seule table active créée par hôte pour les cinq jeux. Des groupes différents peuvent jouer simultanément. Salles en mémoire, perdues au redémarrage.
+
+La connexion Firebase anonyme commence à l’ouverture du jeu. Le propriétaire doit se connecter par e-mail depuis le menu avant de créer sa table. La session reste dans l’onglet. Revenir au menu dans le même onglet pour se déconnecter. Le serveur vérifie le jeton et le droit d’accès à chaque action. La présence utilise uniquement le réseau reconnu. Une invitation du propriétaire permet de rejoindre sa table par code à distance. Le QR de partie reste spécifique au Comptoir.
+
+Lancement réservé à un environnement configuré avec Firebase Admin et ses identifiants par défaut côté serveur, via node server/bar-start.mjs. Fournir BAR_OWNER_UID, BAR_VENUE_ID, BAR_PUBLIC_ORIGIN (origine HTTPS), BAR_TLS_KEY et BAR_TLS_CERT (chemins privés), FIREBASE_WEB_API_KEY et FIREBASE_WEB_APP_ID. PORT vaut 8443 par défaut. BAR_WIFI_IPS contient les adresses de sortie du lieu séparées par une virgule. Sans adresse, seules les créations du propriétaire sont autorisées. Connexion directe obligatoire, ne jamais autoriser une adresse de proxy partagé. Ne pas déposer de secrets dans le projet.
+
+Essais locaux avec identités et réseaux simulés. Validation Firebase réelle, deux réseaux physiques, test téléphone, TV et mise en service restent à effectuer.

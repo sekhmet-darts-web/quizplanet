@@ -73,10 +73,15 @@ export function renderGame(v,add,button,send,renderNew){
   else if(phase==='reveal')add('p','L’hôte va lancer la suite.');
 }
 
+export function roomKey(game){
+  return Object.hasOwn(games,game)?'qp-ambiance-'+game:'qp-ambiance';
+}
+
 export function mount(getToken,renderNew){
   const area=document.querySelector('#play'),title=document.querySelector('#title');
   const notice=document.querySelector('#notice'),room=document.querySelector('#room');
-  const key='qp-ambiance';
+  let requested=new URLSearchParams(location.search).get('game');
+  let key=roomKey(requested);
   let code=sessionStorage.getItem(key),timer,busy=false,previous='',clock,deadline,offset=0;
   let generation=0,ended=false,pending;
   function add(tag,text,parent=area){
@@ -114,6 +119,11 @@ export function mount(getToken,renderNew){
     name.maxLength=30;
     const select=add('select','',add('label','Choisis un jeu'));
     for(const [kind,label] of Object.entries(games))select.add(new Option(label,kind));
+    if(Object.hasOwn(games,requested)){
+      select.value=requested;
+      title.textContent=games[requested];
+      select.onchange=()=>{title.textContent=games[select.value];};
+    }
     function submit(create){
       name.value=name.value.trim();
       if(!name.reportValidity())return;
@@ -173,6 +183,13 @@ export function mount(getToken,renderNew){
       if(current!==generation)return;
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
+      const state=data.state??data;
+      if(Object.hasOwn(games,state.kind)){
+        requested=state.kind;
+        key=roomKey(state.kind);
+        if(new URLSearchParams(location.search).get('game')!==state.kind)
+          history.replaceState(null,'','?game='+state.kind);
+      }
       sessionStorage.setItem(key,code);
       if(document.hidden)return;
       notice.textContent='';
