@@ -18,11 +18,11 @@ Le volume initial du quiz est plafonné pour donner la priorité aux jeux d’am
 
 ### Les Infiltrés du Comptoir
 
-Le module serveur `server/comptoir.mjs` distribue les cartes et orchestre les indices oraux jusqu'à l'entrée en phase de vote. Les Piliers de bar partagent un mot, les Clients bourrés reçoivent un autre mot proche et l’Inconnu du comptoir improvise sans mot. Les détenteurs d’un mot ignorent leur camp. Le joueur peut terminer son tour avant la fin des 30 secondes. Options de 15, 30, 45, 60 secondes ou temps libre, sans bonus de vitesse.
+Le module serveur `server/comptoir.mjs` distribue les cartes et orchestre les indices oraux jusqu’au verdict du vote secret. Les Piliers de bar partagent un mot, les Clients bourrés reçoivent un autre mot proche et l’Inconnu du comptoir improvise sans mot. Les détenteurs d’un mot ignorent leur camp. Le joueur peut terminer son tour avant la fin des 30 secondes. Options de 15, 30, 45, 60 secondes ou temps libre, sans bonus de vitesse.
 
 Hypothèses du prototype à éprouver en jeu : au moins quatre participants, un Inconnu, un Client bourré par défaut et nombre de Clients bourrés configurable. Le serveur choisit les mots et identifie chaque joueur. Seules les vues publicRound et playerRound doivent être transmises. Le module reste indépendant du quiz.
 
-À réaliser : vote privé et résolution des égalités, fin de partie et révélation, intégration aux salles, écrans mobiles, essais de reconnexion et isolation entre tables. La TV reste facultative.
+À réaliser pour la partie complète : manches successives, conditions de victoire, révélation finale, routes authentifiées et écrans mobiles. La TV reste facultative.
 
 ## Accès par établissement — décision du 15 décembre 2026
 
@@ -41,3 +41,11 @@ Le propriétaire de la plateforme peut créer une partie depuis n’importe où.
 Prototype quiz uniquement. Le contrôleur accepte une politique serveur et un résultat de présence fourni par le serveur. Le mode isolé de démonstration QP_INVITE_DEMO=1 exige Firebase, le seul UID propriétaire dans QP_OWNER_UID et une origine HTTPS de confiance dans QP_PUBLIC_ORIGIN. Le QR local accepte un lien de 78 octets maximum. Ne jamais transmettre un jeton de compte dans le lien. Le mode invitation isolé ne dispose pas de vérification de présence et refuse donc les créations ordinaires. Laisser ce mode désactivé sur le service habituel.
 
 Avant utilisation réelle, raccorder les sessions authentifiées des téléphones et la présence pour les salles ordinaires, limiter les essais de code, traiter les invitations périmées et tester sur deux réseaux. Étendre cette politique à chaque jeu en conservant les contrôles d’appartenance et de phase. Aucun compte ni droit Firebase modifié.
+
+## Prototype du Comptoir — scrutin et salles
+
+Le service serveur comptoir-rooms.mjs gère une manche par salle avec un stockage dédié et un code à six chiffres. Le serveur injecte les identités authentifiées, la présence et la paire de mots. Les invités du propriétaire peuvent jouer à distance dans sa salle uniquement. Les vues des téléphones et de la TV sont séparées.
+
+Règles provisoires du vote : une voix par joueur, sans vote pour soi, jusqu’à réception de tous les bulletins. En cas d’égalité, tous votent de nouveau parmi les premiers ex æquo. Une deuxième égalité clôt la manche sans élimination. Seuls les totaux et le rôle de la personne éliminée sont annoncés. Le détail des votes est retiré de l’état de la manche au dépouillement.
+
+À raccorder au serveur HTTP et à la validation de présence. Prévoir le départ d’un votant pour éviter un blocage, un routage des codes et QR entre jeux, et la validation réelle sur deux réseaux. Les simulations en mémoire ne valident pas ces points.

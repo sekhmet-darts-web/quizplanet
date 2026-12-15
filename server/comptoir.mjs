@@ -38,6 +38,16 @@ export function publicRound(round) {
   const speaking=round.phase==='indices';
   return {
     phase:round.phase,
+    ...(round.phase==='vote'?{
+      ballot:round.ballot,
+      candidates:round.candidates.slice(),
+      received:round.votes.filter(v=>v!==null).length
+    }:{}),
+    ...(round.phase==='verdict'?{
+      eliminated:round.eliminated,
+      totals:round.totals.slice(),
+      role:round.eliminated===null?null:round.seats[round.eliminated].card.role
+    }:{}),
     names:round.seats.map(p=>p.name),
     speaker:speaking?round.turn:null,
     deadline:speaking && round.seconds!==null?round.opened+round.seconds*1000:null
@@ -48,12 +58,15 @@ export function playerRound(round,uid) {
   const seat=round.seats.findIndex(p=>p.uid===uid);
   if (seat<0) throw Error('Joueur inconnu');
   // A word holder must work out which group they belong to.
-  return {...publicRound(round),seat,word:round.seats[seat].card.word};
+  return {...publicRound(round),seat,word:round.seats[seat].card.word,
+    ...(round.phase==='vote'?{hasVoted:round.votes[seat]!==null}:{})};
 }
 
 function next(round,now) {
   const turn=round.turn+1;
-  return {...round,turn,opened:now,phase:turn===round.seats.length?'vote':'indices'};
+  const state={...round,turn,opened:now};
+  if(turn<round.seats.length)return state;
+  return openBallot(state,1,round.seats.map((_,i)=>i));
 }
 
 // A delayed server tick never consumes the next speaker's time.
@@ -68,4 +81,28 @@ export function finishClue(round,uid,turn,now) {
     throw Error('Tour invalide');
   if (!Number.isSafeInteger(now) || now<round.opened) throw Error('Horloge invalide');
   return next(round,now);
+}
+
+function openBallot(round,ballot,candidates){
+  return {...round,phase:'vote',ballot,candidates,votes:round.seats.map(()=>null)};
+}
+
+// The server supplies uid. The phone sends only the ballot number and seat.
+export function castVote(round,uid,ballot,target){
+  if(round.phase!=='vote'||ballot!==round.ballot)throw Error('Scrutin fermé');
+  const voter=round.seats.findIndex(p=>p.uid===uid);
+  if(voter<0||round.votes[voter]!==null)throw Error('Vote refusé');
+  if(!Number.isInteger(target)||target===voter||!round.candidates.includes(target))
+    throw Error('Cible invalide');
+  const votes=round.votes.slice();
+  votes[voter]=target;
+  if(votes.includes(null))return {...round,votes};
+
+  const totals=round.seats.map(()=>0);
+  for(const seat of votes)totals[seat]++;
+  const high=Math.max(...totals);
+  const leaders=round.candidates.filter(i=>totals[i]===high);
+  const {votes:discard,candidates:previous,...state}=round;
+  if(leaders.length>1&&ballot===1)return openBallot(state,2,leaders);
+  return {...state,phase:'verdict',totals,eliminated:leaders.length===1?leaders[0]:null};
 }

@@ -61,3 +61,52 @@ test('refus des doublons, des réglages invalides et du délai de cinq secondes'
   assert.throws(()=>start({tipsy:4}));
   assert.throws(()=>start({seconds:5}));
 });
+
+import {castVote} from './comptoir.mjs';
+function ballotRound(){
+  let r=startRound(players.slice(0,4),pair,0);
+  for(let i=0;i<4;i++)r=finishClue(r,r.seats[i].uid,i,i+1);
+  return r;
+}
+function submit(r,targets){
+  return targets.reduce((state,target,i)=>castVote(state,state.seats[i].uid,state.ballot,target),r);
+}
+
+test('vote secret, confirmation privée après reconnexion et verdict sans bulletins',()=>{
+  const r=ballotRound();
+  const v=submit(r,[1]);
+  assert.equal(publicRound(r).received,0);
+  assert.equal(publicRound(v).received,1);
+  assert.deepEqual(publicRound(v),publicRound(submit(r,[2])));
+  assert.equal(playerRound(structuredClone(v),v.seats[0].uid).hasVoted,true);
+  assert.equal(playerRound(v,v.seats[1].uid).hasVoted,false);
+  const end=submit(r,[1,0,1,1]);
+  assert.equal(end.phase,'verdict');
+  assert.equal(end.eliminated,1);
+  assert.deepEqual(publicRound(end).totals,[1,3,0,0]);
+  assert.equal(publicRound(end).role,r.seats[1].card.role);
+  assert.equal('votes' in end,false);
+  assert.equal('word' in publicRound(end),false);
+  assert.throws(()=>castVote(end,r.seats[0].uid,1,2));
+});
+
+test('refus des votes anticipés, externes, doubles, pour soi ou hors liste',()=>{
+  const r=ballotRound(),uid=r.seats[0].uid;
+  assert.throws(()=>castVote(start(),uid,1,1));
+  assert.throws(()=>castVote(r,'intrus',1,1));
+  for(const target of [0,-1,'1',4,0.5,null])assert.throws(()=>castVote(r,uid,1,target));
+  assert.throws(()=>castVote(submit(r,[1]),uid,1,2));
+});
+
+test('second tour réservé aux ex æquo et refus de la répétition du premier vote',()=>{
+  const r=submit(ballotRound(),[1,0,1,0]);
+  assert.deepEqual(publicRound(r).candidates,[0,1]);
+  assert.equal(publicRound(r).received,0);
+  assert.throws(()=>castVote(r,r.seats[0].uid,1,1));
+  assert.throws(()=>castVote(r,r.seats[0].uid,2,3));
+  assert.equal(submit(r,[1,0,0,0]).eliminated,0);
+  const tie=submit(r,[1,0,1,0]);
+  assert.equal(tie.phase,'verdict');
+  assert.equal(tie.eliminated,null);
+  assert.equal(publicRound(tie).role,null);
+});
