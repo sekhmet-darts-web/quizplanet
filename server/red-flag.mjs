@@ -51,7 +51,27 @@ export const talents = Object.freeze([
   'sait remettre une chaîne de vélo sans se salir les mains',
   'fait tenir le matériel de tout un groupe de rock dans une Twingo',
   'fabrique des roses en serviette qui tiennent debout dans un dé à coudre',
-  'organise des fêtes surprises sans vendre la mèche sur le groupe de discussion'
+  'organise des fêtes surprises sans vendre la mèche sur le groupe de discussion',
+  'retrouve ta voiture dans un parking de festival au premier essai',
+  'sait plier un drap-housse en un carré impeccable',
+  't’apprend à siffler avec les doigts en une pause café',
+  'décroche le dernier appartement avec vue sur mer au prix du camping',
+  'monte une tente dans le noir sans réveiller les voisins',
+  'prépare une mousse au chocolat qui fait oublier la rupture de la veille',
+  'fait une tresse parfaite dans un train en marche',
+  'répare les lunettes cassées juste avant la photo de classe',
+  'sait retirer le noyau d’une cerise avec une paille',
+  'trouve des cadeaux qui font pleurer de joie avec un budget de cinq euros',
+  'te gagne une journée de congé en négociant avec ton patron',
+  'élimine les pubs de tes vieilles VHS sans couper le début du film',
+  'reconnaît le meilleur melon du marché rien qu’en le soupesant',
+  'fait pousser du basilic même dans une cuisine sans fenêtre',
+  'répare les fermetures éclair coincées sans sacrifier la doublure',
+  'fait surgir un arc-en-ciel avec un tuyau d’arrosage',
+  'te donne confiance pour monter sur scène le soir du tremplin rock',
+  'transforme une vieille palette en bar de jardin en une matinée',
+  'sait faire passer le hoquet avant la fin du premier couplet',
+  'déniche ton parfum de glace préféré même en plein mois de janvier'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -103,7 +123,27 @@ export const quirks = Object.freeze([
   'vient au blind test avec une cloche de vache en guise de buzzer',
   'se fait appeler par son classement au bowling',
   'refuse de rendre la monnaie tant que tu n’as pas deviné dans quelle main elle est',
-  'laisse des avis en ligne sur les canapés où on lui propose de dormir'
+  'laisse des avis en ligne sur les canapés où on lui propose de dormir',
+  'met le générique de fin dès que tu dis « je vais rentrer »',
+  'choisit ton surnom intime comme mot de passe du Wi-Fi du gîte',
+  'fait un discours de remerciement à chaque fois qu’on lui tient la porte',
+  'salue les caméras de surveillance avec les deux mains',
+  'explique la chute des blagues aux gens qui ont déjà ri',
+  'réveille toute la maison pour partager un beau lever de soleil',
+  'ramène son oreiller au cinéma et te demande de le tenir pendant les pubs',
+  'lance un débat sur le prénom du premier enfant avant même les entrées',
+  'fait écouter son podcast de trois heures en voiture sans bouton pause',
+  'te met en copie de ses échanges avec le syndic depuis le premier rendez-vous',
+  'cache les dernières chips dans une boîte de haricots verts',
+  'préfère te montrer les 400 photos de ses vacances dans l’ordre inverse',
+  'part en soirée déguisée sans prévenir le reste du groupe',
+  'te demande une lettre de motivation pour choisir le film du soir',
+  'fait la bise à son reflet en quittant l’ascenseur',
+  'troque tes cadeaux de Noël dès le 25 au matin',
+  'organise les disputes en trois manches gagnantes',
+  'essaie tous les stylos du magasin en écrivant ton numéro de téléphone',
+  'ne mange les bonbons que par ordre alphabétique de parfum',
+  'met son réveil vingt minutes plus tôt pour te raconter sa nuit'
 ]);
 
 function sample(items){

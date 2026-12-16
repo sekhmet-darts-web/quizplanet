@@ -65,7 +65,27 @@ export const questions=Object.freeze([
   'Qui de nous tiendrait la porte du bar à quelqu’un encore de l’autre côté de la place ?',
   'Qui de nous ferait une haie d’honneur à la première pizza de la soirée ?',
   'Qui de nous achèterait un canard de bain pour tester la marée dans le port ?',
-  'Qui de nous aurait déjà prévu le signe de ralliement du groupe en cas de brouillard en terrasse ?'
+  'Qui de nous aurait déjà prévu le signe de ralliement du groupe en cas de brouillard en terrasse ?',
+  'Qui de nous rembobinerait une cassette avec un stylo en moins de temps qu’il ne faut pour servir un demi ?',
+  'Qui de nous crierait « bingo » en voyant le numéro de sa commande sur le ticket ?',
+  'Qui de nous comparerait le prix de la planche en francs avant de se resservir en saucisson ?',
+  'Qui de nous aurait encore un compte à régler avec le niveau sur la glace sur sa vieille console ?',
+  'Qui de nous ferait passer un mot plié en quatre au bout du comptoir comme en sixième ?',
+  'Qui de nous tenterait de zoomer avec deux doigts sur la carte en papier des cocktails ?',
+  'Qui de nous réclamerait la vidéo au ralenti pour départager deux joueurs de chifoumi ?',
+  'Qui de nous se ferait un collier avec les bonbons du bol avant de les manger un par un ?',
+  'Qui de nous se tromperait de refrain au karaoké et accuserait le prompteur d’avoir changé les paroles ?',
+  'Qui de nous garderait une pièce dans la poche au cas où une borne d’arcade ferait son retour ?',
+  'Qui de nous saurait encore plier une cocotte en papier pour prédire qui va payer la tournée ?',
+  'Qui de nous arriverait avec un appareil jetable et ferait développer les photos trois ans plus tard ?',
+  'Qui de nous sortirait sa plus belle voix de radio pour annoncer que les toilettes sont libres ?',
+  'Qui de nous refuserait de jeter un vieux téléphone à cause de son record au jeu du serpent ?',
+  'Qui de nous monterait une pyramide de gobelets avant de réaliser que son verre est tout en bas ?',
+  'Qui de nous signerait le plâtre d’un inconnu et repartirait avec une invitation à son anniversaire ?',
+  'Qui de nous mettrait son blouson sur un tabouret pour réserver une place à son sac ?',
+  'Qui de nous finirait la grille de mots croisés oubliée par le client précédent ?',
+  'Qui de nous reconnaîtrait son cartable de primaire à la seule odeur de la colle aux amandes ?',
+  'Qui de nous inventerait une météo de terrasse avec un risque de cacahuètes sous les rafales ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
