@@ -168,3 +168,41 @@ test('meilleures répliques par manche, ex æquo et dernière manche annulée',(
   assert.deepEqual(game.phone(group[1].uid).bestLines,expected);
   assert.doesNotMatch(JSON.stringify(game.display().bestLines),/private-|"(?:hand|own|votes|uid)":/);
 });
+
+test('carnet privé des répliques jouées, y compris à zéro voix, hors manches annulées',()=>{
+  let t=0;
+  const group=players.slice(0,4);
+  const game=aCote(group,{clock:()=>t});
+  const expected=group.map(()=>[]);
+  for(let round=1;round<=5;round++){
+    const authors=round===2?group.slice(0,3):group;
+    for(const {uid} of authors){
+      const {hand,situation,myLines}=game.phone(uid);
+      assert.equal(myLines,undefined);
+      if(round!==3){
+        const i=group.findIndex(p=>p.uid===uid);
+        expected[i].push({round,line:situation.replace('___',hand[0]),points:[3,1,0,0][i]});
+      }
+      game.act(uid,{type:'choix',round,index:0});
+    }
+    if(round===2){t+=30000;game.tick();}
+    const targets=authors.map(({uid})=>game.phone(uid).own);
+    for(const [i,{uid}] of group.entries()){
+      game.act(uid,{type:'vote',round,index:targets[i===0?1:0]});
+      if(round===3)break;
+    }
+    if(round===3){t+=30000;game.tick();}
+    assert.equal(game.display().myLines,undefined);
+    if(round<5){
+      assert.equal(game.phone(group[0].uid).myLines,undefined);
+      game.act(group[0].uid,{type:'suite',round});
+    }
+  }
+  for(const [i,{uid}] of group.entries()){
+    const {myLines,scores}=game.phone(uid);
+    assert.deepEqual(myLines,expected[i]);
+    assert.equal(myLines.reduce((sum,row)=>sum+row.points,0),scores[i]);
+    myLines[0].line='modification locale';
+    assert.deepEqual(game.phone(uid).myLines,expected[i]);
+  }
+});
