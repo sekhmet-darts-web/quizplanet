@@ -226,3 +226,9 @@ Le test de banque signale les groupes de questions qui partagent les mêmes choi
 Les identifiants 875 à 884 ajoutent cinq questions de sport et cinq de culture générale, dont les fléchettes, les jouets et les jeux vidéo. Les dix réponses ont été contrôlées auprès des organismes cités dans les fiches, dont la FIDE et Animal Crossing via leurs extraits indexés. Les questions déjà présentes sur le Tour, le rugby, LEGO et Zelda abordent d’autres faits.
 
 Le plan initial laisse 214 places avant ce lot et 204 après. Les 875 entrées antérieures restent inchangées. Sur 885 entrées, 796 sont actives (398 faciles, 239 intermédiaires, 159 difficiles) et 89 archivées. On compte 416 vérifiées et 380 en attente.
+
+## 16 décembre 2026 — nature et histoire
+
+Les identifiants 885 à 894 couvrent six sujets de nature et quatre d’histoire. La question sur la tour Eiffel vise l’événement qui a motivé sa construction, sans redemander sa ville ni sa date d’inauguration. Les dix fiches citent les sources consultées, notamment le zoo de San Diego, la NOAA, l’American Chemical Society, Chambord, Versailles et la Ville de Paris. Certains contrôles utilisent les extraits indexés.
+
+Les 885 premières entrées et difficultés sont conservées. Le plan passe de 204 à 194 places. Sur 895 questions, 806 sont actives (403 faciles, 242 intermédiaires, 161 difficiles), dont 426 vérifiées et 380 en attente. Les 89 archives restent inchangées.
