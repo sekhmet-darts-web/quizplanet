@@ -53,7 +53,28 @@ export const inspirations=Object.freeze([
   'La fois où ta sonnerie de portable a déclenché une chorégraphie.',
   'Une légende de quartier dont tu es à l’origine.',
   'Le plat que tu as commandé pendant des années sans savoir ce qu’il contenait.',
-  'Le dimanche où tu as vu ton vélo à vendre à la brocante.'
+  'Le dimanche où tu as vu ton vélo à vendre à la brocante.',
+
+  'Le soir où tu as payé l’addition avec une tirelire pleine de centimes.',
+  'Le morceau que tu as passé onze fois de suite au juke-box sans le vouloir.',
+  'Une phrase de ton père qui a fini sur le panneau des suggestions du bar.',
+  'Le jour où tu as gagné un concours de grimaces sans t’être inscrit.',
+  'Ton premier rendez-vous raconté en direct à la radio locale.',
+  'La raison pour laquelle tu as demandé un reçu pour une seule cacahuète.',
+  'Une partie de cache-cache qui s’est terminée après la fermeture du magasin.',
+  'Le jour où un perroquet a trahi ta présence.',
+  'La soirée où tu as tenu le score au billard avec des frites.',
+  'Le détour que tu as fait pour éviter de croiser ton moniteur d’auto-école.',
+  'La fois où tu as dû convaincre le vigile que c’était bien toi sur la pochette du CD.',
+  'Le code secret de ton club de vacances que tu utilises encore.',
+  'Le mot d’amour que tu as découvert dans un livre de bibliothèque.',
+  'La fois où tu as donné un cours de sport en attendant le vrai prof.',
+  'Une nuit sur un matelas gonflable qui a soudé tout le quartier.',
+  'Le jour où une fête surprise a eu lieu chez toi avec une semaine d’avance.',
+  'La fois où tu as servi de traducteur entre deux personnes qui parlaient français.',
+  'Le lot du loto que tu n’as jamais réussi à faire entrer dans ta voiture.',
+  'Ce que tu as promis au marchand de glaces pour qu’il renomme un parfum.',
+  'Le malentendu qui t’a valu une place sur un char de carnaval.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.

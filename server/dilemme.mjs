@@ -66,7 +66,27 @@ export const dilemmes=Object.freeze([
   ['Rater le but décisif en allant chercher les boissons','Voir le but en différé après avoir entendu tout le bar hurler'],
   ['Revoir ton film culte sans en connaître la fin','Réentendre ton album préféré pour la première fois'],
   ['Rester coincé dans la file du buffet derrière une équipe de rugby','Passer en premier avec une soucoupe en guise d’assiette'],
-  ['Ouvrir un bar de plage avec tes cousins','Reprendre un refuge de montagne avec tes amis']
+  ['Ouvrir un bar de plage avec tes cousins','Reprendre un refuge de montagne avec tes amis'],
+  ['Avoir la dernière part de pizza sous le regard de sept amis','La laisser à celui qui vient de dire « j’ai plus faim »'],
+  ['Gagner un concours de sosies sans savoir de qui','Finir deuxième à un concours de sosies de toi-même'],
+  ['Porter le plateau quand tout le bar fait la ola','Traverser la piste avec un gâteau à trente bougies'],
+  ['Jouer au poker avec des sourcils qui trahissent ton jeu','Bluffer face à la personne qui t’a appris à mentir'],
+  ['N’avoir que des glaçons en forme de dentier','Boire dans une tasse qui porte le prénom de ton ex'],
+  ['Faire un karaoké avec les paroles en rébus','Chanter en duo avec ton propre écho qui prend les aigus'],
+  ['Avoir un dessous de verre qui traduit les regards','Avoir une serviette qui résume les potins en trois mots'],
+  ['Repartir avec le vélo minuscule de la tombola','Gagner le jambon de six kilos le jour où ton frigo lâche'],
+  ['Décrocher un rendez-vous grâce à ton meilleur jeu de mots','Séduire avec un tour de magie que tu ne sauras jamais refaire'],
+  ['Recevoir les confidences de tous les habitués','Savoir ce qui se raconte à ta table quand tu vas aux toilettes'],
+  ['Attendre tes amis qui disent « on se gare » depuis une heure','Dire au revoir à douze personnes puis rester encore une heure'],
+  ['Passer une soirée dans un clip des années 80','Passer un week-end dans une sitcom des années 90'],
+  ['Récupérer ta place en terrasse après chaque absence','Obtenir une prise libre dès que ton téléphone s’éteint'],
+  ['Réaliser la pyramide de gobelets du siècle','Être celui qui la fait tomber dans un éternuement légendaire'],
+  ['Être arbitre d’un débat sur la chocolatine à Rochefort','Défendre le beurre doux devant une tablée de Bretons'],
+  ['Échanger ton rire avec celui de ton voisin de table','Échanger ton pas de danse avec celui du patron'],
+  ['Faire une entrée de star dans le mauvais bar','Faire un signe à ton reflet en croyant reconnaître un pote'],
+  ['Retrouver le titre qui te trotte dans la tête depuis dix ans','Pouvoir retirer une chanson de la tête de toute la table'],
+  ['Gagner un tournoi avec le nom d’équipe de tes adversaires','Perdre en finale avec des maillots déjà brodés « champions »'],
+  ['Pouvoir mettre la soirée en pause pour faire une sieste','Pouvoir rejouer les dix secondes qui ont fait rire tout le bar']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
