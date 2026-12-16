@@ -46,7 +46,27 @@ export const dilemmes=Object.freeze([
   ['Voir ton addition imprimée sur un rouleau de papier peint','Recevoir ta monnaie uniquement en pièces de deux centimes'],
   ['Faire la queue aux toilettes avec un accordéoniste','Attendre ton taxi avec un mime qui imite le compteur'],
   ['Parler avec la voix du GPS','Rire avec le bruit de la machine à glaçons'],
-  ['Faire un discours à chaque tournée','Faire une révérence à chaque passage du serveur']
+  ['Faire un discours à chaque tournée','Faire une révérence à chaque passage du serveur'],
+  ['Revivre ta première boum avec tes amis actuels','Faire découvrir ton bar préféré à ta bande de lycée'],
+  ['Récupérer toutes tes pellicules jamais développées','Retrouver toutes les compilations que tu gravais sur CD'],
+  ['Gagner un an de concerts au premier rang','Passer une soirée en coulisses avec ton groupe préféré'],
+  ['Donner ton nom à un cocktail imbuvable','Voir ton portrait sur la porte des toilettes'],
+  ['Perdre le dernier épisode enregistré sur ta VHS','Effacer ta sauvegarde juste avant le boss final'],
+  ['Choisir tous les morceaux du juke-box sans pouvoir danser','Danser toute la nuit sur la playlist de tes parents'],
+  ['Arbitrer une partie de pétanque sans mètre','Tenir les comptes d’une partie de tarot sans crayon'],
+  ['Faire découvrir Internet à tes grands-parents en 1998','Expliquer le Minitel à des ados d’aujourd’hui'],
+  ['Inventer la recette de la sauce secrète du bar','Décider du nom de chaque pizza de la carte'],
+  ['Te retrouver seul dans le train de la chenille','Faire un tour de grande roue avec ton dentiste'],
+  ['Garder les manteaux de tout le monde sur tes genoux','Surveiller les sacs de toute la bande sur la piste'],
+  ['Vivre un mois avec un téléphone à touches','Garder ton smartphone un mois sans jamais dépasser 5 % de batterie'],
+  ['Voir ton premier bulletin scolaire sur grand écran','Faire écouter ta première maquette de rap à tes collègues'],
+  ['Déguster un plateau de fromages dans le noir','Goûter six sodas mystères à température ambiante'],
+  ['Avoir un flipper dans ta cuisine','Installer une piste de bowling dans ton couloir'],
+  ['Faire la première partie d’un humoriste sans texte','Remplacer le chanteur du groupe sans répétition'],
+  ['Rater le but décisif en allant chercher les boissons','Voir le but en différé après avoir entendu tout le bar hurler'],
+  ['Revoir ton film culte sans en connaître la fin','Réentendre ton album préféré pour la première fois'],
+  ['Rester coincé dans la file du buffet derrière une équipe de rugby','Passer en premier avec une soucoupe en guise d’assiette'],
+  ['Ouvrir un bar de plage avec tes cousins','Reprendre un refuge de montagne avec tes amis']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
