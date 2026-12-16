@@ -147,3 +147,23 @@ test('Les questions de gastronomie et culture conservent leurs réponses de réf
     assert.equal(options[correct],answer);
   }
 });
+
+test('Repérer les mêmes choix et la même réponse malgré un ordre différent', t => {
+  function signature([,options,correct]){
+    return JSON.stringify([normalize(options[correct]),options.map(normalize).sort()]);
+  }
+  const first=['Exemple',['A','B','C','D'],0];
+  const reordered=['Autre formulation',['D','A','B','C'],1];
+  assert.equal(signature(first),signature(reordered));
+  assert.notEqual(signature(first),signature(['Exemple',first[1],1]));
+  const groups=new Map();
+  for(const id of activeIds){
+    const key=signature(bank[id]);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(id);
+  }
+  // An identical set is a review signal only. Different facts can share choices.
+  for(const ids of groups.values()){
+    if(ids.length>1)t.diagnostic('Même corrigé et mêmes choix · ID '+ids.join(', '));
+  }
+});
