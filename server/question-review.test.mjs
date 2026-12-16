@@ -45,3 +45,19 @@ test('Une vérification prend effet à minuit à Paris, en hiver comme en été'
     stub.mock.restore();
   }
 });
+
+test('Audit 6 — les trois corrections préservent les bonnes réponses et leurs sources',()=>{
+  for(const [id,answer,host] of [
+    [437,'Baromètre','weather.metoffice.gov.uk'],
+    [537,'Namibie','whc.unesco.org'],
+    [559,'Diego Vélasquez','boletin.museodelprado.es']
+  ]){
+    const [,options,index]=questions[id];
+    assert.equal(options[index],answer);
+    assert.ok(validReview(reviewFor(id)));
+    assert.equal(new URL(reviewFor(id).source).hostname,host);
+  }
+  assert.ok(!questions[437][1].includes('Altimètre'));
+  assert.doesNotMatch(questions[537][0],/namib/i);
+  assert.match(questions[559][0],/1656/);
+});

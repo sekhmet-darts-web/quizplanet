@@ -182,3 +182,15 @@ Les fiches 30, 34 et 35 documentent le barème du rugby à XV, le maillot jaune 
 Dix questions originales actives et vérifiées, identifiants 825 à 834, dont cinq faciles, trois intermédiaires et deux difficiles. Les fiches de js/question-review.js donnent la date, une explication et la source (Official Charts, Nintendo, Pixar ou PlayStation). Les dates de vérification suivent désormais le jour civil à Paris.
 
 Le plan de répartition comptait 264 places avant ce lot. Il en reste 254. Les 835 entrées comprennent 89 archives et 746 actives (373 faciles, 224 intermédiaires et 149 difficiles). Parmi les actives, 363 sont vérifiées et 383 restent en attente. Aucun des 825 identifiants précédents n’a changé.
+
+## 16 décembre 2026 — audit transversal de 100 fiches en attente, lot 6
+
+Sur la base a9acfed, les 100 derniers identifiants actifs en attente (417 à 588 inclus) couvrent les dix catégories, avec 34 faciles, 41 intermédiaires et 25 difficiles. Ce second passage sur des questions des lots 4 et 5 prend en compte les ajouts récents. Il ne vaut pas 100 vérifications.
+
+Comparaison des choix et corrigés avec les 746 actives par réponses normalisées, mots communs et inversions. Les 545 et 725 distinguent le peintre et son inspiration. Les 471 et 803 visent deux villes olympiques et deux époques distinctes. Aucun retrait.
+
+- 437. Le pluviomètre remplace l’altimètre parmi les propositions pour éviter une seconde réponse défendable. La question précise l’unité et la station météo.
+- 537. Le brouillard et la côte atlantique remplacent l’indice « Namib » qui suggérait directement le nom du pays.
+- 559. La date et le musée distinguent le tableau des [variations de Picasso en 1957](https://museupicassobcn.cat/es/coleccion/obra-de-arte/las-meninas-1).
+
+Les trois fiches de js/question-review.js s’appuient sur le Met Office et les extraits indexés de l’UNESCO et du bulletin du Prado. Les réponses correctes, identifiants et niveaux sont conservés. Bilan de 746 actives, dont 366 vérifiées et 380 en attente, et 89 archives. Les 97 autres fiches du lot restent en attente.
