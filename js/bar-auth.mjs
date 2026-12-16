@@ -44,6 +44,31 @@ export async function play(start){
   }
 }
 
+// No room lookup from the menu. A saved code is neither a membership
+// guarantee nor an invitation, and never belongs in the link itself.
+export function recentTables(root,read){
+  const panel=root.querySelector('#recent');
+  const links=panel.querySelector('.links');
+  panel.hidden=true;
+  links.replaceChildren();
+  if(!read)return;
+  try{
+    for(const card of root.querySelectorAll('.game[data-game]')){
+      const kind=card.dataset.game;
+      const key=kind==='comptoir'?'qp-comptoir':'qp-ambiance-'+kind;
+      if(!/^[0-9]{6}$/.test(read(key)))continue;
+      const link=root.createElement('a');
+      link.href=card.querySelector('.about a').getAttribute('href');
+      link.textContent=card.querySelector('summary b').textContent;
+      links.append(link);
+    }
+    panel.hidden=!links.childElementCount;
+  }catch{
+    // Storage may be disabled. Keep the ordinary menu usable.
+    links.replaceChildren();
+  }
+}
+
 export async function menu(){
   const status=document.querySelector('#status'),form=document.querySelector('form');
   const exit=document.querySelector('#exit');
@@ -53,10 +78,13 @@ export async function menu(){
       const user=auth.currentUser;
       status.textContent=!user?'Choisis un jeu pour entrer comme invité.':
         user.isAnonymous?'Session invité sur ce téléphone.':'Compte connecté. Les droits sont vérifiés à la création de la table.';
+      recentTables(document,user?key=>sessionStorage.getItem(key):null);
       exit.hidden=!user;
       form.parentElement.hidden=!!user&&!user.isAnonymous;
     };
     update();
+    window.addEventListener('pagehide',()=>recentTables(document,null));
+    window.addEventListener('pageshow',event=>{if(event.persisted)update();});
     exit.onclick=async()=>{
       try{await sdk.signOut(auth);resetRooms();update();}
       catch{status.textContent='Déconnexion impossible. Réessaie.';}

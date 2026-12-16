@@ -46,3 +46,9 @@ button.alt,button.card{color:var(--jade);background:var(--panel);border:1px soli
 button.card.open,button[aria-pressed=true]{color:#07151e;background:var(--jade);box-shadow:none}
 progress{accent-color:var(--jade)}
 @media(max-width:370px){.game summary{padding:14px 10px;gap:9px;grid-template-columns:34px 1fr 18px}.game summary svg{width:34px;padding:1px}.game b{font-size:1rem}}
+
+#recent{margin-top:20px;padding:14px;border:1px solid var(--jade);border-radius:16px;background:var(--panel)}
+#recent h2{margin:0 0 8px;font-size:1.04rem;color:var(--jade)}
+#recent a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:6px 0;border-radius:10px;background:var(--bg);color:var(--gold);font-weight:700;text-decoration:none}
+#recent a::after{content:'→';font-size:1.3rem}
+#recent small{display:block;line-height:1.4;margin-top:8px}

@@ -176,3 +176,9 @@ Le Grand Bluff accorde provisoirement deux minutes au narrateur et 45 secondes a
 Les six jeux d’ambiance permettent désormais de quitter ou de fermer le salon avant le lancement. Au Comptoir, seul l’hôte peut confirmer la fermeture. Le code et le QR cessent de donner accès à la table. Les membres voient la fermeture au prochain rafraîchissement jusqu’à l’expiration initiale du salon. Le délai entre deux créations reste de 30 secondes. Une fois la partie lancée, ces actions sont indisponibles.
 
 Complètement à côté propose 65 situations et 160 répliques, Le Grand Bluff propose 50 inspirations privées. Les 63 ajouts du lot aa92c18 sont exclus du compteur du quiz.
+
+### 16 décembre 2026 — Retrouver ma table
+
+Le menu propose un raccourci par jeu d’ambiance mémorisé dans l’onglet connecté. Chaque lien ouvre le jeu sans inscrire le code dans l’adresse. Le serveur vérifie alors les droits et la validité de la table. Le menu ne sonde aucune salle. Une table expirée peut donc rester proposée jusqu’au retour à l’accueil du jeu après un refus. La déconnexion retire les raccourcis.
+
+Le lot b08f996 porte Qui de nous ? à 65 questions, Le Dilemme à 65 duels et Red Flag à 50 qualités et 50 travers. Les 2 500 associations possibles de Red Flag ne sont pas des questions ajoutées au quiz.
