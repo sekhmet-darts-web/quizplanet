@@ -41,6 +41,8 @@ test('HTTP distant, identité serveur, carte privée, vote et reconnexion',async
   for(const name of users.slice(1))await post(name,{type:'join',code,name});
   await post('b',{type:'start',code,uid:'owner'},403);
   await post('owner',{type:'start',code});
+  await post('owner',{type:'cancel',code},403);
+  await post('b',{type:'leave',code},403);
   const poll={type:'liveState',code};
   await post('stranger',poll,403);
   const views=await Promise.all(users.map(uid=>post(uid,poll)));
@@ -113,4 +115,21 @@ test('pas de QR sans origine HTTPS de confiance ni après expiration',async t=>{
     if(origin)advance(900000);
     await post('owner',{type:'invite',code},403);
   }
+});
+
+test('Comptoir distant, départ volontaire et fermeture définitive du lien',async t=>{
+  const {post}=await fixture(t,[],'https://quiz.example');
+  const {code}=await post('owner',{type:'create',name:'Alice'},201);
+  const join={type:'join',code,name:'Bob'};
+  await post('b',join);
+  await post('b',{code,type:'cancel',uid:'owner'},403);
+  await post('owner',{code,type:'leave'},403);
+  await post('c',{code,type:'leave'},403);
+  assert.deepEqual(await post('b',{code,type:'leave'}),{phase:'left'});
+  assert.deepEqual((await post('c',join)).names,['Alice','Bob']);
+  assert.deepEqual(await post('owner',{code,type:'cancel'}),{phase:'closed'});
+  assert.deepEqual(await post('c',{code,type:'liveState'}),{phase:'closed'});
+  await post('b',{code,type:'liveState'},403);
+  for(const type of ['invite','start','cancel','join'])await post('owner',{...join,type},403);
+  await post('d',join,403);
 });

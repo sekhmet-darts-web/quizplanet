@@ -51,7 +51,7 @@ export function comptoirHttp({adminAuth,wifiIPs=[],publicOrigin,...config}){
     let body;
     try{body=await payload(req);}catch{return send(400);}
     const {type,code,name,seconds,tipsy,roundNumber,turn,ballot,target}=body;
-    if(!['create','join','start','liveState','clue','vote','invite'].includes(type))return send(400);
+    if(!['create','join','start','liveState','clue','vote','invite','leave','cancel'].includes(type))return send(400);
     if(type!=='create' && (typeof code!=='string'||!/^\d{6}$/.test(code)))return send(400);
     if(type==='join'&&!attempts.allow(uid))return send(429);
     try{

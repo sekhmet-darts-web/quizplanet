@@ -170,3 +170,9 @@ Le Grand Bluff accorde provisoirement deux minutes au narrateur et 45 secondes a
 - Dans Complètement à côté, Le Grand Bluff, Qui de nous ?, Le Dilemme et Red Flag, un invité peut quitter le salon avant le lancement et libérer son pseudo. L’hôte peut fermer la table après confirmation et en recréer une dans les limites existantes. L’ancien code et son QR ne permettent plus de rejoindre la table. Les membres voient la fermeture au prochain rafraîchissement avant expiration.
 - Qui de nous ? et Le Dilemme affichent le récapitulatif collectif des cinq manches en fin de partie, sans associer un vote à son auteur.
 - Contrôles locaux par API HTTP et téléphones simulés. Le test TV physique reste reporté.
+
+### 16 décembre 2026 — Invitations du Comptoir et nouvelles cartes
+
+Les six jeux d’ambiance permettent désormais de quitter ou de fermer le salon avant le lancement. Au Comptoir, seul l’hôte peut confirmer la fermeture. Le code et le QR cessent de donner accès à la table. Les membres voient la fermeture au prochain rafraîchissement jusqu’à l’expiration initiale du salon. Le délai entre deux créations reste de 30 secondes. Une fois la partie lancée, ces actions sont indisponibles.
+
+Complètement à côté propose 65 situations et 160 répliques, Le Grand Bluff propose 50 inspirations privées. Les 63 ajouts du lot aa92c18 sont exclus du compteur du quiz.
