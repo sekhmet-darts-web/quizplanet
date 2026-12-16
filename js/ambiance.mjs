@@ -154,7 +154,7 @@ export function roomKey(game){
   return Object.hasOwn(games,game)?'qp-ambiance-'+game:'qp-ambiance';
 }
 
-export function mount(getToken,renderNew){
+export function mount(getToken,renderNew,copyControl){
   const area=document.querySelector('#play'),title=document.querySelector('#title');
   const notice=document.querySelector('#notice'),room=document.querySelector('#room');
   let requested=new URLSearchParams(location.search).get('game');
@@ -243,6 +243,7 @@ export function mount(getToken,renderNew){
     link.readOnly=true;
     link.value=invitation.url;
     link.onclick=()=>link.select();
+    copyControl?.(add,box,link);
     add('p','Partage ce lien uniquement avec tes invités.',box);
   }
   function countdown(){

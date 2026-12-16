@@ -182,3 +182,9 @@ Complètement à côté propose 65 situations et 160 répliques, Le Grand Bluff 
 Le menu propose un raccourci par jeu d’ambiance mémorisé dans l’onglet connecté. Chaque lien ouvre le jeu sans inscrire le code dans l’adresse. Le serveur vérifie alors les droits et la validité de la table. Le menu ne sonde aucune salle. Une table expirée peut donc rester proposée jusqu’au retour à l’accueil du jeu après un refus. La déconnexion retire les raccourcis.
 
 Le lot b08f996 porte Qui de nous ? à 65 questions, Le Dilemme à 65 duels et Red Flag à 50 qualités et 50 travers. Les 2 500 associations possibles de Red Flag ne sont pas des questions ajoutées au quiz.
+
+### 16 décembre 2026 — Récits, répliques et invitations
+
+Dans Le Grand Bluff, le narrateur peut feuilleter trois idées privées sans perdre le texte en cours. Les idées restent identiques après reconnexion, le brouillon reste seulement dans le champ de saisie. Dans Complètement à côté, chaque joueur peut déplier ses répliques en fin de partie, y compris celles sans voix. Les manches annulées sont exclues. Ces deux éléments sont absents de la vue commune (15943f1).
+
+Pour les six jeux d’ambiance, le propriétaire peut ouvrir son QR privé puis toucher « Copier le lien ». Si le navigateur refuse l’écriture dans le presse-papiers, le champ est sélectionné pour copie manuelle. Le lien est transférable. Masquer le QR ne révoque pas une invitation déjà copiée. Pour invalider le lien avant de jouer, fermer la table.

@@ -155,3 +155,42 @@ test('Le menu reste accessible sans origine ou si son adresse dépasse la capaci
   assert.equal((await long('/bar/'+id+'/qr')).status,422);
   assert.equal((await long('/bar/'+id)).status,200);
 });
+
+import {copyControl} from '../js/bar-auth.mjs';
+
+test('Invitation des six jeux, copie volontaire et sélection manuelle en cas de refus',async t=>{
+  const get=await fixture(t,web);
+  for(const path of ['/ambiance.html','/comptoir.html']){
+    const html=await (await get(path)).text();
+    assert.match(html,/import \{play,copyControl\}/);
+    assert.match(html,/mount\(token,(renderNew,)?copyControl\)/);
+  }
+  const writes=[],nodes=[];
+  const field={value:'https://quiz.example/ambiance.html#123456',focus(){this.focused=true;},select(){this.selected=true;}};
+  function add(tag,textContent){
+    const node={tag,textContent,isConnected:true,setAttribute(key,val){this[key]=val;}};
+    nodes.push(node);
+    return node;
+  }
+  const doc={hidden:false};
+  const clipboard={async writeText(value){writes.push(value);}};
+  copyControl(add,{},field,{document:doc,navigator:{clipboard}});
+  const [copy,status]=nodes;
+  assert.equal(status.role,'status');
+  assert.equal(writes.length,0);
+  await copy.onclick();
+  assert.deepEqual(writes,[field.value]);
+  assert.match(status.textContent,/Lien copié/);
+  doc.hidden=true;
+  await copy.onclick();
+  doc.hidden=false;
+  copy.isConnected=false;
+  await copy.onclick();
+  assert.equal(writes.length,1);
+  copy.isConnected=true;
+  clipboard.writeText=async()=>{throw Error('refus');};
+  await copy.onclick();
+  assert.ok(field.selected&&field.focused);
+  assert.match(status.textContent,/sélectionné/);
+  assert.equal(copy.disabled,false);
+});
