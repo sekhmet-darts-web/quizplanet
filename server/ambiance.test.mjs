@@ -165,3 +165,16 @@ test('Échanger désélectionne la carte, même lors d’un double appui',()=>{
   s.find('Jouer cette phrase').click();
   assert.deepEqual(s.commands,[{type:'exchange',round:2,index:1}]);
 });
+
+test('Seul l’hôte voit la commande pour fermer et rouvrir les inscriptions',()=>{
+  const v={phase:'lobby',names:['A','B','C'],host:true};
+  const open=screen(v);
+  open.find('Verrouiller les inscriptions').click();
+  assert.deepEqual(open.commands,[{type:'lock'}]);
+  const locked=screen({...v,locked:true});
+  locked.find('Rouvrir les inscriptions').click();
+  assert.deepEqual(locked.commands,[{type:'unlock'}]);
+  const guest=screen({...v,locked:true,host:false});
+  assert.ok(!guest.find('Rouvrir les inscriptions'));
+  assert.ok(guest.nodes.some(n=>n.text.startsWith('Inscriptions fermées')));
+});

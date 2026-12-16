@@ -29,9 +29,12 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     },true);
     if(rules[v.kind])add('p',rules[v.kind]);
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
+    if(v.locked)add('p','Inscriptions fermées. Seuls les joueurs déjà à table peuvent revenir.');
     if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;
     else add('p','L’hôte lance la partie dès que tout le monde est là.');
     if(v.host){
+      button(v.locked?'Rouvrir les inscriptions':'Verrouiller les inscriptions',
+        ()=>send({type:v.locked?'unlock':'lock'}),true);
       button('Annuler la table',()=>{
         if(window.confirm('Fermer la table pour tout le groupe ? Le code et le QR ne fonctionneront plus.'))
           return send({type:'cancel'});
@@ -285,13 +288,13 @@ export function mount(getToken,renderNew,copyControl){
     clear();
     title.textContent=games[v.kind];
     room.textContent='TABLE '+code;
-    const eligible=v.phase==='lobby'&&v.canInvite&&v.host&&v.remote;
+    const eligible=v.phase==='lobby'&&!v.locked&&v.canInvite&&v.host&&v.remote;
     if(!eligible)invitation=null;
     if(v.phase==='lobby')add('strong',code);
     else add('small','Manche '+v.round+' / '+(v.kind==='grand-bluff'?v.names.length:5));
     deadline=v.deadline??v.expiresAt;
     if(deadline!=null){
-      if(v.phase==='lobby')add('small','Invitation valable encore');
+      if(v.phase==='lobby')add('small',v.locked?'Fermeture du salon dans':'Invitation valable encore');
       clock=add('time','');
       countdown();
     }

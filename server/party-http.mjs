@@ -15,7 +15,7 @@ export function partyHttp({adminAuth,wifiIPs=[],access,publicOrigin,clock=Date.n
     if(Buffer.byteLength(inviteBase+'123456')>78)throw Error('Invitation trop longue');
   }
   function canInvite(state){
-    return Boolean(inviteBase&&state.phase==='lobby'&&state.host&&state.remote);
+    return Boolean(inviteBase&&!state.locked&&state.phase==='lobby'&&state.host&&state.remote);
   }
   const authenticate=createAuthenticator(adminAuth);
   const api=partyRooms({access,clock});
@@ -46,7 +46,7 @@ export function partyHttp({adminAuth,wifiIPs=[],access,publicOrigin,clock=Date.n
       body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
     }catch{return send(400);}
     const {type,kind,code,name,round,index,story,trueStory,guess}=body??{};
-    if(!['create','join','cancel','leave','rename','start','liveState','invite','exchange','choix','vote','story','suite'].includes(type))return send(400);
+    if(!['create','join','cancel','leave','rename','lock','unlock','start','liveState','invite','exchange','choix','vote','story','suite'].includes(type))return send(400);
     if(type!=='create'&&(typeof code!=='string'||!/^\d{6}$/.test(code)))return send(400);
     try{
       const session=venueSession({venueId:access.venueId,sessionId:uid,wifiIPs,ttlMs:1000,clock});

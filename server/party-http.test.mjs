@@ -281,3 +281,31 @@ test('Une seule carte échangée en privé, sans soumettre le choix ni prolonger
   await post('B',exchange,403);
   assert.ok((await post('B',{...exchange,type:'choix'})).sent);
 });
+
+for(const kind of ['grand-bluff','a-cote','red-flag','dilemme','qui-de-nous']){
+  test('Inscriptions verrouillées par l’hôte, reprise et réouverture · '+kind,async t=>{
+    const post=await fixture(t,['127.0.0.1'],'https://example.org');
+    const {code}=await post('a',{type:'create',kind,name:'A'},201);
+    const other=await post('x',{type:'create',kind,name:'X'},201);
+    const join={type:'join',code,name:'B'};
+    await post('b',join);
+    await post('b',{code,type:'lock',uid:'a'},403);
+    const locked=await post('a',{code,type:'lock'});
+    assert.equal(locked.locked,true);
+    assert.equal(locked.canInvite,undefined);
+    await post('a',{code,type:'invite'},403);
+    await post('c',{...join,name:'C',locked:false},403);
+    await post('b',{code,type:'unlock'},403);
+    assert.deepEqual((await post('b',join)).names,['A','B']);
+    assert.equal((await post('b',{code,type:'liveState'})).locked,true);
+    await post('c',{...join,code:other.code,name:'C'});
+    await post('b',{code,type:'leave'});
+    await post('b',join,403);
+    assert.equal((await post('a',{code,type:'unlock'})).canInvite,true);
+    await post('b',join);
+    await post('c',{...join,name:'C'});
+    await post('a',{code,type:'lock'});
+    await post('a',{code,type:'start'});
+    await post('a',{code,type:'unlock'},403);
+  });
+}
