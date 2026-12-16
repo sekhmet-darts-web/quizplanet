@@ -18,6 +18,15 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
   if(phase==='lobby'){
     add('h2',v.names.length+' / 10 à table');
     add('p',v.names.join(' · '));
+    if(v.myName)button('Modifier mon pseudo',()=>{
+      const name=window.prompt('Ton pseudo · 30 caractères maximum',v.myName)?.trim().normalize('NFC');
+      if(!name||name===v.myName)return;
+      if(name.length>30||v.names.some(n=>n!==v.myName&&n.toLowerCase()===name.toLowerCase())){
+        window.alert('Choisis un pseudo disponible de 30 caractères maximum.');
+        return;
+      }
+      return send({type:'rename',name});
+    },true);
     if(rules[v.kind])add('p',rules[v.kind]);
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
     if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;

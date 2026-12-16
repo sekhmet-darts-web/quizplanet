@@ -194,3 +194,39 @@ test('Invitation des six jeux, copie volontaire et sélection manuelle en cas de
   assert.match(status.textContent,/sélectionné/);
   assert.equal(copy.disabled,false);
 });
+
+for(const kind of ['comptoir','a-cote','grand-bluff','qui-de-nous','dilemme','red-flag']){
+  test('Le pseudo appartient au membre et reste fixe dès le lancement · '+kind,async t=>{
+    const get=await fixture(t,web);
+    const path=kind==='comptoir'?'/api/comptoir':'/api/party';
+    async function post(uid,body,status=200){
+      const response=await get(path,{method:'POST',headers:{authorization:'Bearer '+uid,
+        'content-type':'application/json'},body:JSON.stringify(body)});
+      assert.equal(response.status,status);
+      const data=await response.json();
+      if(status===403)assert.deepEqual(data,{});
+      return data;
+    }
+    const {state,code}=await post('owner',{type:'create',kind,name:'Élo'},201);
+    for(const name of ['B','C','D'])await post(name,{type:'join',code,name});
+    const rename={type:'rename',name:' Bob ',code,uid:'owner',host:true};
+    await post('outsider',rename,403);
+    for(const name of ['  ','e\u0301LO','x'.repeat(31),null])
+      await post('B',{...rename,name},403);
+    const changed=await post('B',rename);
+    assert.equal(changed.myName,'Bob');
+    assert.equal(changed.host,false);
+    assert.equal(changed.expiresAt,state.expiresAt);
+    assert.deepEqual(changed.names,['Élo','Bob','C','D']);
+    const host=await post('owner',{...rename,name:'Élodie'});
+    assert.equal(host.host,true);
+    assert.equal(host.myName,'Élodie');
+    assert.deepEqual(host.names,['Élodie','Bob','C','D']);
+    await post('owner',{type:'start',code});
+    await post('B',{...rename,name:'Robert'},403);
+    const playing=await post('B',{type:'liveState',code});
+    if(kind==='red-flag')assert.equal(playing.names,undefined);
+    else assert.ok(playing.names.includes('Bob'));
+    assert.equal(playing.myName,undefined);
+  });
+}

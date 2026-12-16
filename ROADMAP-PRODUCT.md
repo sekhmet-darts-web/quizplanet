@@ -188,3 +188,9 @@ Le lot b08f996 porte Qui de nous ? à 65 questions, Le Dilemme à 65 duels et Re
 Dans Le Grand Bluff, le narrateur peut feuilleter trois idées privées sans perdre le texte en cours. Les idées restent identiques après reconnexion, le brouillon reste seulement dans le champ de saisie. Dans Complètement à côté, chaque joueur peut déplier ses répliques en fin de partie, y compris celles sans voix. Les manches annulées sont exclues. Ces deux éléments sont absents de la vue commune (15943f1).
 
 Pour les six jeux d’ambiance, le propriétaire peut ouvrir son QR privé puis toucher « Copier le lien ». Si le navigateur refuse l’écriture dans le presse-papiers, le champ est sélectionné pour copie manuelle. Le lien est transférable. Masquer le QR ne révoque pas une invitation déjà copiée. Pour invalider le lien avant de jouer, fermer la table.
+
+### 16 décembre 2026 — Pseudos et bilans individuels
+
+Dans les six salons, chaque membre peut modifier son propre pseudo avant le lancement. Le serveur vérifie la présence ou l’invitation, refuse un nom déjà pris et conserve la place, le rôle et la date d’expiration du salon. Le pseudo est figé au démarrage.
+
+Sur téléphone uniquement, Le Dilemme affiche les bons pronostics sur les manches évaluables. Red Flag affiche la fréquence des accords avec la majorité, sans classement. Les égalités, absences et manches sans quorum sont exclues de ces comparaisons. Les bilans individuels ne figurent pas dans la vue commune (fb70ef3).
