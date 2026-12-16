@@ -132,3 +132,11 @@ test('Le quiz initial reste sous les plafonds global et par catégorie', () => {
     assert.ok(ids.length <= 100, name + ' dépasse 100 questions actives');
   }
 });
+
+test('Patrimoine rochefortais — réponses historiques stables sans dévoiler la Corderie',()=>{
+  for(const [id,answer] of [[845,'La Fayette'],[846,'Des cordages'],[850,'L’île d’Aix']]){
+    const [,options,correct]=bank[id];
+    assert.equal(options[correct],answer);
+  }
+  assert.doesNotMatch(bank[846][0],/corderie|cordage/i);
+});

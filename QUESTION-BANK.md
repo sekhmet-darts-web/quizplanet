@@ -200,3 +200,9 @@ Les trois fiches de js/question-review.js s’appuient sur le Met Office et les 
 Les identifiants 835 à 844 ajoutent cinq questions de sciences et cinq de nature. Le lot comporte cinq faciles, trois intermédiaires et deux difficiles. Les 835 entrées précédentes sont inchangées. Les sources institutionnelles ont été consultées via leurs extraits indexés. Les fiches 835 et 843 renvoient à la même ressource du NIDCD et expliquent deux mécanismes différents. Un test signale désormais les explications identiques après normalisation dans les fiches actives vérifiées.
 
 Le plan comptait 254 places avant ajout et 244 après. Sur 845 entrées, 89 sont archivées et 756 actives (378 faciles, 227 intermédiaires et 151 difficiles). Les 376 fiches vérifiées incluent les dix nouvelles questions. Les 380 fiches en attente restent à documenter.
+
+## 16 décembre 2026 — Rochefort et patrimoine mondial
+
+Les identifiants 845 à 854 ajoutent cinq questions d’histoire et cinq de géographie, dont trois sur l’Hermione, la Corderie royale et l’île d’Aix. Les fiches donnent les références de Rochefort Océan et de l’UNESCO consultées via leurs extraits indexés. Le nom de la manufacture est réservé à l’explication de la question 846 pour ne pas suggérer sa production.
+
+Le plan laissait 244 places avant le lot et 234 après. Les dix ajouts vérifiés se répartissent en cinq faciles, trois intermédiaires et deux difficiles. Sur 855 entrées, 766 sont actives (383 faciles, 230 intermédiaires, 153 difficiles) et 89 archivées. Parmi les actives, 386 sont vérifiées et 380 restent à documenter. Les 845 anciennes entrées sont inchangées.

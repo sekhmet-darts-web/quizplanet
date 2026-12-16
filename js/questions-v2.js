@@ -400,7 +400,17 @@ const expansion30 = [
   ["Nature","Les piquants qui hérissent le dos du porc-épic sont en fait des versions modifiées de quoi ?",["De poils","De dents","De côtes","D’écailles"],0,3],
   ["Nature","Chez quel cervidé les femelles portent-elles couramment des bois, comme les mâles ?",["Le chevreuil","Le cerf élaphe","Le renne","Le daim"],2,3],
   ["Sciences","Quelle structure remplie de liquide ressemble à une coquille d’escargot dans l’oreille interne ?",["La trompe d’Eustache","La cochlée","L’enclume","Le pavillon"],1,4],
-  ["Nature","On dirait des dés, mais personne ne veut les lancer. Quel marsupial australien produit des crottes en forme de cubes ?",["Le koala","Le wallaby de Bennett","Le diable de Tasmanie","Le wombat commun"],3,4]
+  ["Nature","On dirait des dés, mais personne ne veut les lancer. Quel marsupial australien produit des crottes en forme de cubes ?",["Le koala","Le wallaby de Bennett","Le diable de Tasmanie","Le wombat commun"],3,4],
+  ["Histoire","En 1780, quel marquis embarque sur l’Hermione pour soutenir l’indépendance américaine ?",["Sade","La Fayette","Richelieu","Montcalm"],1,1],
+  ["Histoire","À Rochefort, que fabriquait pour la Marine la grande manufacture royale construite entre 1666 et 1669 ?",["Des voiles","Des ancres","Des boussoles","Des cordages"],3,1],
+  ["Géographie","Tu commandes des frites sur la Grand-Place, entre la Maison du Roi et l’hôtel de ville. Dans quelle ville belge es-tu ?",["Bruxelles","Gand","Anvers","Liège"],0,1],
+  ["Géographie","Pour naviguer entre les pitons de calcaire de la baie d’Ha Long, dans quel pays faut-il faire escale ?",["La Thaïlande","Le Japon","Le Vietnam","Les Philippines"],2,2],
+  ["Géographie","Quelle ville du Sud-Ouest, installée sur la Garonne, est inscrite au patrimoine mondial sous le nom de « Port de la Lune » ?",["Toulouse","Bordeaux","Agen","Marmande"],1,2],
+  ["Histoire","Sur quelle île de Charente-Maritime Napoléon Ier a-t-il fait son dernier séjour en terre française en juillet 1815 ?",["L’île de Ré","L’île d’Oléron","L’île Madame","L’île d’Aix"],3,3],
+  ["Histoire","Quel architecte s’est attaqué à la restauration de la cité fortifiée de Carcassonne au XIXᵉ siècle ?",["Eugène Viollet-le-Duc","Charles Garnier","Gustave Eiffel","Victor Baltard"],0,3],
+  ["Géographie","Où peut-on marcher sur les colonnes de basalte de la Chaussée des Géants, au bord du plateau d’Antrim ?",["En Écosse","Au pays de Galles","En Irlande du Nord","En Islande"],2,3],
+  ["Histoire","Qui a conçu le canal du Midi au XVIIᵉ siècle ?",["Sébastien Le Prestre de Vauban","Ferdinand de Lesseps","Jean-Rodolphe Perronet","Pierre-Paul Riquet"],3,4],
+  ["Géographie","Sur quelle île la réserve de Scandola partage-t-elle le site du golfe de Porto avec les calanques de Piana ?",["La Corse","La Sardaigne","La Sicile","Majorque"],0,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];
