@@ -39,6 +39,9 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
         buttons[0].click();
       }else{
         assert.equal(buttons.length,0);
+        if(kind==='dilemme')assert.ok(texts.includes('Pronostics réussis · 5 / 5'));
+        if(kind==='red-flag')assert.ok(texts.includes('Du même avis que la majorité · 5 / 5'));
+        assert.equal(api.display(code).personalResult,undefined);
         if(kind==='red-flag')assert.equal(texts.filter(t=>t==='ça passe').length,5);
         else{
           assert.ok(texts.some(t=>t.startsWith('Victoire')));
@@ -137,4 +140,19 @@ test('Qui de nous affiche les personnes ex æquo et les manches sans quorum au b
     {round:2,question:'Qui danse ?',skipped:true}]},
     (_,text)=>texts.push(text));
   assert.deepEqual(texts.slice(-4),['1 · Qui chante ?','Léa et Sam · 2 voix chacun','2 · Qui danse ?','Moins de trois votes']);
+});
+
+test('Bilan mobile privé sans division par zéro ni décompte des manches exclues',()=>{
+  function recap(kind,personalResult){
+    const labels=[];
+    renderNew({kind,personalResult,phase:'fin',skipped:true,options:['A','B'],results:[]},
+      (_,label)=>labels.push(label));
+    return labels.join(' ');
+  }
+  assert.match(recap('dilemme',{played:0,correct:0,ties:2,skipped:2,missed:1}),
+    /Aucun pronostic à évaluer.*Égalités .2. .*Annulations .2. .*Sans ton vote .1./);
+  assert.match(recap('red-flag',{agreed:0,eligible:0}),/Aucun vote à comparer/);
+  assert.match(recap('red-flag',{agreed:1,eligible:3}),/majorité · 1 \/ 3/);
+  for(const kind of ['dilemme','red-flag'])
+    assert.doesNotMatch(recap(kind),/undefined|Pronostics|Ton score|même avis/);
 });

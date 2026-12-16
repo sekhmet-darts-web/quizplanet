@@ -115,3 +115,27 @@ test('Bilan final uniquement, agrégats isolés sans bulletin ni total sous le q
   history[1].options.fill('altéré');
   assert.deepEqual(game.phone('secretB').history,expected);
 });
+
+test('Pronostics personnels à la fin, sans égalités, absences ou manches sans quorum au dénominateur',()=>{
+  let t=0;
+  const game=dilemme(players,{clock:()=>t});
+  const ballots=[[0,0,1,1],[1,1,1],[0,0],[0,0,1],[]];
+  for(const [i,choices] of ballots.entries()){
+    assert.ok(!('personalResult' in game.phone('secretB')));
+    choices.forEach((index,j)=>game.act(players[j].uid,vote(index,j===1||i===3,i+1)));
+    if(choices.length<players.length){t+=30000;game.tick();}
+    assert.ok(!('personalResult' in game.display()));
+    if(i<4){
+      assert.ok(!('personalResult' in game.phone('secretB')));
+      t+=8000;game.tick();
+    }
+  }
+  const expected={correct:1,played:2,ties:1,skipped:2,missed:0};
+  const result=game.phone('secretB').personalResult;
+  assert.deepEqual(result,expected);
+  assert.deepEqual(game.phone('secretA').personalResult,{...expected,correct:0});
+  assert.deepEqual(game.phone('secretD').personalResult,{...expected,correct:0,played:0,missed:2});
+  result.played=99;
+  assert.deepEqual(game.phone('secretB').personalResult,expected);
+  assert.throws(()=>game.phone('intrus'));
+});

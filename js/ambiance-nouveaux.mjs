@@ -48,7 +48,19 @@ export function renderNew(v,add,button,send,draft={}){
   add('h2',who?v.question:dilemma?'Tu préfères…':v.results?'Les cinq verdicts':v.portrait);
   if(dilemma){
     if(v.phase!=='vote'||v.sent)v.options.forEach((text,i)=>add('p',(i?'B':'A')+' · '+text));
-    add('p','Ton score · '+v.score);
+    if(v.score!==undefined)add('p','Ton score · '+v.score);
+  }
+  if(v.phase==='fin'&&v.personalResult){
+    if(dilemma){
+      const {correct,played,ties,skipped,missed}=v.personalResult;
+      add('strong',played?'Pronostics réussis · '+correct+' / '+played:'Aucun pronostic à évaluer.');
+      if(ties||skipped||missed)
+        add('p','Hors bilan · Égalités ('+ties+') · Annulations ('+skipped+') · Sans ton vote ('+missed+').');
+    }else if(v.kind==='red-flag'){
+      const {agreed,eligible}=v.personalResult;
+      add('strong',eligible?'Du même avis que la majorité · '+agreed+' / '+eligible:'Aucun vote à comparer avec une majorité.');
+      if(eligible&&eligible<5)add('p','Seuls tes votes sur les portraits départagés comptent ici.');
+    }
   }
   if(v.phase==='vote'){
     add('p',v.received+' vote'+(v.received===1?'':'s')+' reçu'+(v.received===1?'':'s'));
