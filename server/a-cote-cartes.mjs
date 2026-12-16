@@ -53,7 +53,23 @@ export const situations = Object.freeze([
   'Sur le port de Rochefort, un plongeur vient de remonter ___.',
   'Je voulais juste éteindre la lumière. Mon enceinte connectée vient de commander ___.',
   'En regardant la cassette de mes premiers pas, j’ai compris ce qui me faisait courir. C’était ___.',
-  'Le kiné m’a demandé de noter ma douleur de zéro à dix. J’ai préféré lui dessiner ___.'
+  'Le kiné m’a demandé de noter ma douleur de zéro à dix. J’ai préféré lui dessiner ___.',
+
+  'Au poker, il a suivi le tapis de mon oncle avec ___.',
+  'Le patron a dit « Faites comme chez vous ». Dix minutes après, on avait installé ___.',
+  'Quand j’ai scanné le QR code du menu, mon téléphone m’a proposé d’adopter ___.',
+  'Pour que le groupe se souvienne de moi après le concert, j’ai jeté ___ sur scène.',
+  'Les habitués ont une technique pour réserver la meilleure table. Ils laissent ___ dessus.',
+  'Le magicien voulait faire sortir un lapin de son chapeau. Il en a sorti ___.',
+  'Le serveur a posé ___ entre nous et a murmuré « Ça, c’est de la part de la table du fond ».',
+  'Mon pote m’a dit de viser le triple vingt en imaginant ___ au centre de la cible.',
+  'Pour mon anniversaire, tout le bar a chanté en chœur pendant que je soufflais sur ___.',
+  'Avant de me donner le code des toilettes, le barman m’a fait jurer de ne jamais y laisser ___.',
+  'J’ai demandé la spécialité de la maison. Le serveur a mis des gants pour saisir ___.',
+  'À la réunion des anciens du collège, tout le monde voulait revoir ___.',
+  'Le nouveau radar de Rochefort a flashé ___ à 6 km/h dans une zone piétonne.',
+  'J’ai fait une pause de deux minutes dans ma partie. Mon petit frère a vendu ___ pour acheter une épée.',
+  'Notre char a été exclu du carnaval pour avoir tracté ___ sans autorisation.'
 ]);
 
 export const repliques = Object.freeze([
@@ -200,5 +216,36 @@ export const repliques = Object.freeze([
   'un crabe qui marche droit depuis sa promotion',
   'la marée basse en conserve',
   'un short de bain qui devient transparent à la moindre émotion',
-  'une mouette sous le coup d’une interdiction de terrasse'
+  'une mouette sous le coup d’une interdiction de terrasse',
+
+  'un jeton de poker valable au lavage auto',
+  'le petit carnet où mamie note qui lui doit une tournée',
+  'un perroquet qui crie « la même chose » à chaque passage du serveur',
+  'une chope avec des poignées de vélo',
+  'un patron de bar qui fait semblant de découvrir les prix',
+  'la caution du verre consigné placée en Bourse',
+  'une paille assez longue pour boire à la table d’à côté',
+  'un œuf dur millésimé du comptoir',
+  'un manuel pour rentrer le ventre sur les photos de groupe',
+  'la dernière frite sous scellés en attendant le résultat du vote',
+
+  'un flipper qui rend la monnaie en francs',
+  'un Minitel branché sur la fibre',
+  'une trousse de sixième avec le prénom de mon ex au correcteur blanc',
+  'le magnétoscope familial qui clignote encore sur 00:00',
+  'une carte téléphonique avec juste assez d’unités pour dire « Allô »',
+  'un lecteur de DVD qui refuse de passer les bandes-annonces',
+  'une manette débranchée pour le petit frère',
+  'un poisson rouge gagné à la kermesse et déclaré sur ma feuille d’impôts',
+
+  'une choriste payée au « ouh »',
+  'un ingénieur du son en pleine négociation avec le larsen',
+  'un slip à imprimé léopard signé par tout le premier rang',
+  'le seul rugbyman qui s’échauffe pour la troisième mi-temps',
+  'un tournoi de bras de fer entre deux marionnettistes',
+  'un champion de fléchettes qui a peur des ballons',
+  'le pont transbordeur en Lego avec une pièce en trop',
+  'un plateau de fruits de mer qui demande à voir la mer',
+  'une paire de bottes de pêche avec option jacuzzi',
+  'un marin d’eau douce qui a le mal de piscine'
 ]);

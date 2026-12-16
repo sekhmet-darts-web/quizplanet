@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {aCote} from './a-cote.mjs';
 import {situations,repliques} from './a-cote-cartes.mjs';
 const players=Array.from({length:10},(_,i)=>({uid:'private-'+i,name:'Joueur '+i}));
-test('50 situations et 132 répliques distinctes',()=>{
-  for(const [list,count] of [[situations,50],[repliques,132]]){
+test('65 situations et 160 répliques distinctes',()=>{
+  for(const [list,count] of [[situations,65],[repliques,160]]){
     assert.equal(list.length,count);
-    assert.equal(new Set(list.map(s=>s.trim().toLowerCase())).size,count);
+    assert.equal(new Set(list.map(s=>s.normalize('NFKC').trim().toLowerCase().replace(/[\p{P}\s]+/gu,' '))).size,count);
     assert.ok(list.every(s=>s.trim()&&s.split('___').length===(list===situations?2:1)));
   }
 });
