@@ -430,7 +430,17 @@ const expansion30 = [
   ["Cinéma","Aux Oscars de 2002, quel film a battu Monstres et Cie et Jimmy Neutron dans la catégorie du meilleur film d’animation ?",["Shrek","Chicken Run","Le Voyage de Chihiro","L’Âge de glace"],0,3],
   ["Musique","Quelle chanteuse a fait grimper Girls Just Want to Have Fun à la deuxième place du classement britannique en 1984 ?",["Kim Wilde","Madonna","Bonnie Tyler","Cyndi Lauper"],3,3],
   ["Musique","Quelle chanson de Barbie a valu à Billie Eilish et Finneas l’Oscar de la chanson originale en 2024 ?",["Dance the Night","What Was I Made For?","I’m Just Ken","Speed Drive"],1,4],
-  ["Musique","Quel producteur des Beatles a signé l’arrangement pour double quatuor à cordes d’Eleanor Rigby ?",["George Martin","Phil Spector","Quincy Jones","Brian Eno"],0,4]
+  ["Musique","Quel producteur des Beatles a signé l’arrangement pour double quatuor à cordes d’Eleanor Rigby ?",["George Martin","Phil Spector","Quincy Jones","Brian Eno"],0,4],
+  ["Sport","Sur le Tour de France, qui enfile le maillot blanc à pois rouges ?",["Le meilleur jeune","Le meilleur grimpeur","Le leader du classement par points","Le dernier du classement général"],1,1],
+  ["Sport","Au rugby à XV, combien de minutes dure au maximum chaque période réglementaire, hors temps perdu ?",["30","35","45","40"],3,2],
+  ["Sport","Tu mènes 10 à 8 au tennis de table et tu gagnes le point suivant. Que se passe-t-il ?",["Tu remportes la manche","Il faut atteindre 15 points","Il faut atteindre 21 points","Le score revient à zéro sans vainqueur"],0,2],
+  ["Culture générale","Dans Animal Crossing: New Horizons, où la société Nook Inc. te propose-t-elle de commencer une nouvelle vie ?",["Dans une station spatiale","Dans un château hanté","Sur une île déserte","Dans une ville sous-marine"],2,1],
+  ["Culture générale","Aux échecs, avec quelle pièce le roi effectue-t-il le roque ?",["Le cavalier","La tour","La dame","Le fou"],1,2],
+  ["Sport","Quel meneur des Spurs a été élu meilleur joueur des finales NBA de 2007 ?",["Steve Nash","Jason Kidd","Tony Parker","Chauncey Billups"],2,3],
+  ["Culture générale","Dans Zelda: Tears of the Kingdom, quel royaume Link explore-t-il jusque dans le ciel et les profondeurs ?",["Hyrule","Midgar","Azeroth","Bordeciel"],0,3],
+  ["Culture générale","Dans quelle décennie le tout premier Tamagotchi a-t-il débarqué dans les magasins japonais ?",["Les années 1970","Les années 1980","Les années 2000","Les années 1990"],3,3],
+  ["Sport","En 2007-2008, dans quelle salle londonienne le championnat du monde de fléchettes de la PDC a-t-il déménagé ?",["Le Royal Albert Hall","L’Alexandra Palace","La Wembley Arena","Le Madison Square Garden"],1,4],
+  ["Culture générale","En quelle année LEGO a-t-il déposé sa demande de brevet pour la brique à tenons et tubes ?",["1938","1948","1958","1968"],2,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];

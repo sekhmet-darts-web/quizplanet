@@ -220,3 +220,9 @@ Les dix questions 865 à 874 ajoutent cinq sujets de cinéma et cinq de musique 
 Les 865 entrées précédentes sont inchangées. Sur 875 entrées, 786 sont actives (393 faciles, 236 intermédiaires, 157 difficiles) et 89 archivées. Le bilan compte 406 vérifiées et 380 en attente. Le plan passe de 224 à 214 places disponibles.
 
 Le test de banque signale les groupes de questions qui partagent les mêmes choix et la même réponse, quel que soit leur ordre. La comparaison éditoriale reste nécessaire. Par exemple, les questions 145 et 494 portent sur deux romans différents du même auteur. Aucune des dix nouvelles questions ne figure dans les groupes signalés. Aucun retrait automatique.
+
+## 16 décembre 2026 — sport et culture générale
+
+Les identifiants 875 à 884 ajoutent cinq questions de sport et cinq de culture générale, dont les fléchettes, les jouets et les jeux vidéo. Les dix réponses ont été contrôlées auprès des organismes cités dans les fiches, dont la FIDE et Animal Crossing via leurs extraits indexés. Les questions déjà présentes sur le Tour, le rugby, LEGO et Zelda abordent d’autres faits.
+
+Le plan initial laisse 214 places avant ce lot et 204 après. Les 875 entrées antérieures restent inchangées. Sur 885 entrées, 796 sont actives (398 faciles, 239 intermédiaires, 159 difficiles) et 89 archivées. On compte 416 vérifiées et 380 en attente.
