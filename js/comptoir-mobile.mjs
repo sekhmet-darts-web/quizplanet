@@ -92,6 +92,15 @@ export function mount(getToken,copyControl){
       add('strong',code);
       add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
       add('p',v.names.length+' à table · '+v.names.join(' · '));
+      if(v.myName)button('Modifier mon pseudo',()=>{
+        const name=window.prompt('Ton pseudo · 30 caractères maximum',v.myName)?.trim().normalize('NFC');
+        if(!name||name===v.myName)return;
+        if(name.length>30||v.names.some(n=>n!==v.myName&&n.toLowerCase()===name.toLowerCase())){
+          window.alert('Choisis un pseudo disponible de 30 caractères maximum.');
+          return;
+        }
+        return send({type:'rename',name});
+      },true);
       const missing=4-v.names.length;
       if(missing>0)add('p',missing===1?'Il manque une personne.':'Il manque '+missing+' personnes.').className='step';
       if(v.canInvite&&v.host&&v.remote){

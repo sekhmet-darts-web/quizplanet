@@ -29,12 +29,16 @@ export function partyRooms({access,clock=Date.now}){
     const now=clock();
     for(const [code,room] of rooms)if(now>=room.expiresAt)rooms.delete(code);
   }
+  function checkedName(room,uid,name){
+    if(typeof name!=='string'||!name.trim()||name.trim().length>30)deny();
+    const clean=name.trim().normalize('NFC');
+    if(room.roster.some(p=>p.uid!==uid&&p.name.toLowerCase()===clean.toLowerCase()))deny();
+    return clean;
+  }
   function add(room,uid,name){
     if(Object.hasOwn(room.players,uid))return;
-    if(typeof name!=='string'||!name.trim()||name.trim().length>30||room.roster.length>=10)deny();
-    const clean=name.trim().normalize('NFC');
-    if(room.roster.some(p=>p.name.toLowerCase()===clean.toLowerCase()))deny();
-    room.roster.push({uid,name:clean});
+    if(room.roster.length>=10)deny();
+    room.roster.push({uid,name:checkedName(room,uid,name)});
     room.players[uid]=true;
   }
   function create(uid,kind,name,onsite=false){
@@ -59,7 +63,7 @@ export function partyRooms({access,clock=Date.now}){
   }
   function view(room,uid){
     const info={kind:room.kind,host:uid===room.owner,remote:room.inviteVenue===venueId};
-    if(!room.engine)return {...info,phase:'lobby',names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
+    if(!room.engine)return {...info,phase:'lobby',myName:room.roster.find(p=>p.uid===uid).name,names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
     const state=room.engine.phone(uid);
     if(state.phase==='fin'&&room.phase!=='finished'){
       room.phase='finished';
@@ -75,6 +79,13 @@ export function partyRooms({access,clock=Date.now}){
       check(uid,'liveState',room,onsite);
       if(type!=='liveState')deny();
       return {phase:'closed',kind:room.kind};
+    }
+    if(type==='rename'){
+      check(uid,'liveState',room,onsite);
+      if(room.phase!=='lobby')deny();
+      const player=room.roster.find(p=>p.uid===uid);
+      player.name=checkedName(room,uid,request.name);
+      return view(room,uid);
     }
     if(type==='cancel'||type==='leave'){
       check(uid,'liveState',room,onsite);

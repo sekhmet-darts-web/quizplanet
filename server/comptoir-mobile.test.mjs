@@ -26,7 +26,7 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
     addEventListener(type,fn){this[type]=fn;}};
   let work;
-  const ctx={document,location:{hash},history:{replaceState(){}},window:{confirm:()=>true,addEventListener(){}},
+  const ctx={document,location:{hash},history:{replaceState(){}},window:{prompt:()=> 'Béatrice',confirm:()=>true,addEventListener(){}},
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
     sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
@@ -229,6 +229,8 @@ test('Sur téléphone, départ et fermeture effacent le code et arrêtent le sui
   const guest=phone('b',url,new Map(),'#'+code);
   await guest.enter(code);
   assert.ok(!guest.button('Annuler la table'));
+  await guest.click('Modifier mon pseudo');
+  assert.match(guest.text(),/Béatrice/);
   guest.button('Quitter la table').onclick();
   await guest.ready();
   assert.equal(guest.storage.size,0);

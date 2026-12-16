@@ -164,7 +164,7 @@ function phone(post,uid,hash=''){
   const location={origin,hash,pathname:'/ambiance.html',search:''};
   const context={document,location,URLSearchParams,AbortSignal,
     history:{replaceState(){location.hash='';}},
-    window:{confirm:()=>true},sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    window:{prompt:()=> 'Béatrice',confirm:()=>true},sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},clearTimeout(){},setTimeout(fn){poll=fn;},
     Option:class{constructor(label,value){this.value=value;}},
     getToken:async()=>uid,
@@ -212,6 +212,8 @@ test('Téléphones simulés et API réelle, du QR privé au salon sans inscripti
   host.button('Masquer mon QR code').onclick();
   assert.equal(host.image(),undefined);
   await host.button('Afficher mon QR code').onclick();
+  await guest.button('Modifier mon pseudo').onclick();
+  assert.ok(guest.button('Alice · Béatrice'));
   await guest.button('Quitter la table').onclick();
   assert.equal(guest.storage.size,0);
   assert.ok(guest.button('Créer une table'));
