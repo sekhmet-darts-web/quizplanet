@@ -151,3 +151,17 @@ test('Le carnet de récits reste accessible après une dernière manche annulée
   assert.ok(!screen({...v,seat:-1}).find('<récit>'));
   assert.ok(!screen({...v,phase:'reveal'}).find('<récit>'));
 });
+
+test('Échanger désélectionne la carte, même lors d’un double appui',()=>{
+  const s=screen({kind:'a-cote',phase:'choix',situation:'Voici ___.',hand:['une olive','un kiwi'],
+    names:['A','B','C'],round:2,received:0,canExchange:true});
+  const exchange=s.find('Échanger cette carte · 1 fois par partie');
+  assert.equal(exchange.hidden,true);
+  s.find('un kiwi').click();
+  assert.equal(exchange.hidden,false);
+  exchange.click();
+  exchange.click();
+  assert.equal(s.find('Jouer cette phrase').hidden,true);
+  s.find('Jouer cette phrase').click();
+  assert.deepEqual(s.commands,[{type:'exchange',round:2,index:1}]);
+});

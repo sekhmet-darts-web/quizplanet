@@ -45,7 +45,23 @@ const pairs=[
 
   ['Happy hour','Tournée générale'], ['Tireuse','Shaker'],
   ['Table de poker','Table de blackjack'], ['Boule à facettes','Stroboscope'],
-  ['Piste de danse','Scène'], ['Dernière commande','Dernier métro']
+  ['Piste de danse','Scène'], ['Dernière commande','Dernier métro'],
+
+  ['Mousse de bière','Chantilly'], ['Tonneau','Bouteille'],
+  ['Guacamole','Houmous'], ['Brochette','Hot-dog'],
+  ['Serviette en papier','Bavoir'],
+
+  ['Fléchettes','Palets bretons'], ['Flipper','Machine à sous'],
+  ['Joker','As de pique'], ['Pile ou face','Pierre-feuille-ciseaux'],
+  ['Cache-cache','Colin-maillard'],
+
+  ['Juke-box','Boîte à musique'], ['Compil de l’été','Bande originale'],
+  ['Cabine téléphonique','Boîte aux lettres'], ['Télétexte','Programme télé'],
+  ['Scoubidou','Bracelet brésilien'],
+
+  ['Moules','Huîtres'], ['Phare','Sémaphore'],
+  ['Voilier','Vedette à moteur'], ['Château de sable','Bonhomme de neige'],
+  ['Crème solaire','Après-soleil']
 ];
 
 // One cycle per service instance, shared across tables. Commit only after

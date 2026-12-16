@@ -6,22 +6,33 @@ import {RoomStore} from './room-store.mjs';
 import {comptoirRooms} from './comptoir-rooms.mjs';
 
 const players=['a','b','c','d'].map(uid=>({uid,name:uid}));
-test('80 paires jouables et 160 mots distincts par cycle, sans répétition à la frontière',()=>{
+const cycleSize=100;
+test('100 paires jouables et 200 mots distincts par cycle, sans répétition à la frontière',()=>{
   const deck=wordDeck();
-  let last;
+  let last,reference;
   for(let cycle=0;cycle<3;cycle++){
     const words=new Set();
-    for(let i=0;i<80;i++){
+    const pairs=new Set();
+    for(let i=0;i<cycleSize;i++){
       const pair=deck.peek();
+      assert.equal(pair.length,2);
+      pairs.add(JSON.stringify(pair));
       assert.notDeepEqual(pair,last);
       assert.deepEqual(pair,deck.peek());
       const round=startRound(players,pair,0);
       assert.deepEqual(new Set(round.seats.map(s=>s.card.word)),new Set([...pair,null]));
-      for(const word of pair)words.add(word.trim().normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('fr'));
+      for(const word of pair){
+        const key=word.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
+        assert.ok(key&&!words.has(key),word);
+        words.add(key);
+      }
       last=pair;
       deck.consume();
     }
-    assert.equal(words.size,160);
+    assert.equal(words.size,2*cycleSize);
+    assert.equal(pairs.size,cycleSize);
+    reference??=pairs;
+    assert.deepEqual(pairs,reference);
   }
 });
 
@@ -34,11 +45,11 @@ test('la copie obtenue avant validation ne permet pas de modifier le paquet',()=
   assert.throws(()=>deck.consume());
 });
 
-test('80 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
+test('100 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
   const store=new RoomStore();
   const api=comptoirRooms({store,access:{ownerUid:'owner',venueId:'alpha'}});
   const seen=new Set();
-  for(let i=0;i<80;i++){
+  for(let i=0;i<cycleSize;i++){
     const host='host'+i;
     const {code}=api.create(host,'Alice',true);
     if(i===17)assert.throws(()=>api.act(code,host,{type:'start'},true));
@@ -51,6 +62,6 @@ test('80 tables sans fournisseur externe, démarrages refusés et cartes privée
       if(word!==null)seen.add(word);
     }
   }
-  assert.equal(seen.size,160);
+  assert.equal(seen.size,2*cycleSize);
   assert.ok(!seen.has('bidon'));
 });

@@ -50,15 +50,27 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
         const submit=button('Jouer cette phrase',()=>{
           if(draft.round===round&&v.hand[draft.index])send({type:'choix',round,index:draft.index});
         });
+        const exchange=v.canExchange?button('Échanger cette carte · 1 fois par partie',()=>{
+          const index=draft.index;
+          if(draft.round!==round||!v.hand[index])return;
+          delete draft.index;
+          delete draft.card;
+          preview.hidden=submit.hidden=exchange.hidden=true;
+          for(const card of cards)card.disabled=true;
+          return send({type:'exchange',round,index});
+        },true):null;
+        if(exchange)exchange.hidden=true;
         preview.hidden=submit.hidden=true;
         function select(index){
           draft.round=round;
           draft.index=index;
+          draft.card=v.hand[index];
+          if(exchange)exchange.hidden=false;
           cards.forEach((card,i)=>card.setAttribute?.('aria-pressed',String(i===index)));
           preview.textContent=v.situation.replace('___',()=>v.hand[index]);
           preview.hidden=submit.hidden=false;
         }
-        if(draft.round===round&&v.hand[draft.index])select(draft.index);
+        if(draft.round===round&&draft.card&&v.hand[draft.index]===draft.card)select(draft.index);
       }else v.lines.forEach((line,index)=>{
         if(index!==v.own)button(line,()=>send({type:'vote',round,index}),true);
       });

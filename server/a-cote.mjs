@@ -22,6 +22,7 @@ export function aCote(players,{clock=Date.now}={}){
   const ids=players.map(p=>p.uid), names=players.map(p=>p.name.trim());
   const prompts=mix(situations), deck=mix(repliques);
   const hands=ids.map(()=>deck.splice(0,5)),scores=ids.map(()=>0);
+  const exchanged=new Set();
   let round=1, phase='choix', choices=[], votes=[], results=[];
   const bestLines=[];
   const notebooks=ids.map(()=>[]);
@@ -100,7 +101,10 @@ export function aCote(players,{clock=Date.now}={}){
     const v=display();
     if(phase==='choix'){
       v.sent=choices.some(c=>c.i===i);
-      if(!v.sent)v.hand=hands[i].slice();
+      if(!v.sent){
+        v.hand=hands[i].slice();
+        v.canExchange=!exchanged.has(i);
+      }
     }
     if(phase==='vote'){
       v.sent=votes.some(b=>b.i===i);
@@ -116,9 +120,15 @@ export function aCote(players,{clock=Date.now}={}){
     expire(now);
     if(request?.round!==round)throw Error('Manche expirée');
     const {type,index}=request;
-    if(phase==='choix'&&type==='choix'){
+    if(phase==='choix'&&(type==='choix'||type==='exchange')){
       if(!Number.isInteger(index)||index<0||index>=5||choices.some(c=>c.i===i))
         throw Error('Carte refusée');
+      if(type==='exchange'){
+        if(exchanged.has(i)||!deck.length)throw Error('Échange refusé');
+        exchanged.add(i);
+        hands[i][index]=deck.pop();
+        return phone(uid);
+      }
       choices.push({i,card:hands[i][index]});
       if(round<5)hands[i][index]=deck.pop();
       if(choices.length===ids.length)closeChoices(now);

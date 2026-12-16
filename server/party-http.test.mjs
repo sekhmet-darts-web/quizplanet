@@ -261,3 +261,23 @@ test('Annulation et départ exigent la présence locale et restent impossibles e
   await post('C',{type:'leave',code},403);
   assert.equal((await post('D',{type:'liveState',code})).phase,'vote');
 });
+
+test('Une seule carte échangée en privé, sans soumettre le choix ni prolonger le délai',async t=>{
+  const post=await fixture(t);
+  const {code}=await post('a',{type:'create',kind:'a-cote',name:'A'},201);
+  for(const name of ['B','C'])await post(name,{type:'join',code,name});
+  const host=await post('a',{type:'start',code});
+  const read={type:'liveState',code};
+  const before=await post('B',read);
+  const exchange={type:'exchange',code,round:1,index:2,uid:'a'};
+  await post('stranger',exchange,403);
+  const after=await post('B',exchange);
+  assert.deepEqual(after.hand.filter(c=>!before.hand.includes(c)),[after.hand[2]]);
+  assert.equal(after.canExchange,false);
+  assert.equal(after.sent,false);
+  assert.equal(after.deadline,before.deadline);
+  assert.deepEqual(await post('a',read),host);
+  assert.deepEqual(await post('B',read),after);
+  await post('B',exchange,403);
+  assert.ok((await post('B',{...exchange,type:'choix'})).sent);
+});
