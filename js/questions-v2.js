@@ -440,7 +440,17 @@ const expansion30 = [
   ["Culture générale","Dans Zelda: Tears of the Kingdom, quel royaume Link explore-t-il jusque dans le ciel et les profondeurs ?",["Hyrule","Midgar","Azeroth","Bordeciel"],0,3],
   ["Culture générale","Dans quelle décennie le tout premier Tamagotchi a-t-il débarqué dans les magasins japonais ?",["Les années 1970","Les années 1980","Les années 2000","Les années 1990"],3,3],
   ["Sport","En 2007-2008, dans quelle salle londonienne le championnat du monde de fléchettes de la PDC a-t-il déménagé ?",["Le Royal Albert Hall","L’Alexandra Palace","La Wembley Arena","Le Madison Square Garden"],1,4],
-  ["Culture générale","En quelle année LEGO a-t-il déposé sa demande de brevet pour la brique à tenons et tubes ?",["1938","1948","1958","1968"],2,4]
+  ["Culture générale","En quelle année LEGO a-t-il déposé sa demande de brevet pour la brique à tenons et tubes ?",["1938","1948","1958","1968"],2,4],
+  ["Nature","Quel oiseau peut passer la marche arrière en plein vol devant une fleur ?",["Le merle","Le colibri","Le moineau","La mésange"],1,1],
+  ["Nature","Chez les hippocampes, qui porte les œufs dans une poche jusqu’à la naissance des petits ?",["Le mâle","La femelle","Les deux à tour de rôle","Aucun des deux"],0,2],
+  ["Histoire","Pour quel événement de 1889 a-t-on construit la tour Eiffel ?",["Les Jeux olympiques","La Coupe du monde de football","Le premier Tour de France","L’Exposition universelle"],3,1],
+  ["Nature","Un grand fourmilier passe chez le dentiste. Combien de dents peut-on lui compter ?",["Quatre","Trente-deux","Aucune","Deux"],2,2],
+  ["Histoire","Quel roi de France a commandé la construction du château de Chambord en 1519 ?",["Louis XIV","François Ier","Henri IV","Louis XVI"],1,2],
+  ["Nature","Pour bien agripper sa branche, combien de pouces opposables le koala a-t-il à chaque patte avant ?",["Un","Trois","Aucun","Deux"],3,3],
+  ["Histoire","Que jurent les députés réunis dans la salle du Jeu de paume le 20 juin 1789 ?",["De rester unis jusqu’à l’établissement d’une Constitution","De proclamer la République","De prendre la Bastille","De rétablir les privilèges"],0,3],
+  ["Nature","Quel métal renforce l’émail des incisives du castor ?",["Le cuivre","Le titane","Le fer","L’argent"],2,3],
+  ["Nature","Sur quelle plante le papillon monarque d’Amérique du Nord pond-il pour que ses chenilles trouvent leur repas ?",["Le lilas","L’asclépiade","La lavande","Le lierre"],1,4],
+  ["Histoire","En 1783 à Versailles, quel trio prend place dans la nacelle des frères Montgolfier ?",["Un lapin, un coq et un chat","Un chien, une oie et un pigeon","Un veau, une poule et un canard","Un mouton, un canard et un coq"],3,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];

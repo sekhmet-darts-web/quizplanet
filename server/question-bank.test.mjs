@@ -177,3 +177,12 @@ test('Sport et culture générale — les dix réponses restent associées aux b
   });
   assert.doesNotMatch(bank[883][0],/alexandra|ally pally/i);
 });
+
+test('Nature et histoire — les corrigés restent associés aux identifiants 885 à 894',()=>{
+  const answers=['Le colibri','Le mâle','L’Exposition universelle','Aucune','François Ier','Deux',
+    'De rester unis jusqu’à l’établissement d’une Constitution','Le fer','L’asclépiade','Un mouton, un canard et un coq'];
+  answers.forEach((answer,i)=>{
+    const [,options,correct]=bank[885+i];
+    assert.equal(options[correct],answer,'#'+(885+i));
+  });
+});
