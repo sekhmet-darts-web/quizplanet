@@ -200,3 +200,9 @@ Sur téléphone uniquement, Le Dilemme affiche les bons pronostics sur les manch
 Le menu propose une fiche au hasard selon la taille de la table. À trois, cinq jeux sont possibles. De quatre à dix, les six sont proposés. Au-delà, le menu suggère le Comptoir ou de se répartir en plusieurs groupes. Le moteur du Comptoir ne fixe pas de plafond explicite. Les grandes tables restent à tester sur place. Les suggestions ne se répètent pas avant épuisement des fiches compatibles. Changer de tranche relance le tirage. Aucune suggestion ne crée de salle ni ne constitue une mesure d’usage.
 
 Sur téléphone, Le Grand Bluff permet de relire les récits dévoilés après un scrutin complet. Qui de nous ? regroupe les questions où le joueur arrive en tête, égalités comprises. Les deux bilans excluent les manches annulées et restent absents de la vue commune (c397057).
+
+### 16 décembre 2026 — Verrouillage des inscriptions avant le départ
+
+Dans Complètement à côté, Le Grand Bluff, Qui de nous ?, Le Dilemme et Red Flag, seul l’hôte peut verrouiller et rouvrir les inscriptions avant le lancement. Le serveur bloque les nouveaux arrivants, même avec le code ou un ancien lien. Les membres gardent leur accès et peuvent quitter la table. Après un départ volontaire, il faut attendre la réouverture pour se réinscrire. Le QR privé est masqué pendant le verrouillage. La réouverture conserve le code et rend les liens précédents de nouveau utilisables. Le délai initial reste inchangé.
+
+Tests HTTP locaux avec identité simulée et deux salles, ainsi que tests des commandes mobiles. Le Comptoir conserve son fonctionnement propre.

@@ -63,7 +63,7 @@ export function partyRooms({access,clock=Date.now}){
   }
   function view(room,uid){
     const info={kind:room.kind,host:uid===room.owner,remote:room.inviteVenue===venueId};
-    if(!room.engine)return {...info,phase:'lobby',myName:room.roster.find(p=>p.uid===uid).name,names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
+    if(!room.engine)return {...info,phase:'lobby',locked:room.locked===true,myName:room.roster.find(p=>p.uid===uid).name,names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
     const state=room.engine.phone(uid);
     if(state.phase==='fin'&&room.phase!=='finished'){
       room.phase='finished';
@@ -79,6 +79,12 @@ export function partyRooms({access,clock=Date.now}){
       check(uid,'liveState',room,onsite);
       if(type!=='liveState')deny();
       return {phase:'closed',kind:room.kind};
+    }
+    if(type==='lock'||type==='unlock'){
+      check(uid,'liveState',room,onsite);
+      if(room.phase!=='lobby'||room.owner!==uid)deny();
+      room.locked=type==='lock';
+      return view(room,uid);
     }
     if(type==='rename'){
       check(uid,'liveState',room,onsite);
@@ -104,6 +110,7 @@ export function partyRooms({access,clock=Date.now}){
     }
     if(type==='join'){
       check(uid,'join',room,onsite);
+      if(room.locked&&!Object.hasOwn(room.players,uid))deny();
       add(room,uid,request.name);
     }else if(type==='start'){
       check(uid,'start',room,onsite);
