@@ -206,3 +206,65 @@ test('carnet privé des répliques jouées, y compris à zéro voix, hors manche
     assert.deepEqual(game.phone(uid).myLines,expected[i]);
   }
 });
+
+test('échange privé, une seule fois par joueur, sans validation ni prolongation du délai',()=>{
+  let t=0;
+  const group=players.slice(0,3);
+  const game=aCote(group,{clock:()=>t});
+  const [a,b,c]=group.map(p=>p.uid);
+  const before=game.phone(a),other=game.phone(b),publicView=game.display();
+  const exchange={type:'exchange',round:1,index:2};
+  assert.equal(before.canExchange,true);
+  assert.throws(()=>game.act('intrus',exchange));
+  for(const index of [-1,5,0.5,null,'2'])assert.throws(()=>game.act(a,{...exchange,index}));
+  assert.deepEqual(game.phone(a),before);
+  t=29000;
+  const after=game.act(a,exchange);
+  assert.equal(after.canExchange,false);
+  assert.equal(after.sent,false);
+  assert.notEqual(after.hand[2],before.hand[2]);
+  assert.deepEqual(after.hand,before.hand.map((card,i)=>i===2?after.hand[2]:card));
+  assert.deepEqual(game.phone(b),other);
+  assert.deepEqual(game.display(),publicView);
+  assert.equal(game.display().canExchange,undefined);
+  assert.throws(()=>game.act(a,exchange));
+  assert.deepEqual(game.phone(a),after);
+  const play={...exchange,type:'choix'};
+  game.act(a,play);
+  assert.equal(game.phone(a).canExchange,undefined);
+  game.act(b,play);
+  assert.throws(()=>game.act(b,exchange));
+  game.act(c,play);
+  assert.throws(()=>game.act(c,exchange));
+  assert.equal(game.display().lines[game.phone(a).own],before.situation.replace('___',after.hand[2]));
+  t=game.display().deadline;
+  game.tick();
+  game.act(a,{type:'suite',round:1});
+  assert.equal(game.phone(a).canExchange,false);
+  assert.throws(()=>game.act(a,{...exchange,round:2}));
+  assert.throws(()=>game.act(b,exchange));
+  assert.equal(game.phone(b).canExchange,true);
+  t=game.display().deadline;
+  assert.throws(()=>game.act(b,{...exchange,round:2}));
+  assert.equal(game.display().phase,'verdict');
+});
+
+test('à dix joueurs, dix échanges jusque dans la dernière manche, cent cartes sans remise',()=>{
+  const game=aCote(players);
+  const seen=new Set();
+  for(let round=1;round<=5;round++){
+    for(const [i,{uid}] of players.entries()){
+      for(const card of game.phone(uid).hand)seen.add(card);
+      if(i%5+1===round){
+        const {hand}=game.act(uid,{type:'exchange',round,index:0});
+        assert.ok(hand[0]&&!seen.has(hand[0]));
+        seen.add(hand[0]);
+      }
+      game.act(uid,{type:'choix',round,index:0});
+    }
+    for(const {uid} of players)game.act(uid,{type:'vote',round,index:(game.phone(uid).own+1)%10});
+    if(round<5)game.act(players[0].uid,{type:'suite',round});
+  }
+  assert.equal(seen.size,100);
+  assert.deepEqual(game.display().scores,players.map(()=>5));
+});
