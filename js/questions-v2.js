@@ -410,7 +410,17 @@ const expansion30 = [
   ["Histoire","Quel architecte s’est attaqué à la restauration de la cité fortifiée de Carcassonne au XIXᵉ siècle ?",["Eugène Viollet-le-Duc","Charles Garnier","Gustave Eiffel","Victor Baltard"],0,3],
   ["Géographie","Où peut-on marcher sur les colonnes de basalte de la Chaussée des Géants, au bord du plateau d’Antrim ?",["En Écosse","Au pays de Galles","En Irlande du Nord","En Islande"],2,3],
   ["Histoire","Qui a conçu le canal du Midi au XVIIᵉ siècle ?",["Sébastien Le Prestre de Vauban","Ferdinand de Lesseps","Jean-Rodolphe Perronet","Pierre-Paul Riquet"],3,4],
-  ["Géographie","Sur quelle île la réserve de Scandola partage-t-elle le site du golfe de Porto avec les calanques de Piana ?",["La Corse","La Sardaigne","La Sicile","Majorque"],0,4]
+  ["Géographie","Sur quelle île la réserve de Scandola partage-t-elle le site du golfe de Porto avec les calanques de Piana ?",["La Corse","La Sardaigne","La Sicile","Majorque"],0,4],
+  ["Culture","Au comptoir du village d’Astérix, à quel druide demanderais-tu une tournée de potion magique ?",["Abraracourcix","Panoramix","Assurancetourix","Ordralfabétix"],1,1],
+  ["Culture","Où Pikachu cache-t-il ses deux poches électriques rouges ?",["Sur ses épaules","Au bout des oreilles","Sous ses pattes","Sur ses joues"],3,1],
+  ["Gastronomie","Quelle pièce de vélo a inspiré la forme du gâteau Paris-Brest ?",["La roue","La selle","Le guidon","La pédale"],0,2],
+  ["Gastronomie","En escale à Bordeaux, quel petit gâteau caramélisé local commander avec son café ?",["Un kouign-amann","Un calisson","Un cannelé","Un financier"],2,1],
+  ["Gastronomie","À Strasbourg, quel légume fait-on fermenter pour préparer une choucroute d’Alsace ?",["Le poireau","Le chou","Le céleri","Le fenouil"],1,2],
+  ["Culture","Dans quel village peut-on traverser le pont japonais du jardin d’eau de Claude Monet ?",["Auvers-sur-Oise","Barbizon","Giverny","Pont-Aven"],2,3],
+  ["Culture","Dans la BD Peanuts, où Snoopy installe-t-il sa machine à écrire pour se lancer dans le roman ?",["Sur le toit de sa niche","Dans la cabane de Lucy","Sur un banc de touche","Au pied du piano de Schroeder"],0,3],
+  ["Gastronomie","À Marseille, quelle sauce accompagne les croûtons aillés de la bouillabaisse ?",["La gribiche","La béarnaise","La bordelaise","La rouille"],3,3],
+  ["Culture","Dans les aventures de quel duo les Schtroumpfs font-ils leur première apparition en 1958 ?",["Spirou et Fantasio","Johan et Pirlouit","Boule et Bill","Blake et Mortimer"],1,4],
+  ["Gastronomie","À Marennes-Oléron, quelle microalgue donne leur couleur aux huîtres fines de claires vertes ?",["La spiruline","La chlorelle","La navicule bleue","La dunaliella"],2,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];

@@ -140,3 +140,10 @@ test('Patrimoine rochefortais — réponses historiques stables sans dévoiler l
   }
   assert.doesNotMatch(bank[846][0],/corderie|cordage/i);
 });
+
+test('Les questions de gastronomie et culture conservent leurs réponses de référence',()=>{
+  for(const [id,answer] of [[857,'La roue'],[861,'Sur le toit de sa niche'],[864,'La navicule bleue']]){
+    const [,options,correct]=bank[id];
+    assert.equal(options[correct],answer);
+  }
+});

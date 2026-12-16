@@ -206,3 +206,9 @@ Le plan comptait 254 places avant ajout et 244 après. Sur 845 entrées, 89 sont
 Les identifiants 845 à 854 ajoutent cinq questions d’histoire et cinq de géographie, dont trois sur l’Hermione, la Corderie royale et l’île d’Aix. Les fiches donnent les références de Rochefort Océan et de l’UNESCO consultées via leurs extraits indexés. Le nom de la manufacture est réservé à l’explication de la question 846 pour ne pas suggérer sa production.
 
 Le plan laissait 244 places avant le lot et 234 après. Les dix ajouts vérifiés se répartissent en cinq faciles, trois intermédiaires et deux difficiles. Sur 855 entrées, 766 sont actives (383 faciles, 230 intermédiaires, 153 difficiles) et 89 archivées. Parmi les actives, 386 sont vérifiées et 380 restent à documenter. Les 845 anciennes entrées sont inchangées.
+
+## 16 décembre 2026 — gastronomie et culture populaire
+
+Les identifiants 855 à 864 ajoutent cinq questions de gastronomie et cinq de culture. Le lot comprend cinq faciles, trois intermédiaires et deux difficiles, avec notamment les huîtres de Marennes-Oléron et les débuts des Schtroumpfs. Les dix fiches indiquent les explications, les dates et les références consultées via leurs extraits indexés, dont l’INAO, Peanuts et Dupuis.
+
+Le plan laissait 234 places avant ajout et 224 après. Les 855 anciennes entrées sont inchangées. Sur 865 entrées, 776 sont actives (388 faciles, 233 intermédiaires, 155 difficiles) et 89 archivées. Les 396 vérifications comprennent les dix nouvelles questions. Il reste 380 fiches à documenter.
