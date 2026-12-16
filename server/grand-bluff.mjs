@@ -186,8 +186,12 @@ export function grandBluff(players,{clock=Date.now}={}){
         fooled
       };
     }
-    if(view.phase==='story'&&view.seat===view.narrator)
-      view.inspiration=prompts[view.seat%prompts.length];
+    if(view.phase==='story'&&view.seat===view.narrator){
+      // Three disjoint draws per narrator for a table of up to ten players.
+      // Fresh array on each read, stable order even after a reconnect.
+      view.inspirations=Array.from({length:3},(_,i)=>prompts[(3*view.seat+i)%prompts.length]);
+      view.inspiration=view.inspirations[0];
+    }
     if(view.phase==='reveal')view.canAdvance=view.seat===0;
     return view;
   }

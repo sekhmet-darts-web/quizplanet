@@ -123,27 +123,39 @@ test('au moins cinquante amorces courtes et distinctes pour le téléphone',()=>
   }
 });
 
-test('dix idées privées distinctes, stables à la reconnexion, libres de toute obligation',()=>{
+test('trente idées privées distinctes pour dix joueurs, stables à la reconnexion, libres de toute obligation',()=>{
   const table=Array.from({length:10},(_,i)=>({uid:'uid'+i,name:'Nom'+i}));
   const game=grandBluff(table);
   const seen=new Set();
   for(const [i,{uid}] of table.entries()){
     const round=i+1;
-    const idea=game.phone(uid).inspiration;
-    assert.ok(inspirations.includes(idea));
-    assert.equal(game.phone(uid).inspiration,idea);
-    seen.add(idea);
-    assert.ok(!('inspiration' in game.display()));
-    for(const other of table)if(other.uid!==uid)
-      assert.ok(!('inspiration' in game.phone(other.uid)));
+    const view=game.phone(uid);
+    assert.equal(view.inspirations.length,3);
+    assert.equal(view.inspiration,view.inspirations[0]);
+    for(const idea of view.inspirations){
+      assert.ok(inspirations.includes(idea));
+      seen.add(idea);
+    }
+    const original=view.inspirations.slice();
+    view.inspirations[1]='changement local';
+    assert.deepEqual(game.phone(uid).inspirations,original);
+    const noHints=v=>{
+      assert.ok(!('inspiration' in v));
+      assert.ok(!('inspirations' in v));
+    };
+    noHints(game.display());
+    for(const other of table)if(other.uid!==uid)noHints(game.phone(other.uid));
     game.act(uid,{type:'story',story,trueStory:true,round});
     assert.equal(game.display().story,story);
-    assert.ok(!('inspiration' in game.phone(uid)));
+    noHints(game.display());
+    for(const player of table)noHints(game.phone(player.uid));
     for(const other of table)if(other.uid!==uid)
       game.act(other.uid,{type:'vote',round,guess:false});
+    noHints(game.display());
+    for(const player of table)noHints(game.phone(player.uid));
     if(round<table.length)game.act(table[0].uid,{type:'suite',round});
   }
-  assert.equal(seen.size,10);
+  assert.equal(seen.size,30);
   assert.equal(game.display().phase,'fin');
 });
 
@@ -180,6 +192,7 @@ test('Narrateur absent, vote incomplet et hôte parti, puis dernière manche val
   t++;
   assert.throws(()=>game.act('private0',{type:'story',story,round:1,trueStory:false}));
   assert.equal(game.display().skipped,'récit absent');
+  assert.ok(!('inspirations' in game.phone('private0')));
   assert.equal(game.display().deadline,t+12000);
   assert.equal(game.phone('private0').canAdvance,true);
   t+=12000;
@@ -197,7 +210,7 @@ test('Narrateur absent, vote incomplet et hôte parti, puis dernière manche val
   for(const uid of ['private0','private1','private2']){
     const v=game.phone(uid);
     assert.equal(v.score,0);
-    for(const key of ['story','trueStory','fooled','points','received','hasVoted','inspiration','votes']){
+    for(const key of ['story','trueStory','fooled','points','received','hasVoted','inspiration','inspirations','votes']){
       assert.ok(!(key in v));
       assert.ok(!(key in game.display()));
     }

@@ -24,6 +24,7 @@ export function aCote(players,{clock=Date.now}={}){
   const hands=ids.map(()=>deck.splice(0,5)),scores=ids.map(()=>0);
   let round=1, phase='choix', choices=[], votes=[], results=[];
   const bestLines=[];
+  const notebooks=ids.map(()=>[]);
   let deadline=nowMs()+30000, skipped=null;
   function nowMs(){
     const t=clock();
@@ -36,7 +37,9 @@ export function aCote(players,{clock=Date.now}={}){
     results=reason?[]:choices.map(({i,card},j)=>{
       const points=votes.filter(b=>b.index===j).length;
       scores[i]+=points;
-      return {name:names[i],line:prompts[round-1].replace('___',card),points};
+      const line=prompts[round-1].replace('___',card);
+      notebooks[i].push({round,line,points});
+      return {name:names[i],line,points};
     });
     // Keep only lines already revealed in a valid verdict.
     for(const {name,line,points} of results){
@@ -104,6 +107,7 @@ export function aCote(players,{clock=Date.now}={}){
       v.own=choices.findIndex(c=>c.i===i);
     }
     if(phase==='verdict')v.canAdvance=i===0;
+    if(phase==='fin')v.myLines=structuredClone(notebooks[i]);
     return v;
   }
   function act(uid,request){

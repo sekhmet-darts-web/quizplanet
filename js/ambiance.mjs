@@ -77,7 +77,19 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
       add('h2',mine?'À toi de raconter !':v.names[v.narrator]+' raconte');
       if(!mine)add('p','Une anecdote se prépare…');
       else{
-        if(v.inspiration)add('p','Besoin d’une idée ? '+v.inspiration);
+        const ideas=v.inspirations??(v.inspiration?[v.inspiration]:[]);
+        if(ideas.length){
+          let index=0;
+          const prompt=add('p','Besoin d’une idée ? '+ideas[0]);
+          prompt.setAttribute?.('aria-live','polite');
+          if(ideas.length>1){
+            const another=button('Autre idée · 1 / '+ideas.length,()=>{
+              index=(index+1)%ideas.length;
+              prompt.textContent='Besoin d’une idée ? '+ideas[index];
+              another.textContent='Autre idée · '+(index+1)+' / '+ideas.length;
+            },true);
+          }
+        }
         const label=add('label','Ton anecdote · 280 caractères maximum');
         const field=add('textarea','',label);
         field.maxLength=280;
@@ -120,6 +132,14 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
   if(phase==='fin')add('h2',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
   else if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
   else if(phase==='reveal')add('p','La manche suivante démarrera automatiquement.');
+  if(phase==='fin'&&v.kind==='a-cote'&&v.myLines?.length){
+    const mine=add('details','');
+    add('summary','Mes répliques',mine);
+    for(const entry of v.myLines){
+      add('small','Manche '+entry.round+' · '+entry.points+' voix',mine);
+      add('p',entry.line,mine);
+    }
+  }
   if(phase==='fin'&&v.bestLines?.length){
     const list=add('details','');
     add('summary',v.bestLines.length===1?'La réplique de la soirée':'Les répliques de la soirée · '+v.bestLines.length+' ex æquo',list);

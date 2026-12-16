@@ -111,3 +111,31 @@ test('Les meilleures répliques sont repliables et réservées au résultat fina
   assert.ok(s.find('Une olive')&&s.find('Du pain'));
   assert.ok(!screen({...v,phase:'verdict'}).find('Une olive'));
 });
+
+test('Bluff, changer d’idée ne transmet rien et préserve le brouillon',()=>{
+  const v={kind:'grand-bluff',phase:'story',round:2,seat:1,narrator:1,names:['A','B','C'],
+    score:0,inspirations:['Concert','Camping','Bowling']};
+  const s=screen(v);
+  const field=s.nodes.find(n=>n.tag==='textarea');
+  field.value='Hier soir…';
+  const hint=s.find('Besoin d’une idée ? Concert');
+  const next=s.find('Autre idée · 1 / 3');
+  for(const item of ['Camping','Bowling','Concert']){
+    next.click();
+    assert.equal(hint.textContent,'Besoin d’une idée ? '+item);
+  }
+  assert.equal(field.value,'Hier soir…');
+  assert.deepEqual(s.commands,[]);
+  for(const seat of [-1,0])assert.ok(!screen({...v,seat}).nodes.some(n=>/Concert|Autre idée/.test(n.text)));
+});
+
+test('Carnet privé des répliques accessible uniquement à la fin',()=>{
+  const v={kind:'a-cote',phase:'fin',names:['A','B','C'],results:[],scores:[0,1,2],winners:['C'],
+    myLines:[{round:2,line:'Un drôle de refrain',points:0}]};
+  const s=screen(v);
+  assert.equal(s.find('Mes répliques').tag,'summary');
+  assert.ok(s.find('Manche 2 · 0 voix'));
+  assert.ok(s.find('Un drôle de refrain'));
+  assert.ok(!screen({...v,phase:'verdict'}).find('Mes répliques'));
+  assert.ok(!screen({...v,myLines:undefined}).find('Mes répliques'));
+});
