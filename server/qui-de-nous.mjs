@@ -45,7 +45,27 @@ export const questions=Object.freeze([
   'Qui de nous inventerait un hymne national pour la table du fond ?',
   'Qui de nous pourrait faire applaudir une machine à café après un expresso réussi ?',
   'Qui de nous lancerait une collecte pour offrir un manteau au bonhomme de neige ?',
-  'Qui de nous résoudrait un mystère de chaussette disparue avec un tableau en liège et du fil rouge ?'
+  'Qui de nous résoudrait un mystère de chaussette disparue avec un tableau en liège et du fil rouge ?',
+  'Qui de nous aurait encore un Tamagotchi bien nourri au fond d’un tiroir ?',
+  'Qui de nous pourrait ouvrir un musée avec les objets trouvés dans ses poches ?',
+  'Qui de nous improviserait une visite guidée de Rochefort depuis le petit train du manège ?',
+  'Qui de nous commanderait un verre d’eau avec un petit parasol pour se sentir en vacances ?',
+  'Qui de nous soufflerait sur une carte bancaire qui ne passe pas, comme sur une vieille cartouche ?',
+  'Qui de nous inviterait le chien du bar à choisir son partenaire de pétanque ?',
+  'Qui de nous apporterait une loupe pour lire les règles du mini-golf ?',
+  'Qui de nous aurait une playlist de secours pour les pannes de blind test ?',
+  'Qui de nous ferait pousser du basilic dans la coupe gagnée au tournoi de fléchettes ?',
+  'Qui de nous réussirait à faire rire la personne chargée de la photo du passeport ?',
+  'Qui de nous se souviendrait des répliques du film, y compris du message anti-piratage de la VHS ?',
+  'Qui de nous apprendrait à dire « encore une partie » en douze langues avant de partir en voyage ?',
+  'Qui de nous donnerait des conseils de stationnement à un robot aspirateur ?',
+  'Qui de nous sortirait un jeu de cartes dès que le feu piéton passe au rouge ?',
+  'Qui de nous se ferait offrir la recette du cocktail en échange de celle de son gâteau au yaourt ?',
+  'Qui de nous pourrait reproduire le bruit du modem des années 90 à la demande ?',
+  'Qui de nous tiendrait la porte du bar à quelqu’un encore de l’autre côté de la place ?',
+  'Qui de nous ferait une haie d’honneur à la première pizza de la soirée ?',
+  'Qui de nous achèterait un canard de bain pour tester la marée dans le port ?',
+  'Qui de nous aurait déjà prévu le signe de ralliement du groupe en cas de brouillard en terrasse ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.

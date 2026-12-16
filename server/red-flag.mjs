@@ -37,7 +37,21 @@ export const talents = Object.freeze([
   'sait calmer un distributeur de boissons qui a avalé une pièce',
   'fait des imitations de mouettes qui attirent les touristes',
   'trouve le bon câble dès la première fouille du tiroir',
-  'fait rire toute une salle avec une seule marionnette en chaussette'
+  'fait rire toute une salle avec une seule marionnette en chaussette',
+  'sait caler une table bancale avec un seul pli de ticket de caisse',
+  'trouve un nom d’équipe qui fait rire même les adversaires',
+  'te souffle la bonne sortie aux fléchettes avant que tu aies fini de compter',
+  'peut sauver un karaoké en panne en faisant les chœurs et la guitare',
+  'a toujours de quoi enlever une tache de café sur une chemise blanche',
+  'sait ouvrir une bouteille de limonade avec une autre bouteille de limonade',
+  'connaît le coin de la plage où les sandwichs restent sans sable',
+  'déniche des places côte à côte quand le cinéma affiche complet',
+  'écrit des mots d’excuse que même la boulangère garde en souvenir',
+  'réussit les ricochets avec des galets que tout le monde a rejetés',
+  'sait remettre une chaîne de vélo sans se salir les mains',
+  'fait tenir le matériel de tout un groupe de rock dans une Twingo',
+  'fabrique des roses en serviette qui tiennent debout dans un dé à coudre',
+  'organise des fêtes surprises sans vendre la mèche sur le groupe de discussion'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -75,7 +89,21 @@ export const quirks = Object.freeze([
   'note ses rêves sur le calendrier partagé du bureau',
   'prend la température des olives avant de les servir',
   'annonce le prix de chaque objet comme dans un téléachat',
-  'lance un compte à rebours de dix secondes avant chaque selfie'
+  'lance un compte à rebours de dix secondes avant chaque selfie',
+  'fait signer des autographes aux gens qui gagnent au ticket à gratter',
+  'réserve le micro du karaoké pour lire ses conditions générales',
+  'te demande de garder sa place au comptoir pendant ses deux semaines de congés',
+  'inscrit son prénom sur les frites les plus longues pour éviter tout litige',
+  'fait goûter l’eau du robinet avant de commander la carafe',
+  'tient à finir la face B de sa cassette avant de couper le moteur',
+  'a mis une photo de son ex au dos de sa carte de fidélité',
+  'entame tous les fromages par le milieu',
+  'sort un mètre ruban dès que quelqu’un propose de se partager un dessert',
+  'imprime les captures d’écran pour te montrer les vidéos',
+  'vient au blind test avec une cloche de vache en guise de buzzer',
+  'se fait appeler par son classement au bowling',
+  'refuse de rendre la monnaie tant que tu n’as pas deviné dans quelle main elle est',
+  'laisse des avis en ligne sur les canapés où on lui propose de dormir'
 ]);
 
 function sample(items){

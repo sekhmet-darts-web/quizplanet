@@ -5,9 +5,12 @@ import {dilemme,dilemmes} from './dilemme.mjs';
 const players=Array.from('ABCD',name=>({uid:'secret'+name,name}));
 const vote=(index,guess,round=1)=>({type:'vote',round,index,guess});
 test('Dilemmes variés et cinq manches distinctes, pronostic indépendant du choix, ex æquo',()=>{
-  assert.ok(dilemmes.length>=45);
+  assert.ok(dilemmes.length>=65);
   assert.ok(dilemmes.every(pair=>pair.length===2));
-  assert.equal(new Set(dilemmes.flat().map(s=>s.trim().normalize().toLowerCase())).size,dilemmes.length*2);
+  const options=dilemmes.flat();
+  assert.ok(options.every(s=>s.trim()===s&&s.length>0&&s.length<=80));
+  const keys=options.map(s=>s.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,''));
+  assert.equal(new Set(keys).size,dilemmes.length*2);
   const a=dilemme(players.slice(0,3)),seen=new Set();
   for(let round=1;round<=5;round++){
     assert.ok(!('scores' in a.phone('secretB')));

@@ -44,9 +44,14 @@ test('Qui de nous — moins de trois bulletins, aucun résultat ni point',()=>{
   assert.deepEqual(a.display().scores,[2,1,0,0]);
 });
 
+test('Qui de nous — au moins 65 questions distinctes même sans ponctuation ni accents',()=>{
+  assert.ok(questions.length>=65);
+  for(const q of questions)assert.match(q,/^Qui de nous .+ \?$/);
+  const keys=questions.map(q=>q.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,''));
+  assert.equal(new Set(keys).size,questions.length);
+});
+
 test('Qui de nous — cinq questions distinctes, ex æquo et aucun bonus de vitesse',()=>{
-  assert.ok(questions.length>=45);
-  assert.equal(new Set(questions.map(q=>q.trim().normalize().toLowerCase())).size,questions.length);
   const a=fixture(3),seen=new Set();
   for(let round=1;round<=5;round++){
     seen.add(a.display().question);

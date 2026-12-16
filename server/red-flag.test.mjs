@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {redFlag,talents,quirks} from './red-flag.mjs';
 
-test('Red Flag — au moins 1296 combinaisons de traits distincts',()=>{
-  assert.ok(talents.length>=36 && quirks.length>=36);
-  const traits=[...talents,...quirks].map(s=>s.trim().normalize().toLowerCase());
+test('Red Flag — au moins 2 500 combinaisons de traits distincts',()=>{
+  assert.ok(talents.length>=50 && quirks.length>=50);
+  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+  const traits=[...talents,...quirks].map(normalize);
   assert.ok(traits.every(Boolean));
   assert.equal(new Set(traits).size,traits.length);
+  const portraits=talents.flatMap(t=>quirks.map(q=>normalize('Cette personne '+t+', mais '+q+'.')));
+  assert.equal(new Set(portraits).size,talents.length*quirks.length);
 });
 
 const players=['A','B','C','D'].map(name=>({name:'joueur-'+name,uid:'private-'+name}));
