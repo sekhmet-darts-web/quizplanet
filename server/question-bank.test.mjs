@@ -167,3 +167,13 @@ test('Repérer les mêmes choix et la même réponse malgré un ordre différent
     if(ids.length>1)t.diagnostic('Même corrigé et mêmes choix · ID '+ids.join(', '));
   }
 });
+
+test('Sport et culture générale — les dix réponses restent associées aux bons identifiants',()=>{
+  const answers=['Le meilleur grimpeur','40','Tu remportes la manche','Sur une île déserte','La tour',
+    'Tony Parker','Hyrule','Les années 1990','L’Alexandra Palace','1958'];
+  answers.forEach((answer,i)=>{
+    const [,options,correct]=bank[875+i];
+    assert.equal(options[correct],answer,'#'+(875+i));
+  });
+  assert.doesNotMatch(bank[883][0],/alexandra|ally pally/i);
+});
