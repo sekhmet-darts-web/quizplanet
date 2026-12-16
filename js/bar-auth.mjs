@@ -69,7 +69,45 @@ export function recentTables(root,read){
   }
 }
 
+// A suggestion opens the description only. No account, room or usage event.
+export function suggestGame(root,random=Math.random){
+  const panel=root.querySelector('#suggest');
+  const size=panel.querySelector('select');
+  const draw=panel.querySelector('button');
+  const message=panel.querySelector('[role=status]');
+  const cards=[...root.querySelectorAll('.game[data-game]')];
+  let remaining=[],last;
+  function eligible(){
+    return cards.filter(card=>size.value==='regular'||
+      (card.dataset.game==='comptoir'?size.value==='large':size.value==='three'));
+  }
+  function reset(){
+    remaining=eligible();
+    last=null;
+    draw.disabled=!remaining.length;
+    draw.textContent='Proposer un jeu';
+    message.textContent=size.value==='small'?'Il faut au moins trois joueurs pour ces jeux.':
+      size.value==='large'?'Une seule grande table au Comptoir ou plusieurs petits groupes.':'';
+  }
+  size.onchange=reset;
+  draw.onclick=()=>{
+    if(!remaining.length)remaining=eligible();
+    if(!remaining.length)return;
+    const pool=remaining.length>1?remaining.filter(card=>card!==last):remaining;
+    last=pool[Math.floor(random()*pool.length)];
+    remaining=remaining.filter(card=>card!==last);
+    for(const card of cards)card.open=card===last;
+    message.textContent='Suggestion · '+last.querySelector('summary b').textContent;
+    draw.textContent=size.value==='large'?'Voir la fiche':'Autre idée';
+    last.querySelector('summary').focus();
+    last.scrollIntoView?.({block:'nearest'});
+  };
+  reset();
+  panel.hidden=false;
+}
+
 export async function menu(){
+  suggestGame(document);
   const status=document.querySelector('#status'),form=document.querySelector('form');
   const exit=document.querySelector('#exit');
   try{
