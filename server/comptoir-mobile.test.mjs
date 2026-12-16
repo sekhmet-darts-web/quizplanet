@@ -35,7 +35,7 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {storage,document,button,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
+  return {storage,document,button,inviteLink:()=>all().find(n=>n.readOnly)?.value,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -63,9 +63,10 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
   const game=()=>store.read(store.codes()[0]).game;
   await clients.a.poll();
   await clients.a.click('Afficher mon QR code');
-  assert.ok(clients.a.text().includes('https://quiz.example/comptoir.html#'+store.codes()[0]));
+  assert.equal(clients.a.inviteLink(),'https://quiz.example/comptoir.html#'+store.codes()[0]);
   assert.ok(!clients.b.button('Afficher mon QR code'));
   await clients.a.click('Masquer mon QR code');
+  assert.equal(clients.a.inviteLink(),undefined);
   assert.ok(!clients.a.text().includes('https://'));
   await clients.a.click('Lancer la partie');
   assert.equal(game().round.seconds,30);

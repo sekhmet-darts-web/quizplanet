@@ -52,7 +52,7 @@ button.card.open{background:#acefd7;color:#241526}
 </main>
 <script type="module">
 import {mount} from './js/comptoir-mobile.mjs';
-import {play} from './js/bar-auth.mjs';
-play(token=>mount(token));
+import {play,copyControl} from './js/bar-auth.mjs';
+play(token=>mount(token,copyControl));
 </script>
 </html>

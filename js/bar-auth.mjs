@@ -103,3 +103,27 @@ export async function menu(){
     };
   }catch{status.textContent='Connexion au bar indisponible. Recharge la page depuis le lien du bar.';}
 }
+
+// Called only inside the private QR panel, after an explicit invitation request.
+export function copyControl(add,box,field,env=globalThis){
+  const copy=add('button','Copier le lien',box);
+  copy.type='button';
+  copy.className='alt';
+  const status=add('small','',box);
+  status.setAttribute('role','status');
+  copy.onclick=async()=>{
+    if(!copy.isConnected||env.document.hidden||copy.disabled)return;
+    copy.disabled=true;
+    status.textContent='';
+    try{
+      await env.navigator.clipboard.writeText(field.value);
+      status.textContent='Lien copié. Envoie-le uniquement à tes invités.';
+    }catch{
+      if(copy.isConnected&&!env.document.hidden){
+        field.focus();
+        field.select();
+        status.textContent='Copie le lien sélectionné avec le menu de ton téléphone.';
+      }
+    }finally{copy.disabled=false;}
+  };
+}

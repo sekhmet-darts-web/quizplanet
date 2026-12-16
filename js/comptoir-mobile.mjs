@@ -1,6 +1,6 @@
 // The host supplies a fresh token for the current authenticated player.
 // Store only the room code in this tab, never a card, ballot or credential.
-export function mount(getToken){
+export function mount(getToken,copyControl){
   const area=document.querySelector('#play'), notice=document.querySelector('#notice');
   const room=document.querySelector('#room');
   const key='qp-comptoir';
@@ -216,7 +216,12 @@ export function mount(getToken){
         const img=add('img','',invitation);
         img.alt='Invitation à la table '+code;
         img.src=data.image;
-        add('p',data.link,invitation);
+        const link=add('input','',add('label','Lien de la table',invitation));
+        link.readOnly=true;
+        link.value=data.link;
+        link.onclick=()=>link.select();
+        copyControl?.(add,invitation,link);
+        add('p','Partage ce lien uniquement avec tes invités.',invitation);
         invitation.show.textContent='Masquer mon QR code';
         notice.textContent='';
         return;

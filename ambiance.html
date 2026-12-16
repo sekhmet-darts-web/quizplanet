@@ -43,7 +43,7 @@ section img{display:block;width:min(100%,287px);height:auto;margin:12px auto}
 <script type="module">
 import {mount} from './js/ambiance.mjs';
 import {renderNew} from './js/ambiance-nouveaux.mjs';
-import {play} from './js/bar-auth.mjs';
-play(token=>mount(token,renderNew));
+import {play,copyControl} from './js/bar-auth.mjs';
+play(token=>mount(token,renderNew,copyControl));
 </script>
 </html>
