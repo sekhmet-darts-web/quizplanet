@@ -112,11 +112,15 @@ test('tables isolées, commandes périmées, récupération du téléphone et ex
   assert.equal(other.phone('private0').score,0);
 });
 
-test('trente amorces courtes et distinctes pour le téléphone',()=>{
-  assert.equal(inspirations.length,30);
+test('au moins cinquante amorces courtes et distinctes pour le téléphone',()=>{
+  assert.ok(inspirations.length>=50);
   const normalized=inspirations.map(line=>line.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,inspirations.length);
-  for(const line of inspirations)assert.ok(line.trim()&&line.length<=90);
+  for(const line of inspirations){
+    assert.ok(line.trim()&&line.length<=90,line);
+    assert.equal(line,line.trim());
+    assert.doesNotMatch(line,/[\r\n]/);
+  }
 });
 
 test('dix idées privées distinctes, stables à la reconnexion, libres de toute obligation',()=>{

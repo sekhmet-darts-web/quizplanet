@@ -32,7 +32,28 @@ export const inspirations=Object.freeze([
   'La fois où tu as pris la parole au mauvais enterrement de vie de garçon.',
   'Une annonce de vente entre particuliers qui a fini en amitié.',
   'La pire chose que tu aies tenté de réparer avec du scotch.',
-  'Un appel en visio qui aurait mérité un pantalon.'
+  'Un appel en visio qui aurait mérité un pantalon.',
+
+  'Ce que tu as enregistré par erreur sur la cassette du mariage de tes parents.',
+  'La promesse que tu as faite en échange de la dernière pièce pour le baby-foot.',
+  'Un mot dans ton carnet de liaison que toute la famille connaît encore par cœur.',
+  'La fois où les deux équipes t’ont applaudi aux fléchettes.',
+  'Un secret de famille découvert en rembobinant le répondeur.',
+  'Ce que tu as troqué dans la cour de récré contre une carte introuvable.',
+  'Le jour où tu as dû finir un concert à la place du batteur.',
+  'Une idée de génie griffonnée sur un sous-bock que tu as vraiment réalisée.',
+  'La fois où tu as reconnu ton prof de maths sous un déguisement.',
+  'Un trajet en train passé à garder le drôle de bagage de ton voisin.',
+  'Le slow que tu as dû danser avec une béquille.',
+  'Une conversation qui a commencé parce que vous aviez le même tatouage.',
+  'La fois où tu as lancé une ola dans une salle presque vide.',
+  'Ce qui a valu à ta table une tournée de jus de tomate.',
+  'Le jour où ton petit frère a effacé six mois de partie sur ta console.',
+  'Un objet de camping que tu as dû rendre au commissariat.',
+  'La fois où ta sonnerie de portable a déclenché une chorégraphie.',
+  'Une légende de quartier dont tu es à l’origine.',
+  'Le plat que tu as commandé pendant des années sans savoir ce qu’il contenait.',
+  'Le dimanche où tu as vu ton vélo à vendre à la brocante.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
