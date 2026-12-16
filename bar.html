@@ -29,6 +29,20 @@
 </section>
 <h1>On joue à quoi ?</h1>
 <p class="intro">Touche un titre pour découvrir le jeu.</p>
+<div id="suggest" hidden>
+<label for="group-size">Vous hésitez ?</label>
+<div>
+<select id="group-size" aria-label="Nombre de joueurs">
+<option value="" selected>On est combien ?</option>
+<option value="small">1 ou 2 joueurs</option>
+<option value="three">3 joueurs</option>
+<option value="regular">4 à 10 joueurs</option>
+<option value="large">11 joueurs ou plus</option>
+</select>
+<button type="button" class="alt" disabled>Proposer un jeu</button>
+</div>
+<p role="status"></p>
+</div>
 <nav aria-label="Les jeux du bar">
 <details class="game" name="games" data-game="a-cote">
 <summary><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M4 13 7 3l14 4-2 6M10 10l17-4 5 21-17 4z M17 17l3-1-1 5m5-6 3-1-1 5"/></svg>

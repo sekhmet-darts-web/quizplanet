@@ -52,3 +52,11 @@ progress{accent-color:var(--jade)}
 #recent a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:10px 12px;margin:6px 0;border-radius:10px;background:var(--bg);color:var(--gold);font-weight:700;text-decoration:none}
 #recent a::after{content:'→';font-size:1.3rem}
 #recent small{display:block;line-height:1.4;margin-top:8px}
+
+#suggest{margin:0 0 16px}
+#suggest label{display:block;color:var(--gold);font-weight:650}
+#suggest div{display:grid;grid-template-columns:1.15fr 1fr;gap:8px}
+#suggest select,#suggest button{margin:6px 0;min-width:0;padding:9px;font-size:.92rem}
+#suggest p{margin:3px 0;font-size:.9rem}
+#suggest p:empty{display:none}
+@media(max-width:350px){#suggest div{grid-template-columns:1fr;gap:0}}

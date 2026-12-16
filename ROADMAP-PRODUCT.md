@@ -194,3 +194,9 @@ Pour les six jeux d’ambiance, le propriétaire peut ouvrir son QR privé puis 
 Dans les six salons, chaque membre peut modifier son propre pseudo avant le lancement. Le serveur vérifie la présence ou l’invitation, refuse un nom déjà pris et conserve la place, le rôle et la date d’expiration du salon. Le pseudo est figé au démarrage.
 
 Sur téléphone uniquement, Le Dilemme affiche les bons pronostics sur les manches évaluables. Red Flag affiche la fréquence des accords avec la majorité, sans classement. Les égalités, absences et manches sans quorum sont exclues de ces comparaisons. Les bilans individuels ne figurent pas dans la vue commune (fb70ef3).
+
+### 16 décembre 2026 — Suggestions de jeux et souvenirs de partie
+
+Le menu propose une fiche au hasard selon la taille de la table. À trois, cinq jeux sont possibles. De quatre à dix, les six sont proposés. Au-delà, le menu suggère le Comptoir ou de se répartir en plusieurs groupes. Le moteur du Comptoir ne fixe pas de plafond explicite. Les grandes tables restent à tester sur place. Les suggestions ne se répètent pas avant épuisement des fiches compatibles. Changer de tranche relance le tirage. Aucune suggestion ne crée de salle ni ne constitue une mesure d’usage.
+
+Sur téléphone, Le Grand Bluff permet de relire les récits dévoilés après un scrutin complet. Qui de nous ? regroupe les questions où le joueur arrive en tête, égalités comprises. Les deux bilans excluent les manches annulées et restent absents de la vue commune (c397057).

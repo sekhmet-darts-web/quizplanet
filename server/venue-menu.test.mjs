@@ -62,3 +62,44 @@ test('Reprise depuis le menu, liens sans code, sans divulgation après déconnex
   refresh();
   assert.ok(panel.hidden);
 });
+
+import {suggestGame} from '../js/bar-auth.mjs';
+
+test('Suggestions locales sans lancement, selon la taille de la table et sans répétition avant épuisement',async()=>{
+  const html=await readFile(new URL('../bar.html',import.meta.url),'utf8');
+  assert.match(html,/id="suggest" hidden/);
+  const size={value:''},draw={},status={};
+  const panel={querySelector:s=>({select:size,button:draw,'[role=status]':status})[s]};
+  let focused;
+  const cards=[...html.matchAll(/data-game="([^"]+)"/g)].map(([,game])=>({
+    dataset:{game},querySelector(s){
+      if(s==='summary')return {focus(){focused=game;}};
+      assert.equal(s,'summary b');
+      return {textContent:game};
+    }
+  }));
+  suggestGame({querySelector:()=>panel,querySelectorAll:()=>cards},()=>0);
+  assert.equal(panel.hidden,false);
+  assert.equal(draw.disabled,true);
+  function choose(value){size.value=value;size.onchange();}
+  function next(){
+    draw.onclick();
+    assert.deepEqual(cards.filter(c=>c.open).map(c=>c.dataset.game),[focused]);
+    assert.ok(status.textContent.includes(focused));
+    return focused;
+  }
+  choose('small');
+  assert.ok(draw.disabled);
+  draw.onclick();
+  assert.equal(focused,undefined);
+  choose('three');
+  const three=Array.from({length:5},next);
+  assert.equal(new Set(three).size,5);
+  assert.ok(!three.includes('comptoir'));
+  choose('regular');
+  const full=Array.from({length:6},next);
+  assert.equal(new Set(full).size,6);
+  assert.notEqual(next(),full.at(-1));
+  choose('large');
+  assert.equal(next(),'comptoir');
+});
