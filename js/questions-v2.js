@@ -420,7 +420,17 @@ const expansion30 = [
   ["Culture","Dans la BD Peanuts, où Snoopy installe-t-il sa machine à écrire pour se lancer dans le roman ?",["Sur le toit de sa niche","Dans la cabane de Lucy","Sur un banc de touche","Au pied du piano de Schroeder"],0,3],
   ["Gastronomie","À Marseille, quelle sauce accompagne les croûtons aillés de la bouillabaisse ?",["La gribiche","La béarnaise","La bordelaise","La rouille"],3,3],
   ["Culture","Dans les aventures de quel duo les Schtroumpfs font-ils leur première apparition en 1958 ?",["Spirou et Fantasio","Johan et Pirlouit","Boule et Bill","Blake et Mortimer"],1,4],
-  ["Gastronomie","À Marennes-Oléron, quelle microalgue donne leur couleur aux huîtres fines de claires vertes ?",["La spiruline","La chlorelle","La navicule bleue","La dunaliella"],2,4]
+  ["Gastronomie","À Marennes-Oléron, quelle microalgue donne leur couleur aux huîtres fines de claires vertes ?",["La spiruline","La chlorelle","La navicule bleue","La dunaliella"],2,4],
+  ["Cinéma","Dans Gremlins, quelle heure marque le début de l’interdiction de nourrir Gizmo ?",["20 heures","22 heures","Minuit","2 heures du matin"],2,1],
+  ["Cinéma","Dans la bande de Madagascar, quel animal est Marty, le copain du lion Alex ?",["Un zèbre","Une girafe","Un hippopotame","Un lémurien"],0,1],
+  ["Cinéma","Dans Les Dents de la mer de Spielberg, quel animal gâche la baignade à Amity ?",["Une orque","Un crocodile","Un calmar géant","Un grand requin blanc"],3,1],
+  ["Musique","Au blind test, les premières notes de synthé annoncent The Final Countdown. Quel groupe a signé ce tube de 1986 ?",["Bon Jovi","Europe","Scorpions","Toto"],1,2],
+  ["Musique","Qui chante Never Gonna Give You Up, le tube de 1987 sur lequel on tombe en cliquant sur un lien farceur ?",["George Michael","Phil Collins","Rick Astley","Billy Idol"],2,2],
+  ["Cinéma","Dans Retour vers le futur, quelle vitesse le compteur de la DeLorean doit-il afficher pour voyager dans le temps ?",["55 miles par heure","88 miles par heure","100 miles par heure","120 miles par heure"],1,3],
+  ["Cinéma","Aux Oscars de 2002, quel film a battu Monstres et Cie et Jimmy Neutron dans la catégorie du meilleur film d’animation ?",["Shrek","Chicken Run","Le Voyage de Chihiro","L’Âge de glace"],0,3],
+  ["Musique","Quelle chanteuse a fait grimper Girls Just Want to Have Fun à la deuxième place du classement britannique en 1984 ?",["Kim Wilde","Madonna","Bonnie Tyler","Cyndi Lauper"],3,3],
+  ["Musique","Quelle chanson de Barbie a valu à Billie Eilish et Finneas l’Oscar de la chanson originale en 2024 ?",["Dance the Night","What Was I Made For?","I’m Just Ken","Speed Drive"],1,4],
+  ["Musique","Quel producteur des Beatles a signé l’arrangement pour double quatuor à cordes d’Eleanor Rigby ?",["George Martin","Phil Spector","Quincy Jones","Brian Eno"],0,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];

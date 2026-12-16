@@ -212,3 +212,11 @@ Le plan laissait 244 places avant le lot et 234 après. Les dix ajouts vérifié
 Les identifiants 855 à 864 ajoutent cinq questions de gastronomie et cinq de culture. Le lot comprend cinq faciles, trois intermédiaires et deux difficiles, avec notamment les huîtres de Marennes-Oléron et les débuts des Schtroumpfs. Les dix fiches indiquent les explications, les dates et les références consultées via leurs extraits indexés, dont l’INAO, Peanuts et Dupuis.
 
 Le plan laissait 234 places avant ajout et 224 après. Les 855 anciennes entrées sont inchangées. Sur 865 entrées, 776 sont actives (388 faciles, 233 intermédiaires, 155 difficiles) et 89 archivées. Les 396 vérifications comprennent les dix nouvelles questions. Il reste 380 fiches à documenter.
+
+## 16 décembre 2026 — cinéma et musique
+
+Les dix questions 865 à 874 ajoutent cinq sujets de cinéma et cinq de musique (cinq faciles, trois intermédiaires, deux difficiles). Les fiches donnent la date, une explication et la référence consultée via les extraits indexés d’Amblin, DreamWorks, Official Charts, Back to the Future, de l’Académie des Oscars et des Beatles.
+
+Les 865 entrées précédentes sont inchangées. Sur 875 entrées, 786 sont actives (393 faciles, 236 intermédiaires, 157 difficiles) et 89 archivées. Le bilan compte 406 vérifiées et 380 en attente. Le plan passe de 224 à 214 places disponibles.
+
+Le test de banque signale les groupes de questions qui partagent les mêmes choix et la même réponse, quel que soit leur ordre. La comparaison éditoriale reste nécessaire. Par exemple, les questions 145 et 494 portent sur deux romans différents du même auteur. Aucune des dix nouvelles questions ne figure dans les groupes signalés. Aucun retrait automatique.
