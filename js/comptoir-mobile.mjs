@@ -88,7 +88,7 @@ export function mount(getToken,copyControl){
     deadline=v.deadline??v.voteDeadline??v.resumeAt??v.expiresAt;
     clock=null;
     if(v.phase==='lobby'){
-      add('h2','Invite tes amis');
+      add('h2',v.locked?'Inscriptions fermées':'Invite tes amis');
       add('strong',code);
       add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
       add('p',v.names.length+' à table · '+v.names.join(' · '));
@@ -101,9 +101,12 @@ export function mount(getToken,copyControl){
         }
         return send({type:'rename',name});
       },true);
+      if(v.locked)add('p','Seuls les joueurs déjà à table peuvent revenir.');
+      if(v.host)button(v.locked?'Rouvrir les inscriptions':'Verrouiller les inscriptions',
+        ()=>send({type:v.locked?'unlock':'lock'}),true);
       const missing=4-v.names.length;
       if(missing>0)add('p',missing===1?'Il manque une personne.':'Il manque '+missing+' personnes.').className='step';
-      if(v.canInvite&&v.host&&v.remote){
+      if(!v.locked&&v.canInvite&&v.host&&v.remote){
         invitation=add('div','');
         const show=button('Afficher mon QR code',()=>{
           if(invitation.querySelector('img')){
@@ -134,7 +137,7 @@ export function mount(getToken,copyControl){
         add('p','En attente du lancement par l’hôte.');
         button('Quitter la table',()=>send({type:'leave'}),true);
       }
-      meter('Invitation valable encore');
+      meter(v.locked?'Fermeture du salon dans':'Invitation valable encore');
     }else if(v.phase==='finished'){
       add('h2',v.result.winner?'Victoire · '+v.result.winner:'Match nul');
       add('p','Fin de partie · Manche '+v.roundNumber).className='step';

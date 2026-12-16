@@ -58,7 +58,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       const view=spectator?publicRound(game.round):playerRound(game.round,uid);
       return {...view,...summary(game),spectator};
     }
-    return {phase:'lobby',myName:game.players[uid].name,expiresAt:game.createdAt+lobbyMs,names:Object.values(game.players).map(p=>p.name),
+    return {phase:'lobby',locked:game.locked===true,myName:game.players[uid].name,expiresAt:game.createdAt+lobbyMs,names:Object.values(game.players).map(p=>p.name),
       host:uid===game.owner,remote:game.inviteVenue===venueId};
   }
   function create(uid,name,onsite=false){
@@ -113,6 +113,13 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       store.write(code,version,game);
       return {phase:'closed'};
     }
+    if(type==='lock'||type==='unlock'){
+      check(uid,'liveState',game,onsite);
+      if(game.phase!=='lobby'||game.owner!==uid)throw Error('Accès refusé');
+      game.locked=type==='lock';
+      store.write(code,version,game);
+      return state(game,uid);
+    }
     if(type==='rename'){
       check(uid,'liveState',game,onsite);
       if(game.phase!=='lobby')throw Error('Accès refusé');
@@ -134,6 +141,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     }
     if(type==='join'){
       if(Object.hasOwn(game.players,uid))return state(game,uid);
+      if(game.locked)throw Error('Accès refusé');
       const p=participant(uid,request.name);
       if(Object.values(game.players).some(x=>x.name.toLowerCase()===p.name.toLowerCase()))
         throw Error('Pseudo déjà pris');

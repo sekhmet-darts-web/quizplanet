@@ -133,3 +133,29 @@ test('Comptoir distant, départ volontaire et fermeture définitive du lien',asy
   for(const type of ['invite','start','cancel','join'])await post('owner',{...join,type},403);
   await post('d',join,403);
 });
+
+test('Comptoir verrouillé, reprise des membres et indépendance des salons',async t=>{
+  const {post,advance}=await fixture(t,['127.0.0.1'],'https://quiz.example');
+  const {code,state}=await post('owner',{type:'create',name:'A'},201);
+  const local=await post('x',{type:'create',name:'X'},201);
+  const join={type:'join',code,name:'B'};
+  await post('b',join);
+  await post('b',{code,type:'lock',uid:'owner'},403);
+  advance(5000);
+  const locked=await post('owner',{code,type:'lock'});
+  assert.equal(locked.locked,true);
+  assert.equal(locked.expiresAt,state.expiresAt);
+  assert.equal(locked.canInvite,undefined);
+  await post('owner',{code,type:'invite'},403);
+  await post('c',{...join,name:'C',locked:false},403);
+  await post('c',{...join,name:'C',code:local.code});
+  await post('b',{code,type:'unlock'},403);
+  assert.deepEqual((await post('b',join)).names,['A','B']);
+  await post('b',{code,type:'leave'});
+  await post('b',join,403);
+  assert.equal((await post('owner',{code,type:'unlock'})).canInvite,true);
+  for(const name of ['B','C','D'])await post(name.toLowerCase(),{...join,name});
+  await post('owner',{code,type:'lock'});
+  await post('owner',{code,type:'start'});
+  await post('owner',{code,type:'unlock'},403);
+});

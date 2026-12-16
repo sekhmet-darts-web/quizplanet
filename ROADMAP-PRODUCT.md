@@ -206,3 +206,7 @@ Sur téléphone, Le Grand Bluff permet de relire les récits dévoilés après u
 Dans Complètement à côté, Le Grand Bluff, Qui de nous ?, Le Dilemme et Red Flag, seul l’hôte peut verrouiller et rouvrir les inscriptions avant le lancement. Le serveur bloque les nouveaux arrivants, même avec le code ou un ancien lien. Les membres gardent leur accès et peuvent quitter la table. Après un départ volontaire, il faut attendre la réouverture pour se réinscrire. Le QR privé est masqué pendant le verrouillage. La réouverture conserve le code et rend les liens précédents de nouveau utilisables. Le délai initial reste inchangé.
 
 Tests HTTP locaux avec identité simulée et deux salles, ainsi que tests des commandes mobiles. Le Comptoir conserve son fonctionnement propre.
+
+### 16 décembre 2026 — Inscriptions au Comptoir
+
+Les six jeux d’ambiance permettent désormais à l’hôte de suspendre et rouvrir les inscriptions. Au Comptoir, la fermeture masque aussi le QR déjà affiché et conserve la date limite initiale. Un joueur inscrit peut revenir, mais après un départ volontaire il doit attendre la réouverture. Le code reste identique. Les tests simulent quatre téléphones et deux tables indépendantes. Les indices restent à 30 secondes par défaut, sans bonus de vitesse.
