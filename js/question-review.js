@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+437:{"status":"verified","source":"https://weather.metoffice.gov.uk/guides/observations/how-we-measure-atmospheric-pressure","explanation":"Le baromètre mesure la pression de l’air. Près du sol, il suffit de monter d’environ dix mètres pour perdre un hectopascal.","checkedAt":"2026-12-16"},
+537:{"status":"verified","source":"https://whc.unesco.org/en/list/1430","explanation":"L’erg du Namib se trouve dans le parc du Namib-Naukluft, en Namibie. Le brouillard venu de l’Atlantique apporte de l’humidité à ses dunes.","checkedAt":"2026-12-16"},
+559:{"status":"verified","source":"https://boletin.museodelprado.es/index.php/bmp/en/article/download/1649/1649/1649#page=10","explanation":"Le tableau de Diego Vélasquez date de 1656. Le musée du Prado, à Madrid, le conserve sous le numéro P-1174.","checkedAt":"2026-12-16"},
 825:{"status":"verified","source":"https://www.officialcharts.com/artist/1633/Spice-Girls/","explanation":"Wannabe est le premier single des Spice Girls. Il ouvre la voie à neuf numéros un du groupe au Royaume-Uni.","checkedAt":"2026-12-16"},
 826:{"status":"verified","source":"https://www.officialcharts.com/songs/britney-spears-toxic/","explanation":"Toxic de Britney Spears entre au classement britannique des singles en mars 2004.","checkedAt":"2026-12-16"},
 827:{"status":"verified","source":"https://www.officialcharts.com/songs/lou-bega-mambo-no5/","explanation":"La version de Lou Bega entre au classement britannique en août 1999. Son titre conserve le numéro cinq du mambo.","checkedAt":"2026-12-16"},
