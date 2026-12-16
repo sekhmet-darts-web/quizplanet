@@ -133,8 +133,8 @@ export function grandBluff(players,{clock=Date.now}={}){
     [prompts[i],prompts[j]]=[prompts[j],prompts[i]];
   }
   const scores=roster.map(()=>0);
-  const fooledAsNarrator=roster.map(()=>0);
-  const completed=new Set();
+  // One entry per narrator, in reveal order. Never retain individual ballots.
+  const completed=new Map();
   let round=1,deadline=time()+120000;
   function time(){
     const now=clock();
@@ -176,7 +176,8 @@ export function grandBluff(players,{clock=Date.now}={}){
     const view=summary(playerBluff(state,uid));
     view.score=scores[view.seat];
     if(view.phase==='fin'){
-      const fooled=fooledAsNarrator[view.seat];
+      view.revealedStories=structuredClone([...completed.values()]);
+      const fooled=completed.get(view.seat)?.fooled??0;
       view.narratorSkipped=!completed.has(view.seat);
       view.possibleGuesses=completed.size-Number(!view.narratorSkipped);
       view.personalResult={
@@ -209,8 +210,10 @@ export function grandBluff(players,{clock=Date.now}={}){
         state=guessBluff(state,uid,request.guess);
         if(state.phase==='reveal'){
           reveal(now);
-          completed.add(state.narrator);
-          fooledAsNarrator[state.narrator]=state.points[state.narrator];
+          completed.set(state.narrator,{
+            round,name:roster[state.narrator].name,story:state.story,
+            trueStory:state.trueStory,fooled:state.points[state.narrator]
+          });
           state.points.forEach((value,i)=>{scores[i]+=value;});
         }
         break;

@@ -56,6 +56,13 @@ export function renderNew(v,add,button,send,draft={}){
       add('strong',played?'Pronostics réussis · '+correct+' / '+played:'Aucun pronostic à évaluer.');
       if(ties||skipped||missed)
         add('p','Hors bilan · Égalités ('+ties+') · Annulations ('+skipped+') · Sans ton vote ('+missed+').');
+    }else if(who&&v.seat>=0&&v.personalResult.leads?.length){
+      const recap=add('details','');
+      add('summary','Mes premières places · '+v.personalResult.leads.length,recap);
+      for(const entry of v.personalResult.leads){
+        add('h3','Manche '+entry.round+' · '+entry.votes+' voix'+(entry.tied?' · ex æquo':''),recap);
+        add('p',entry.question,recap);
+      }
     }else if(v.kind==='red-flag'){
       const {agreed,eligible}=v.personalResult;
       add('strong',eligible?'Du même avis que la majorité · '+agreed+' / '+eligible:'Aucun vote à comparer avec une majorité.');

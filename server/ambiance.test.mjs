@@ -139,3 +139,15 @@ test('Carnet privé des répliques accessible uniquement à la fin',()=>{
   assert.ok(!screen({...v,phase:'verdict'}).find('Mes répliques'));
   assert.ok(!screen({...v,myLines:undefined}).find('Mes répliques'));
 });
+
+test('Le carnet de récits reste accessible après une dernière manche annulée, uniquement sur téléphone',()=>{
+  const v={kind:'grand-bluff',phase:'fin',round:3,seat:1,names:['Alice','Bob','Chloé'],
+    skipped:'votes incomplets',winners:['Alice'],score:1,
+    revealedStories:[{round:1,name:'Alice',story:'<récit>',trueStory:false,fooled:2}]};
+  const phone=screen(v);
+  assert.equal(phone.find('Revoir les récits dévoilés · 1').tag,'summary');
+  assert.ok(phone.find('<récit>'));
+  assert.ok(phone.find('Bluff · Personnes piégées · 2'));
+  assert.ok(!screen({...v,seat:-1}).find('<récit>'));
+  assert.ok(!screen({...v,phase:'reveal'}).find('<récit>'));
+});

@@ -137,7 +137,13 @@ export function quiDeNous(players,{clock=Date.now}={}){
   }
   function phone(uid){
     const i=seat(uid);
-    return {...display(),seat:i,sent:ballots.has(i),canAdvance:i===0&&phase==='verdict'};
+    const view={...display(),seat:i,sent:ballots.has(i),canAdvance:i===0&&phase==='verdict'};
+    if(phase==='fin'){
+      const leads=highlights.filter(entry=>entry.leaders?.includes(names[i]))
+        .map(({round,question,votes,leaders})=>({round,question,votes,tied:leaders.length>1}));
+      view.personalResult={leads};
+    }
+    return view;
   }
   function act(uid,request){
     const i=seat(uid),now=time();

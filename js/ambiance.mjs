@@ -141,6 +141,15 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
   if(phase==='fin')add('h2',v.winners.length?'Victoire · '+v.winners.join(' et '):'Aucun point marqué');
   else if(v.canAdvance)button('Manche suivante',()=>send({type:'suite',round}));
   else if(phase==='reveal')add('p','La manche suivante démarrera automatiquement.');
+  if(phase==='fin'&&v.kind==='grand-bluff'&&v.seat>=0&&v.revealedStories?.length){
+    const recap=add('details','');
+    add('summary','Revoir les récits dévoilés · '+v.revealedStories.length,recap);
+    for(const entry of v.revealedStories){
+      add('h3',entry.round+' · '+entry.name,recap);
+      add('p',entry.story,recap);
+      add('small',(entry.trueStory?'Histoire vraie':'Bluff')+' · Personnes piégées · '+entry.fooled,recap);
+    }
+  }
   if(phase==='fin'&&v.kind==='a-cote'&&v.myLines?.length){
     const mine=add('details','');
     add('summary','Mes répliques',mine);
