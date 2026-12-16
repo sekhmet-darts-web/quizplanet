@@ -119,7 +119,8 @@ export function redFlag(players,{clock=Date.now}={}){
     throw Error('Joueurs invalides');
   const positives=sample(talents), negatives=sample(quirks);
   const portraits=positives.map((p,i)=>'Cette personne '+p+', mais '+negatives[i]+'.');
-  const voters=new Set(), results=[];
+  const voters=new Map(), results=[];
+  const stats=new Map(ids.map(id=>[id,{agreed:0,eligible:0}]));
   let round=1, phase='vote', flags=0, deadline=now()+30000;
   function now(){
     const t=clock();
@@ -127,11 +128,19 @@ export function redFlag(players,{clock=Date.now}={}){
     return t;
   }
   function finish(t){
-    // No individual ballot is retained. Suppress even the totals below quorum.
+    // Keep ballots only until the verdict, never in the recap.
     const ok=voters.size>=3;
     const pass=voters.size-flags;
     const verdict=!ok?'sans verdict':flags===pass?'partagés':flags>pass?'red flag':'ça passe';
     results.push({round,portrait:portraits[round-1],verdict,...(ok?{totals:[pass,flags]}:{})});
+    if(ok&&flags!==pass){
+      const majority=Number(flags>pass);
+      for(const [id,index] of voters){
+        const personal=stats.get(id);
+        personal.eligible++;
+        if(index===majority)personal.agreed++;
+      }
+    }
     voters.clear();
     flags=0;
     phase=round===5?'fin':'verdict';
@@ -157,6 +166,7 @@ export function redFlag(players,{clock=Date.now}={}){
     if(!ids.includes(uid))throw Error('Joueur inconnu');
     const view=display();
     if(phase==='vote')view.sent=voters.has(uid);
+    if(phase==='fin')view.personalResult={...stats.get(uid)};
     if(phase==='verdict')view.canAdvance=ids[0]===uid;
     return view;
   }
@@ -168,7 +178,7 @@ export function redFlag(players,{clock=Date.now}={}){
     if(phase==='vote'&&request.type==='vote'){
       if(voters.has(uid)||![0,1].includes(request.index))throw Error('Vote refusé');
       flags+=request.index;
-      voters.add(uid);
+      voters.set(uid,request.index);
       if(voters.size===ids.length)finish(t);
     }else if(phase==='verdict'&&request.type==='suite'&&uid===ids[0]){
       advance(t);

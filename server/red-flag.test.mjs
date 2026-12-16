@@ -69,3 +69,45 @@ test('Red Flag — échéances, abstentions, quorum et hôte absent',()=>{
   assert.deepEqual(game.display().result.totals,[1,2]);
   assert.equal(game.display().deadline,78000);
 });
+
+test('Red Flag — bilan individuel privé, sans abstentions, égalités ni votes sans quorum',()=>{
+  let t=0;
+  const game=redFlag(players,{clock:()=>t});
+  const phone=i=>game.phone(players[i].uid);
+  const rounds=[[0,0,1],[1,1,1,0],[1,0,0,1],[0,0],[]];
+  for(const [i,ballots] of rounds.entries()){
+    assert.equal(phone(0).personalResult,undefined);
+    ballots.forEach((choice,j)=>vote(game,j,choice,i+1));
+    if(game.display().phase==='vote')t+=30000;
+    game.tick();
+    if(i<4){
+      assert.equal(phone(0).personalResult,undefined);
+      game.act(players[0].uid,{type:'suite',round:i+1});
+    }
+  }
+  assert.equal(game.display().phase,'fin');
+  assert.equal(game.display().personalResult,undefined);
+  assert.deepEqual(players.map((_,i)=>phone(i).personalResult),[
+    {agreed:2,eligible:2},{agreed:2,eligible:2},{agreed:1,eligible:2},{agreed:0,eligible:1}
+  ]);
+  const view=phone(0);
+  view.personalResult.agreed=0;
+  assert.equal(phone(0).personalResult.agreed,2);
+  delete view.personalResult;
+  assert.deepEqual(view,game.display());
+  assert.throws(()=>game.phone('intrus'));
+});
+
+test('Red Flag — aucune comparaison pour un joueur qui ne vote jamais',()=>{
+  let t=0;
+  const game=redFlag(players,{clock:()=>t});
+  for(let round=1;round<=5;round++){
+    for(let i=1;i<=3;i++)vote(game,i,0,round);
+    t+=30000;
+    game.tick();
+    t+=8000;
+    game.tick();
+  }
+  assert.deepEqual(game.phone(players[0].uid).personalResult,{agreed:0,eligible:0});
+  assert.deepEqual(game.phone(players[1].uid).personalResult,{agreed:5,eligible:5});
+});

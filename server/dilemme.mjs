@@ -97,6 +97,7 @@ export function dilemme(players,{clock=Date.now}={}){
     return now;
   }
   const questions=draw(), scores=ids.map(()=>0), votes=new Map(), history=[];
+  const played=ids.map(()=>0);
   let round=1, phase='vote', deadline=time()+30000, result=null;
   function seat(uid){
     const i=ids.indexOf(uid);
@@ -110,8 +111,12 @@ export function dilemme(players,{clock=Date.now}={}){
       for(const {index} of votes.values())totals[index]++;
       const majority=totals[0]===totals[1]?null:Number(totals[1]>totals[0]);
       result={totals,majority};
-      for(const [i,{guess}] of votes)
-        if(Number(guess)===majority)scores[i]++;
+      if(majority!==null){
+        for(const [i,{guess}] of votes){
+          played[i]++;
+          if(Number(guess)===majority)scores[i]++;
+        }
+      }
     }
     history.push({round,options:questions[round-1],...result});
     votes.clear();
@@ -144,7 +149,13 @@ export function dilemme(players,{clock=Date.now}={}){
   function phone(uid){
     const i=seat(uid);
     const view={...display(),score:scores[i],sent:votes.has(i),canAdvance:i===0&&phase==='verdict'};
-    if(phase==='fin')view.scores=scores.slice();
+    if(phase==='fin'){
+      view.scores=scores.slice();
+      const ties=history.filter(r=>r.majority===null).length;
+      const skipped=history.filter(r=>r.skipped).length;
+      view.personalResult={correct:scores[i],played:played[i],ties,skipped,
+        missed:history.length-ties-skipped-played[i]};
+    }
     return view;
   }
   function act(uid,request){
