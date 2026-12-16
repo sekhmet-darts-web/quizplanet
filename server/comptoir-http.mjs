@@ -36,7 +36,7 @@ export function comptoirHttp({adminAuth,wifiIPs=[],publicOrigin,...config}){
   return async function handle(req,res){
     function send(status,data={}){
       const lobby=data.state??data;
-      if(inviteBase&&lobby.phase==='lobby'&&lobby.host&&lobby.remote)lobby.canInvite=true;
+      if(inviteBase&&!lobby.locked&&lobby.phase==='lobby'&&lobby.host&&lobby.remote)lobby.canInvite=true;
       res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'private, no-store'});
       res.end(JSON.stringify(data));
     }
@@ -51,7 +51,7 @@ export function comptoirHttp({adminAuth,wifiIPs=[],publicOrigin,...config}){
     let body;
     try{body=await payload(req);}catch{return send(400);}
     const {type,code,name,seconds,tipsy,roundNumber,turn,ballot,target}=body;
-    if(!['create','join','start','liveState','clue','vote','invite','leave','cancel','rename'].includes(type))return send(400);
+    if(!['create','join','start','liveState','clue','vote','invite','leave','cancel','rename','lock','unlock'].includes(type))return send(400);
     if(type!=='create' && (typeof code!=='string'||!/^\d{6}$/.test(code)))return send(400);
     if(type==='join'&&!attempts.allow(uid))return send(429);
     try{
@@ -60,7 +60,7 @@ export function comptoirHttp({adminAuth,wifiIPs=[],publicOrigin,...config}){
       if(type==='create')return send(201,rooms.create(uid,name,onsite));
       if(type==='invite'){
         const state=rooms.read(code,uid,onsite);
-        if(!inviteBase||state.phase!=='lobby'||!state.remote||!state.host)return send(403);
+        if(!inviteBase||state.locked||state.phase!=='lobby'||!state.remote||!state.host)return send(403);
         const link=inviteBase+code;
         return send(200,{link,image:inviteImage(link)});
       }
