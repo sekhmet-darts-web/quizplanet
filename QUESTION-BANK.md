@@ -194,3 +194,9 @@ Comparaison des choix et corrigés avec les 746 actives par réponses normalisé
 - 559. La date et le musée distinguent le tableau des [variations de Picasso en 1957](https://museupicassobcn.cat/es/coleccion/obra-de-arte/las-meninas-1).
 
 Les trois fiches de js/question-review.js s’appuient sur le Met Office et les extraits indexés de l’UNESCO et du bulletin du Prado. Les réponses correctes, identifiants et niveaux sont conservés. Bilan de 746 actives, dont 366 vérifiées et 380 en attente, et 89 archives. Les 97 autres fiches du lot restent en attente.
+
+## 16 décembre 2026 — sons, météo et animaux
+
+Les identifiants 835 à 844 ajoutent cinq questions de sciences et cinq de nature. Le lot comporte cinq faciles, trois intermédiaires et deux difficiles. Les 835 entrées précédentes sont inchangées. Les sources institutionnelles ont été consultées via leurs extraits indexés. Les fiches 835 et 843 renvoient à la même ressource du NIDCD et expliquent deux mécanismes différents. Un test signale désormais les explications identiques après normalisation dans les fiches actives vérifiées.
+
+Le plan comptait 254 places avant ajout et 244 après. Sur 845 entrées, 89 sont archivées et 756 actives (378 faciles, 227 intermédiaires et 151 difficiles). Les 376 fiches vérifiées incluent les dix nouvelles questions. Les 380 fiches en attente restent à documenter.

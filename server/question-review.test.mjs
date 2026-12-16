@@ -61,3 +61,15 @@ test('Audit 6 — les trois corrections préservent les bonnes réponses et leur
   assert.doesNotMatch(questions[537][0],/namib/i);
   assert.match(questions[559][0],/1656/);
 });
+
+test('Une source commune ne dispense pas de rédiger une explication propre à chaque question active',()=>{
+  const seen=new Map();
+  for(const id of activeIds){
+    const record=reviewFor(id);
+    if(record.status!=='verified')continue;
+    const key=record.explanation.normalize('NFC').trim().toLowerCase()
+      .replace(/[’‘]/gu,"'").replace(/\s+/gu,' ');
+    assert.ok(!seen.has(key),'Explication répétée pour les ID '+seen.get(key)+' et '+id);
+    seen.set(key,id);
+  }
+});

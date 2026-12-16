@@ -390,7 +390,17 @@ const expansion30 = [
   ["Cinéma","Dans le premier Toy Story, comment s’appelle le voisin d’Andy qui démonte ses jouets pour en fabriquer des hybrides ?",["Max","Sam","Ben","Sid"],3,3],
   ["Cinéma","Dans Les Indestructibles, quel est le prénom de la créatrice des costumes de super-héros ?",["Violette","Edna","Hélène","Mirage"],1,3],
   ["Culture générale","Bien avant ses consoles, quel type de cartes à jouer Nintendo fabriquait-elle à Kyoto dès 1889 ?",["Des cartes de tarot","Des cartes de bridge","Des cartes hanafuda","Des cartes de belote"],2,4],
-  ["Culture générale","À temps pour les fêtes, la première PlayStation sort au Japon un 3 décembre. De quelle année s’agit-il ?",["1994","1993","1995","1996"],0,4]
+  ["Culture générale","À temps pour les fêtes, la première PlayStation sort au Japon un 3 décembre. De quelle année s’agit-il ?",["1994","1993","1995","1996"],0,4],
+  ["Sciences","Au karaoké, quelle fine membrane vibre au fond du conduit auditif quand ton voisin attaque le refrain ?",["La rétine","Le tympan","La cornée","La plèvre"],1,1],
+  ["Sciences","Un réveil sonne dans une cloche de laboratoire. Quel milieu empêche le son de se propager jusqu’aux parois ?",["L’eau liquide","L’air froid","L’hélium","Le vide parfait"],3,2],
+  ["Sciences","Après l’averse, tu admires un arc-en-ciel depuis la terrasse. Où se trouve le Soleil par rapport à toi ?",["Dans ton dos","En face de toi","Juste au-dessus de toi","Sous tes pieds"],0,2],
+  ["Sciences","Quel appareil enregistre les mouvements du sol pendant un tremblement de terre ?",["Un hygromètre","Un sonomètre","Un sismographe","Un anémomètre"],2,1],
+  ["Nature","Chez quel poisson est-ce le papa qui porte les petits et leur donne naissance ?",["Le poisson-clown","L’hippocampe","Le thon rouge","Le brochet"],1,2],
+  ["Nature","Pour une traversée du désert, quelle réserve un dromadaire transporte-t-il dans sa bosse ?",["De l’eau douce","Du sel","De l’amidon","De la graisse"],3,3],
+  ["Nature","Les piquants qui hérissent le dos du porc-épic sont en fait des versions modifiées de quoi ?",["De poils","De dents","De côtes","D’écailles"],0,3],
+  ["Nature","Chez quel cervidé les femelles portent-elles couramment des bois, comme les mâles ?",["Le chevreuil","Le cerf élaphe","Le renne","Le daim"],2,3],
+  ["Sciences","Quelle structure remplie de liquide ressemble à une coquille d’escargot dans l’oreille interne ?",["La trompe d’Eustache","La cochlée","L’enclume","Le pavillon"],1,4],
+  ["Nature","On dirait des dés, mais personne ne veut les lancer. Quel marsupial australien produit des crottes en forme de cubes ?",["Le koala","Le wallaby de Bennett","Le diable de Tasmanie","Le wombat commun"],3,4]
 ];
 for (const [category, question, choices, correct, level] of expansion30) {
   const item = [question, choices, correct];
