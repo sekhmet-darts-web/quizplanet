@@ -195,3 +195,26 @@ test('un ancien salon récupère la date de création de son hôte sans renouvel
   now++;
   assert.throws(()=>api.read(code,'a'),/inconnue/);
 });
+
+test('Salon local fermé, présence, confidentialité et expiration initiale préservées',()=>{
+  let now=0;
+  const store=new RoomStore();
+  const api=comptoirRooms({...config,store,clock:()=>now});
+  const {code}=api.create('b','Bob',true);
+  api.act(code,'c',{type:'join',name:'Cam'},true);
+  assert.throws(()=>api.act(code,'b',{type:'cancel',onsite:true}));
+  assert.throws(()=>api.act(code,'c',{type:'leave',onsite:true}));
+  now=20000;
+  api.act(code,'b',{type:'cancel'},true);
+  assert.deepEqual(api.display(code),{phase:'closed'});
+  assert.throws(()=>api.read(code,'c'));
+  assert.throws(()=>api.create('b','Bob',true),/rate limited/);
+  now=30000;
+  assert.notEqual(api.create('b','Bob',true).code,code);
+  now=899999;
+  assert.deepEqual(api.read(code,'c',true),{phase:'closed'});
+  now++;
+  assert.throws(()=>api.read(code,'c',true));
+  assert.equal(store.read(code),null);
+  assert.equal(store.codes().length,1);
+});

@@ -5,7 +5,7 @@ export function mount(getToken){
   const room=document.querySelector('#room');
   const key='qp-comptoir';
   let code=sessionStorage.getItem(key), view, busy=false, pending, timer, hideTimer, offset=0;
-  const invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
+  let invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
   if(invited&&invited!==code)code=null;
   let invitation;
   let seconds=30,tipsy=1;
@@ -117,7 +117,14 @@ export function mount(getToken){
         count.onchange=()=>{tipsy=Number(count.value);};
         if(limit===1)add('p','À partir de 6 joueurs, tu peux choisir plusieurs Clients bourrés.');
         button('Lancer la partie',()=>send({type:'start',seconds,tipsy})).disabled=v.names.length<4;
-      }else add('p','En attente du lancement par l’hôte.');
+        button('Annuler la table',()=>{
+          if(window.confirm('Fermer la table pour tout le groupe ? Le code et le QR ne fonctionneront plus.'))
+            send({type:'cancel'});
+        },true);
+      }else{
+        add('p','En attente du lancement par l’hôte.');
+        button('Quitter la table',()=>send({type:'leave'}),true);
+      }
       meter('Invitation valable encore');
     }else if(v.phase==='finished'){
       add('h2',v.result.winner?'Victoire · '+v.result.winner:'Match nul');
@@ -215,6 +222,14 @@ export function mount(getToken){
         return;
       }
       if(invited&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+      if(data.phase==='closed'||data.phase==='left'){
+        lock();
+        code=invited=null;
+        sessionStorage.removeItem(key);
+        enter();
+        notice.textContent=data.phase==='left'?'Tu as quitté la table.':'Table fermée par l’hôte.';
+        return;
+      }
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
       sessionStorage.setItem(key,code);

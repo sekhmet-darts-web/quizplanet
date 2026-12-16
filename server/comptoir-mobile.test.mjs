@@ -26,16 +26,16 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
     addEventListener(type,fn){this[type]=fn;}};
   let work;
-  const ctx={document,location:{hash},history:{replaceState(){}},window:{addEventListener(){}},
+  const ctx={document,location:{hash},history:{replaceState(){}},window:{confirm:()=>true,addEventListener(){}},
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
-    sessionStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
     AbortSignal,fetch:(path,opt)=>transport(url+path,opt),getToken:async()=>uid,
     record:p=>{work=p;}};
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {storage,document,button,settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
+  return {storage,document,button,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -212,4 +212,34 @@ test('progression, carte privée au changement de focus et départage',async()=>
   await p.poll();
   assert.match(p.text(),/Pas assez de votes.*Personne ne sort/);
   assert.doesNotMatch(p.text(),/Carafe|Voir ma carte/);
+});
+
+test('Sur téléphone, départ et fermeture effacent le code et arrêtent le suivi du salon',async t=>{
+  const store=new RoomStore(),aud='quizplanet-6cc60';
+  const server=createServer(comptoirHttp({store,access:{ownerUid:'a',venueId:'local'},
+    adminAuth:{async verifyIdToken(uid){return {uid,aud,iss:'https://securetoken.google.com/'+aud}}}}));
+  server.listen(0,'127.0.0.1');
+  await once(server,'listening');
+  t.after(()=>server.close());
+  const url='http://127.0.0.1:'+server.address().port;
+  const host=phone('a',url);
+  await host.enter();
+  const [code]=store.codes();
+  const guest=phone('b',url,new Map(),'#'+code);
+  await guest.enter(code);
+  assert.ok(!guest.button('Annuler la table'));
+  guest.button('Quitter la table').onclick();
+  await guest.ready();
+  assert.equal(guest.storage.size,0);
+  assert.ok(!guest.pin());
+  await guest.enter(code);
+  host.button('Annuler la table').onclick();
+  await host.ready();
+  await guest.poll();
+  for(const client of [guest,host]){
+    assert.equal(client.storage.size,0);
+    assert.ok(client.button('Créer une table'));
+    assert.ok(!client.text().includes(code));
+    assert.equal(client.polling(),false);
+  }
 });

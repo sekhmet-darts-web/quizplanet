@@ -52,6 +52,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   }
   function state(game,uid){
     if(!Object.hasOwn(game.players,uid))throw Error('Accès refusé');
+    if(game.phase==='closed')return {phase:'closed'};
     if(game.round){
       const spectator=game.out?.some(p=>p.uid===uid)??false;
       const view=spectator?publicRound(game.round):playerRound(game.round,uid);
@@ -78,9 +79,9 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     const row=store.read(code);
     if(row?.game.kind!=='comptoir')throw Error('Salle inconnue');
     const {game}=row;
-    if(game.phase==='lobby'||game.phase==='finished'){
+    if(['lobby','closed','finished'].includes(game.phase)){
       const now=clock();
-      const lobby=game.phase==='lobby';
+      const lobby=game.phase!=='finished';
       const since=lobby?game.createdAt:game.finishedAt;
       if(!Number.isSafeInteger(since)||now-since>=(lobby?lobbyMs:resultMs)){
         store.sweep(now);
@@ -98,6 +99,20 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     const {game,version}=load(code);
     const now=clock();
     const {type}=request;
+    if(type==='leave'||type==='cancel'){
+      check(uid,'liveState',game,onsite);
+      if(game.phase!=='lobby'||(type==='cancel')!==(uid===game.owner))throw Error('Accès refusé');
+      if(type==='leave'){
+        delete game.players[uid];
+        store.write(code,version,game);
+        return {phase:'left'};
+      }
+      // Preserve membership for the closure notice until the original lobby expiry.
+      game.phase='closed';
+      game.players=Object.fromEntries(Object.keys(game.players).map(id=>[id,true]));
+      store.write(code,version,game);
+      return {phase:'closed'};
+    }
     check(uid,type,game,onsite);
     if(game.round && (type==='clue'||type==='vote')){
       const number=game.roundNumber??1;
@@ -152,6 +167,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   // Internal adapter for a separately authorized display, never a player API.
   function display(code){
     const {game}=load(code);
+    if(game.phase==='closed')return {phase:'closed'};
     return game.round?{...publicRound(game.round),...summary(game)}:{phase:'lobby',names:Object.values(game.players).map(p=>p.name)};
   }
   return {create,read,act,tick,display};
