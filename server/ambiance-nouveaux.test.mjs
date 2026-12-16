@@ -156,3 +156,17 @@ test('Bilan mobile privé sans division par zéro ni décompte des manches exclu
   for(const kind of ['dilemme','red-flag'])
     assert.doesNotMatch(recap(kind),/undefined|Pronostics|Ton score|même avis/);
 });
+
+test('Qui de nous affiche uniquement les premières places du joueur, ex æquo compris',()=>{
+  function recap(seat,leads){
+    const texts=[];
+    renderNew({kind:'qui-de-nous',phase:'fin',seat,question:'Dernière question',skipped:true,
+      personalResult:{leads}},(_,text)=>texts.push(text));
+    return texts;
+  }
+  const leads=[{round:2,question:'Qui a la meilleure playlist ?',votes:2,tied:true}];
+  assert.ok(recap(0,leads).includes('Manche 2 · 2 voix · ex æquo'));
+  assert.ok(recap(0,leads).includes(leads[0].question));
+  assert.ok(!recap(-1,leads).includes(leads[0].question));
+  assert.ok(!recap(0,[]).some(t=>t.includes('premières places')));
+});

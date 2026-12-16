@@ -105,3 +105,33 @@ test('Qui de nous — palmarès final des cinq questions, ex æquo et manches sa
   assert.deepEqual(game.phone('private2').highlights,expected);
   assert.deepEqual(game.display().scores,[6,4,1,0]);
 });
+
+test('Qui de nous — bilan personnel des premières places sans bulletins ni manches annulées',()=>{
+  const game=fixture(),prompts=[];
+  for(const [i,targets] of [[1,0,0,0],[1,0,0,1],[1,0],[1,2,0],[]].entries()){
+    assert.equal(game.phone('private0').personalResult,undefined);
+    prompts.push(game.display().question);
+    targets.forEach((target,seat)=>game.vote(seat,target,i+1));
+    if(targets.length<4)game.pass(30000);
+    if(i<4){
+      assert.equal(game.phone('private1').personalResult,undefined);
+      game.pass(8000);
+    }
+  }
+  const leads=[
+    {round:1,question:prompts[0],votes:3,tied:false},
+    {round:2,question:prompts[1],votes:2,tied:true},
+    {round:4,question:prompts[3],votes:1,tied:true}
+  ];
+  assert.equal(game.display().personalResult,undefined);
+  assert.throws(()=>game.phone('intrus'));
+  for(const [i,{uid}] of players.entries()){
+    const view=game.phone(uid);
+    assert.deepEqual(view.personalResult,{leads:leads.slice(i)});
+    assert.doesNotMatch(JSON.stringify(view),/private|"ballots":/);
+  }
+  const first=game.phone('private0');
+  first.personalResult.leads[0].votes=99;
+  first.personalResult.leads.pop();
+  assert.deepEqual(game.phone('private0').personalResult,{leads});
+});

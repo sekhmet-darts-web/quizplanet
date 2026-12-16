@@ -242,6 +242,8 @@ test('Tous absents, aucune victoire artificielle et verdict final stable',()=>{
   assert.deepEqual(end.winners,[]);
   assert.equal(end.deadline,null);
   assert.equal(end.skipped,'récit absent');
+  assert.deepEqual(game.phone('private0').revealedStories,[]);
+  assert.ok(!('revealedStories' in end));
   t+=900000;
   game.tick();
   assert.deepEqual(game.display(),end);
@@ -262,4 +264,42 @@ test('Le verdict complet avance automatiquement après douze secondes sans doubl
   assert.equal(game.display().phase,'story');
   assert.equal(game.display().round,2);
   assert.equal(game.phone('private0').score,3);
+});
+
+test('Le carnet final des téléphones conserve seulement les révélations valides, même si la dernière est annulée',()=>{
+  let t=0;
+  const game=grandBluff(roster,{clock:()=>t});
+  for(let round=1;round<=4;round++){
+    assert.ok(!('revealedStories' in game.phone('private1')));
+    const author=roster[round-1].uid;
+    game.act(author,{type:'story',round,story:'Récit '+round,trueStory:round===1});
+    for(const {uid} of roster){
+      if(uid===author)continue;
+      assert.ok(!('revealedStories' in game.phone(uid)));
+      game.act(uid,{type:'vote',round,guess:false});
+      if(round%2===0){
+        t=game.display().deadline;
+        game.tick();
+        break;
+      }
+    }
+    assert.ok(!('revealedStories' in game.display()));
+    if(round<4){
+      assert.ok(!('revealedStories' in game.phone(author)));
+      game.act('private0',{type:'suite',round});
+    }
+  }
+  assert.equal(game.display().skipped,'votes incomplets');
+  const expected=[
+    {round:1,name:'Alex',story:'Récit 1',trueStory:true,fooled:3},
+    {round:3,name:'Cam',story:'Récit 3',trueStory:false,fooled:0}
+  ];
+  for(const {uid} of roster){
+    const view=game.phone(uid);
+    assert.deepEqual(view.revealedStories,expected);
+    view.revealedStories[0].story='Altéré';
+    view.revealedStories.pop();
+    assert.deepEqual(game.phone(uid).revealedStories,expected);
+  }
+  assert.throws(()=>game.phone('intrus'));
 });
