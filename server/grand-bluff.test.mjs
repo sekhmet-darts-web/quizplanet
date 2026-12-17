@@ -303,3 +303,42 @@ test('Le carnet final des téléphones conserve seulement les révélations vali
   }
   assert.throws(()=>game.phone('intrus'));
 });
+
+test('Deux tables de six en parallèle, dernier vote rejoué et carnets indépendants',()=>{
+  const seats=Array.from({length:6},(_,i)=>({uid:'u'+i,name:'J'+i}));
+  const a=grandBluff(seats),b=grandBluff(seats);
+  for(let round=1;round<=6;round++){
+    const author=seats[round-1].uid;
+    a.act(author,{type:'story',round,story:'A'+round,trueStory:true});
+    b.act(author,{type:'story',round,story:'B'+round,trueStory:false});
+    const voters=seats.filter(p=>p.uid!==author);
+    const ballot={type:'vote',round,guess:true};
+    for(const {uid} of voters.slice(0,-1)){
+      a.act(uid,ballot);
+      b.act(uid,ballot);
+    }
+    const last=voters.at(-1).uid;
+    a.act(last,ballot);
+    assert.throws(()=>a.act(last,ballot),/Vote refusé/);
+    assert.equal(a.display().fooled,0);
+    assert.equal(b.display().received,4);
+    assert.equal(b.phone(last).hasVoted,false);
+    assert.ok(!('trueStory' in b.display()));
+    b.act(last,ballot);
+    assert.equal(b.display().fooled,5);
+    for(const game of [a,b]){
+      assert.equal(game.display().phase,round===6?'fin':'reveal');
+      if(round<6)game.act('u0',{type:'suite',round});
+    }
+  }
+  for(const [game,prefix,correct] of [[a,'A',5],[b,'B',0]]){
+    assert.ok(!('revealedStories' in game.display()));
+    for(const {uid} of seats){
+      const phone=game.phone(uid);
+      assert.equal(phone.score,5);
+      assert.equal(phone.personalResult.correct,correct);
+      assert.equal(phone.personalResult.fooled,5-correct);
+      assert.deepEqual(phone.revealedStories.map(r=>r.story),seats.map((_,i)=>prefix+(i+1)));
+    }
+  }
+});
