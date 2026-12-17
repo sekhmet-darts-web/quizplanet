@@ -210,3 +210,15 @@ Tests HTTP locaux avec identité simulée et deux salles, ainsi que tests des co
 ### 16 décembre 2026 — Inscriptions au Comptoir
 
 Les six jeux d’ambiance permettent désormais à l’hôte de suspendre et rouvrir les inscriptions. Au Comptoir, la fermeture masque aussi le QR déjà affiché et conserve la date limite initiale. Un joueur inscrit peut revenir, mais après un départ volontaire il doit attendre la réouverture. Le code reste identique. Les tests simulent quatre téléphones et deux tables indépendantes. Les indices restent à 30 secondes par défaut, sans bonus de vitesse.
+
+### 17 décembre 2026 — Essai privé sur un téléphone partagé
+
+Depuis la racine du dépôt, générer une copie pour le propriétaire avec Node.
+
+```sh
+node --input-type=module -e "import {tablePage} from './tools/table.mjs'; process.stdout.write(tablePage())" > Sekhmet-Jeux.html
+```
+
+Ouvrir cette copie localement et faire tourner l’appareil. Ne pas publier le fichier ni le transmettre aux clients. Les contenus et corrigés sont inclus. La confidentialité repose sur le passage du téléphone. Aucun compte, stockage des scores, accès aux salles ou relevé de fréquentation. Aucun changement des contrôles d’accès du service connecté.
+
+Le quiz se joue en équipe avec dix tirages sur un extrait vérifié. Au Comptoir, une seule manche avec une liste spécifique à la démo, 30 secondes par indice et un vote final. Complètement à côté distribue trois choix par tour. Les commandes ont été simulées sur quatre et dix places. Les essais physiques restent à faire.
