@@ -8,7 +8,7 @@ const games={
 
 export function renderGame(v,add,button,send,renderNew,draft={}){
   const rules={
-    'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Chaque voix reçue vaut un point.',
+    'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Tu as 2 min pour chaque étape. Dès que tout le monde a répondu, on passe à la suite. Chaque voix reçue vaut un point.',
     'grand-bluff':'Deux minutes pour raconter une anecdote, puis 45 secondes pour voter. Un point par personne piégée ou par bonne réponse. Si un vote manque, la manche est annulée.',
     'qui-de-nous':'Désigne une autre personne à chaque question. La personne qui reçoit le plus de voix en cinq manches gagne.',
     dilemme:'Choisis ton camp, puis devine celui de la majorité. Un bon pronostic rapporte un point.',
