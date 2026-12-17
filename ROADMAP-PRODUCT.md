@@ -94,14 +94,14 @@ Dès qu’une requête échoue dans une table ouverte, le téléphone retire la 
 
 Deux prototypes serveur indépendants avancent en parallèle du Comptoir. Règles à éprouver en groupe, sans bonus de vitesse.
 
-- Complètement à côté (server/a-cote.mjs). De trois à dix joueurs, cinq manches. Chacun complète la phrase avec une des cinq cartes de sa main. Le serveur mélange les réponses avant le vote secret. Une voix par personne, sans vote pour soi. Un point par voix reçue. Les ex æquo partagent la victoire. Seul l’hôte passe à la manche suivante. Paquet original de 30 situations et 100 répliques.
+- Complètement à côté (server/a-cote.mjs). De trois à dix joueurs, cinq manches. Chacun complète la phrase avec une des cinq cartes de sa main. Le serveur mélange les réponses avant le vote secret. Une voix par personne, sans vote pour soi. Un point par voix reçue. Les ex æquo partagent la victoire. Seul l’hôte peut avancer avant la fin du verdict. Paquet original de 75 situations et 180 répliques.
 - Le Grand Bluff (server/grand-bluff.mjs). À partir de trois joueurs. Le narrateur saisit une anecdote de 280 caractères maximum et indique en privé si elle est vraie. Les autres devinent. Une bonne réponse rapporte un point, chaque personne trompée rapporte un point au narrateur. Seul le résultat collectif est public.
 
 ### Salles communes aux deux jeux — prototype du 15 décembre
 
 Le Grand Bluff fait passer chaque joueur au rôle de narrateur une fois. Le score cumulé reste personnel et les gagnants sont annoncés au terme du dernier récit. L’hôte avance après chaque révélation. Les absences sont traitées par les délais décrits ci-dessous.
 
-Complètement à côté accorde 30 secondes au choix puis 30 secondes au vote. Il faut trois cartes et au moins deux votes pour attribuer des points. La manche est annulée si le seuil manque. Après huit secondes de verdict, une consultation suffit à lancer la manche suivante même sans l’hôte. Ces délais et seuils sont provisoires.
+Complètement à côté accorde au maximum deux minutes au choix puis deux minutes au vote. La dernière carte ouvre aussitôt le vote et le dernier bulletin déclenche le verdict. Il faut trois cartes et au moins deux votes pour attribuer des points. La manche est annulée si le seuil manque. Après huit secondes de verdict, une consultation suffit à lancer la manche suivante même sans l’hôte. Ces délais et seuils sont provisoires.
 
 Le module server/party-http.mjs expose un gestionnaire isolé POST /api/party. Le serveur injecte adminAuth, access et wifiIPs, en connexion directe, sans adresse de proxy autorisée. Une instance par établissement. Envoyer un jeton Firebase Bearer et du JSON. Le serveur détermine l’identité et le réseau. Seules les tables du propriétaire autorisent les invitations à distance.
 

@@ -1,6 +1,7 @@
 import {randomInt} from 'node:crypto';
 import {situations,repliques} from './a-cote-cartes.mjs';
 
+const CHOICE_AND_VOTE_MS=120_000;
 function mix(items){
   const copy=items.slice();
   for(let i=copy.length-1;i>0;i--){
@@ -26,7 +27,7 @@ export function aCote(players,{clock=Date.now}={}){
   let round=1, phase='choix', choices=[], votes=[], results=[];
   const bestLines=[];
   const notebooks=ids.map(()=>[]);
-  let deadline=nowMs()+30000, skipped=null;
+  let deadline=nowMs()+CHOICE_AND_VOTE_MS, skipped=null;
   function nowMs(){
     const t=clock();
     if(!Number.isSafeInteger(t))throw Error('Horloge invalide');
@@ -59,14 +60,14 @@ export function aCote(players,{clock=Date.now}={}){
     if(choices.length<3)return verdict(now,'choix insuffisants');
     choices=mix(choices);
     phase='vote';
-    deadline=now+30000;
+    deadline=now+CHOICE_AND_VOTE_MS;
   }
   function advance(now){
     round++;
     results=[];
     skipped=null;
     phase='choix';
-    deadline=now+30000;
+    deadline=now+CHOICE_AND_VOTE_MS;
   }
   function expire(now){
     if(deadline===null||now<deadline)return;

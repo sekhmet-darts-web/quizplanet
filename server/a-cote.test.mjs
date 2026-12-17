@@ -92,17 +92,17 @@ test('hôte absent, trois choix réels et deux bulletins, reprise automatique',(
   const game=aCote(players.slice(0,4),{clock:()=>t});
   const hand=game.phone(players[0].uid).hand;
   for(const p of players.slice(1,4))game.act(p.uid,{type:'choix',round:1,index:0});
-  t=30999;
+  t=120999;
   game.tick();
   assert.equal(game.display().phase,'choix');
   t++;
   assert.throws(()=>game.act(players[0].uid,{type:'choix',round:1,index:1}));
   assert.equal(game.display().lines.length,3);
   assert.equal(game.phone(players[0].uid).own,-1);
-  assert.equal(game.display().deadline,61000);
+  assert.equal(game.display().deadline,241000);
   const index=game.phone(players[3].uid).own;
   for(const p of players.slice(1,3))game.act(p.uid,{type:'vote',round:1,index});
-  t=61000;
+  t=241000;
   assert.throws(()=>game.act(players[0].uid,{type:'vote',round:1,index}));
   assert.deepEqual(game.display().scores,[0,0,0,2]);
   t+=7999;
@@ -120,7 +120,7 @@ test('un bulletin isolé ne révèle ni la cible ni les scores individuels du vo
   const game=aCote(players.slice(0,3),{clock:()=>t});
   for(const p of players.slice(0,3))game.act(p.uid,{type:'choix',round:1,index:0});
   game.act(players[0].uid,{type:'vote',round:1,index:game.phone(players[1].uid).own});
-  t=30000;
+  t=120000;
   game.tick();
   assert.equal(game.display().skipped,'votes insuffisants');
   assert.deepEqual(game.display().results,[]);
@@ -132,7 +132,7 @@ test('une table désertée se termine sans vainqueur ni carte inventée',()=>{
   const game=aCote(players.slice(0,3),{clock:()=>t});
   for(let round=1;round<=5;round++){
     game.act(players[0].uid,{type:'choix',round,index:1});
-    t+=60000;
+    t+=240000;
     game.tick();
     assert.equal(game.display().skipped,'choix insuffisants');
     assert.deepEqual(game.display().results,[]);
@@ -158,7 +158,7 @@ test('meilleures répliques par manche, ex æquo et dernière manche annulée',(
     const indices=group.map(({uid})=>game.phone(uid).own);
     targets.forEach((target,j)=>game.act(group[j].uid,{type:'vote',round,index:indices[target]}));
     if(round===5){
-      t+=30000;
+      t+=120000;
       game.tick();
       assert.equal(game.display().skipped,'votes insuffisants');
     }else{
@@ -194,13 +194,13 @@ test('carnet privé des répliques jouées, y compris à zéro voix, hors manche
       }
       game.act(uid,{type:'choix',round,index:0});
     }
-    if(round===2){t+=30000;game.tick();}
+    if(round===2){t+=120000;game.tick();}
     const targets=authors.map(({uid})=>game.phone(uid).own);
     for(const [i,{uid}] of group.entries()){
       game.act(uid,{type:'vote',round,index:targets[i===0?1:0]});
       if(round===3)break;
     }
-    if(round===3){t+=30000;game.tick();}
+    if(round===3){t+=120000;game.tick();}
     assert.equal(game.display().myLines,undefined);
     if(round<5){
       assert.equal(game.phone(group[0].uid).myLines,undefined);
@@ -276,4 +276,31 @@ test('à dix joueurs, dix échanges jusque dans la dernière manche, cent cartes
   }
   assert.equal(seen.size,100);
   assert.deepEqual(game.display().scores,players.map(()=>5));
+});
+
+test('six joueurs, deux minutes par étape et passage immédiat à la dernière réponse',()=>{
+  let t=0;
+  const group=players.slice(0,6);
+  const game=aCote(group,{clock:()=>t});
+  for(let round=1;round<=5;round++){
+    assert.equal(game.display().deadline,t+120000);
+    const choose=p=>game.act(p.uid,{type:'choix',round,index:0});
+    group.slice(0,5).forEach(choose);
+    t+=45000;
+    game.tick();
+    assert.equal(game.display().phase,'choix');
+    choose(group[5]);
+    assert.equal(game.display().phase,'vote');
+    assert.equal(game.display().deadline,t+120000);
+    const targets=group.map(p=>game.phone(p.uid).own);
+    const vote=(p,i)=>game.act(p.uid,{type:'vote',round,index:targets[(i+1)%6]});
+    group.slice(0,5).forEach(vote);
+    t+=119999;
+    game.tick();
+    assert.equal(game.display().phase,'vote');
+    vote(group[5],5);
+    assert.equal(game.display().phase,round<5?'verdict':'fin');
+    assert.deepEqual(game.display().scores,group.map(()=>round));
+    if(round<5){t+=8000;game.tick();}
+  }
 });
