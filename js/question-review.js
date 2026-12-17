@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+91:{"status":"verified","source":"https://www.spain.info/export/sites/segtur/.content/Folletos/folletos/Gastronomia_Frances_A4_Final_Web.pdf#page=11","explanation":"La paella valencienne est une spécialité espagnole à base de riz et de produits du terroir de Valence.","checkedAt":"2026-12-17"},
+334:{"status":"verified","source":"https://www.visitportugal.com/pt-pt/NR/exeres/46D7AB44-1F59-4FAA-8340-EEEE969438B2","explanation":"Les pastéis de Belém sont une version portugaise des pastéis de nata. Leur pâte feuilletée renferme une crème dont la recette reste secrète.","checkedAt":"2026-12-17"},
+356:{"status":"verified","source":"https://www.vie-publique.fr/files/rapport/pdf/054000665.pdf#page=73","explanation":"Le soulèvement militaire du 25 avril 1974 ouvre au Portugal une période de transition et de décolonisation.","checkedAt":"2026-12-17"},
 885:{"status":"verified","source":"https://animals.sandiegozoo.org/animals/hummingbird","explanation":"Le colibri peut reculer en vol battu, pratique pour dégager son bec après avoir bu le nectar.","checkedAt":"2026-12-16"},
 886:{"status":"verified","source":"https://oceanservice.noaa.gov/facts/seahorse.html","explanation":"La femelle dépose les œufs dans la poche du mâle. C’est lui qui met les petits au monde.","checkedAt":"2026-12-16"},
 887:{"status":"verified","source":"https://www.paris.fr/pages/sur-les-traces-des-expositions-universelles-de-paris-18705","explanation":"La tour est construite pour l’Exposition universelle de Paris de 1889. Elle en devient l’un des symboles.","checkedAt":"2026-12-16"},

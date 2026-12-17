@@ -186,3 +186,11 @@ test('Nature et histoire — les corrigés restent associés aux identifiants 88
     assert.equal(options[correct],answer,'#'+(885+i));
   });
 });
+
+test('Les précisions sur les trois questions ibériques conservent les corrigés',()=>{
+  for(const [id,key,answer] of [[91,/Valence/,'Espagne'],[334,/Belém/,'Portugal'],[356,/25 avril/,'Portugal']]){
+    const [label,choices,correct]=bank[id];
+    assert.match(label,key);
+    assert.equal(choices[correct],answer);
+  }
+});
