@@ -74,7 +74,23 @@ export const inspirations=Object.freeze([
   'La fois où tu as servi de traducteur entre deux personnes qui parlaient français.',
   'Le lot du loto que tu n’as jamais réussi à faire entrer dans ta voiture.',
   'Ce que tu as promis au marchand de glaces pour qu’il renomme un parfum.',
-  'Le malentendu qui t’a valu une place sur un char de carnaval.'
+  'Le malentendu qui t’a valu une place sur un char de carnaval.',
+
+  'Pourquoi le serveur t’a apporté ta boisson dans un arrosoir.',
+  'La fois où tu as dû tenir un parasol pendant toute une cérémonie.',
+  'Le jour où ton poisson rouge a eu droit à une minute de silence au stade.',
+  'Un concours de chaises musicales arbitré au ralenti sur ton téléphone.',
+  'Le message que tu as dû épeler au boulanger pour le faire écrire sur un gâteau.',
+  'La soirée où tu as découvert que tes chaussures clignotaient encore.',
+  'Ton grand moment de solitude en sortant de la cabine du photomaton.',
+  'Le jour où tu as fait livrer une pizza dans un embouteillage.',
+  'La vraie histoire du bouchon de champagne coincé dans le plafond.',
+  'Comment ta grand-mère a récupéré les commandes de la soirée mousse.',
+  'La fois où tu as retrouvé ton doudou dans la vitrine d’un musée.',
+  'La consigne que tu as mal comprise pendant une séance de yoga sur la plage.',
+  'Ce que ton équipe a fabriqué avec les pailles en attendant les résultats du quiz.',
+  'Le soir où tu as dû départager deux sosies de ton oncle.',
+  'Pourquoi tu as fini le réveillon avec un numéro de vestiaire tatoué au feutre.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
