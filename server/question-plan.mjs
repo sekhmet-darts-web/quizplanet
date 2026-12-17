@@ -8,9 +8,11 @@ const targets = [50, 30, 20];
 const sum = numbers => numbers.reduce((a,b) => a+b, 0);
 
 const capacity = sum(targets);
+const maxCategories = 10;
 
 export function planQuestions(size = 50, categories = activeCategoryIndices, levels = difficulty) {
   if (!Number.isSafeInteger(size) || size < 0) throw new RangeError('Taille de lot invalide');
+  if (Object.keys(categories).length > maxCategories) throw new RangeError('Le quiz initial est limité à 10 catégories');
   const seen = new Set();
   const rows = Object.entries(categories).map(([category, ids]) => {
     const active = [0,0,0];
@@ -26,7 +28,9 @@ export function planQuestions(size = 50, categories = activeCategoryIndices, lev
   });
   const totals = targets.map((_,i) => sum(rows.map(r => r.active[i])));
   const planned = [0,0,0];
-  const missing = sum(rows.map(r => Math.max(0, capacity - sum(r.active))));
+  // Un excédent historique dans une rubrique consomme aussi des places au total.
+  const available = Math.max(0, maxCategories * capacity - seen.size);
+  const missing = Math.min(available, sum(rows.map(r => Math.max(0, capacity - sum(r.active)))));
   const count = Math.min(size, missing);
   for (let n = 0; n < count; n++) {
     // Rééquilibrer d'abord la répartition globale après chaque ajout simulé.
