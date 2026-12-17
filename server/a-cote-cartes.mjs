@@ -69,7 +69,18 @@ export const situations = Object.freeze([
   'À la réunion des anciens du collège, tout le monde voulait revoir ___.',
   'Le nouveau radar de Rochefort a flashé ___ à 6 km/h dans une zone piétonne.',
   'J’ai fait une pause de deux minutes dans ma partie. Mon petit frère a vendu ___ pour acheter une épée.',
-  'Notre char a été exclu du carnaval pour avoir tracté ___ sans autorisation.'
+  'Notre char a été exclu du carnaval pour avoir tracté ___ sans autorisation.',
+
+  'Pour la capsule temporelle à ouvrir en 2126, la mairie de Rochefort a retenu ___.',
+  'Le détective a écarté la thèse du cambriolage dès qu’il a vu ___ dans le lave-vaisselle.',
+  'Notre prof de sport disait toujours « Si vous oubliez vos baskets, apportez au moins ___ ».',
+  'L’agent immobilier appelle ça du cachet. Moi, j’appelle ça ___.',
+  'Dans le dernier train pour La Rochelle, le contrôleur a dû réveiller ___.',
+  'Le voyant a retourné la dernière carte du tarot. Elle représentait ___.',
+  'Au loto du village, on a frôlé l’émeute quand deux tables ont réclamé ___.',
+  'Pour faire taire le voisin qui perce le dimanche, le syndic recommande ___.',
+  'J’ai demandé une chanson pour ma mère. Le DJ a dédié le morceau à toute la famille, y compris ___.',
+  'La sortie de secours est juste derrière ___. Bonne chance.'
 ]);
 
 export const repliques = Object.freeze([
@@ -247,5 +258,26 @@ export const repliques = Object.freeze([
   'le pont transbordeur en Lego avec une pièce en trop',
   'un plateau de fruits de mer qui demande à voir la mer',
   'une paire de bottes de pêche avec option jacuzzi',
-  'un marin d’eau douce qui a le mal de piscine'
+  'un marin d’eau douce qui a le mal de piscine',
+
+  'un bol de pistaches où il ne reste que celles qui résistent',
+  'le petit bout de papier qui prouve que le vestiaire avait mon manteau',
+  'une serveuse capable de lire « six demis » sur les lèvres à trente mètres',
+  'un plateau de shots classés par ordre de regret',
+  'la table de deux qui demande huit chaises de plus',
+  'une friteuse qui applaudit quand on commande une salade',
+  'un babyphone relié au micro du karaoké',
+  'la cagnotte des pourboires en pièces de puzzle',
+  'une boule à facettes qui tourne à la manivelle',
+  'le type qui crie « solo » pendant la balance',
+  'un vieux scooter qui démarre au bruit de la sonnerie du collège',
+  'le pantalon à pressions qui a ruiné ma photo de classe',
+  'une clé USB contenant tous les exposés de quatrième sur le dauphin',
+  'un CD de slows rayé sur le mot « toujours »',
+  'la cassette audio que mon père rembobine encore au crayon',
+  'un bonnet de piscine avec une mèche intégrée',
+  'le seul pêcheur qui remet les photos à l’eau',
+  'un mouton de poussière adopté sous le canapé',
+  'une crêpe pliée en quatre pour rentrer dans le portefeuille',
+  'le potager virtuel que ma tante arrose en cachette au bureau'
 ]);
