@@ -1,0 +1,38 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sekhmet · Jeux de table</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#163e42,#07191e 65%);min-height:100vh;color:#fff4db;font:18px/1.4 system-ui;text-align:center}main{max-width:510px;margin:auto;padding:20px 16px 42px}header{font:23px Georgia;letter-spacing:5px;color:#ffd189}small{display:block;color:#83dfcf;letter-spacing:1px;font-size:13px;font-weight:650;margin:10px auto}button,select{width:100%;border-radius:16px;background:#ffda92;color:#102629;min-height:54px;padding:13px;margin:6px auto;border:1px solid #fbd69338;font:650 17px/1.35 system-ui;cursor:pointer}button:active{transform:scale(.97)}.alt,select{background:#113237;color:inherit}.card{text-align:left;padding:15px 18px}.card span{display:block;font:15px/1.35 system-ui;color:#b1d5d0;margin-top:5px}h1{font:normal 30px Georgia;margin:20px 0}p{white-space:pre-line}strong{font-size:23px;color:#ffda92;display:block;margin:20px auto}#home{background:none;color:#b6d2d3;border:0;font-size:15px}select{text-align:center}
+</style><main><header>☀ SEKHMET</header><small>ROCHEFORT · UN TÉLÉPHONE</small><section id="play"></section><button id="home">Retour aux jeux</button></main>
+<script>
+const d=DATA,el=document.querySelector('#play'),home=document.querySelector('#home')
+const games=['Le Dilemme','Complètement à côté','Les Infiltrés du Comptoir','Le Grand Bluff','Qui de nous ?','Red Flag','QuizPlanet']
+const rules=['Choisis ton camp et devine la majorité.','Complète la phrase. La réplique la plus drôle gagne.','Retrouve les deux intrus grâce aux indices. Dès 4 joueurs.','Raconte une anecdote. Qui saura détecter ton bluff ?','Vote pour la personne qui correspond le mieux.','Un talent, un défaut… Ça passe ou ça casse ?','10 questions en équipe. Visez les 1 700 points !']
+const pairs=['Mousse|Écume','Tournevis|Clé à molette','Karaoké|Blind test','Cible|Fléchette','Gaufre|Crêpe','Vestiaire|Consigne','Paddle|Surf','Disque|Cassette','Serveur|Barman','Camping|Caravane','Sandwich|Panini','Billard|Baby-foot']
+let n=4,g,r,score,timer,deck,answers,player,secret=false,back
+const range=k=>Array.from({length:k},(_,i)=>i),players=()=>range(n),nameOf=i=>'Joueur '+(i+1)
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function put(tag,t,cls=''){let e=document.createElement(tag);e.className=cls;e.textContent=t;el.append(e);return e}
+function btn(t,f,c=''){let e=put('button',t,c);e.onclick=f;return e}
+function page(t){clearInterval(timer);secret=false;el.replaceChildren();put('h1',t);home.hidden=false;scrollTo(0,0)}
+function menu(){page('On joue à quoi ?');home.hidden=true;put('p','Essai hors ligne · Fais tourner le téléphone.');games.forEach((v,i)=>{let b=btn(v,()=>setup(i),'alt card'),s=document.createElement('span');s.textContent=rules[i];b.append(s)})}
+home.onclick=()=>{if(confirm('Quitter la partie ?'))menu()}
+function setup(i){g=i;page(games[g]);put('p',rules[g]);if(g!==6){put('small','Combien êtes-vous ?');let s=put('select','');s.setAttribute('aria-label','Joueurs');n=Math.max(n,g===2?4:3);for(let j=g===2?4:3;j<=10;j++)s.add(new Option(j+' joueurs',j,false,j===n));s.onchange=()=>n=+s.value;put('p','Numérotez-vous dans le sens des aiguilles d’une montre. Chacun regarde son écran à son tour.')}btn('Commencer',start)}
+function start(){r=0;score=players().map(()=>0);deck=g===6?[5,3,2].flatMap((k,i)=>shuffle(d.quiz.filter(x=>x[4]===i+1)).slice(0,k)):shuffle([d.dilemmes,d.situations,pairs,d.inspirations,d.questions,d.talents][g]);answers=shuffle(g===1?d.repliques:d.quirks);round()}
+function pass(i,fn,label='À toi'){page(nameOf(i));put('p',label+' · Garde l’écran pour toi.');back=()=>pass(i,fn,label);btn('Je suis prêt',()=>{page(nameOf(i));secret=true;fn()})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&secret)back()})
+function each(fn,end,i=0){if(i===n)return end();pass(i,()=>fn(i,()=>each(fn,end,i+1)))}
+function choose(list,save){list.forEach((v,i)=>btn(v,()=>save(i),'alt'))}
+function next(){btn('Continuer',()=>{r++;round()})}
+function round(){
+let max=[5,5,1,n,5,5,10][g];if(r===max){page('Fin de partie');if(g===6)put('strong',score[0]+' / 1 700 points');else if(g!==5)players().sort((a,b)=>score[b]-score[a]).forEach(i=>put('p',nameOf(i)+' · '+score[i]+' pts'));else put('strong','À vous de débattre !');btn('Rejouer',start);return}
+page(games[g]);put('small','MANCHE '+(r+1)+' / '+max);let q=deck[r]
+if(g===6){let [title,options,k,why,l]=q;put('strong',title);put('small',l*100+' points');choose(options,j=>{page(j===k?'Bien joué !':'Raté !');if(j===k)score[0]+=l*100;put('strong',options[k]);put('p',why);next()});return}
+if(g===2){let words=shuffle(q.split('|')),roles=shuffle([...range(n-2).map(()=>['Pilier de bar',words[0]]),['Client bourré',words[1]],['Inconnu du comptoir','Aucun mot. Improvise !']]);put('p','Les Piliers ont le même mot. Le Client bourré en a un autre. L’Inconnu improvise. Trouvez les deux intrus en un vote.');btn('Distribuer les mots',()=>each((i,done)=>{put('strong',roles[i][1]);btn('Masquer',done)},()=>clue(0)))
+function clue(i){if(i===n)return vote('Qui est suspect ?',players().map(nameOf),true,()=>{roles.forEach(([a,b],k)=>put('p',nameOf(k)+' · '+a+' · '+b));btn('Nouvelle partie',start)});page(nameOf(i));put('p','Donne un indice à voix haute, sans dire ton mot.');let t=30,c=put('strong','30 s');timer=setInterval(()=>{c.textContent=--t+' s';if(!t)clue(i+1)},1000);btn('Indice donné',()=>clue(i+1))}return}
+if(g===3){put('strong',nameOf(r)+' raconte');put('p','Choisis en secret si tu vas dire la vérité.');btn('Voir mon inspiration',()=>pass(r,()=>{put('p',q);choose(['Vrai','Inventé'],truth=>{page('Place au récit');put('p',nameOf(r)+', raconte ton anecdote à voix haute.');btn('Faire voter la table',()=>{let fooled=0;function ask(i){if(i===r)return ask(i+1);if(i===n){page(truth?'C’était inventé !':'C’était vrai !');put('p',fooled+' personne(s) piégée(s). Un point par personne piégée pour le narrateur et par bonne réponse pour les autres.');next();return}pass(i,()=>choose(['Vrai','Inventé'],x=>{if(x===truth)score[i]++;else{score[r]++;fooled++}ask(i+1)}))}ask(0)})})}));return}
+if(g===1){put('strong',q);let cards=[];btn('Choisir les répliques',()=>each((i,done)=>{put('p',q);let hand=answers.slice(r*n*3+i*3,r*n*3+i*3+3);choose(hand,j=>{cards.push({i,line:q.replace('___',hand[j])});done()})},()=>{cards=shuffle(cards);vote('Vote pour la meilleure phrase',cards.map(c=>c.line),true,()=>{},cards.map(c=>c.i))}));return}
+let title=g===0?'Tu préfères…':g===4?q:'Cette personne '+q+', mais '+answers[r]+'.',list=g===0?q:g===4?players().map(nameOf):['Ça passe','Ça casse'];put('strong',title);if(g===0)put('p',q.join(' ou '));btn('Vote secret',()=>vote(title,list,g===4))
+}
+function vote(title,list,noSelf,after=()=>{},owners=players()){
+let counts=list.map(()=>0),pred=[];each((i,done)=>{put('p',title);list.forEach((v,k)=>{if(noSelf&&owners[k]===i)return;btn(v,()=>{if(g===0){el.replaceChildren();put('p','Quel choix sera majoritaire ?');choose(list,j=>{counts[k]++;pred[i]=j;done()})}else{counts[k]++;done()}},'alt')})},()=>{page('Verdict');let best=Math.max(...counts);if(counts.filter(v=>v===best).length>1)put('small','ÉGALITÉ');list.forEach((v,k)=>{if(g===1||g===4)score[owners[k]]+=counts[k];put(counts[k]===best?'strong':'p',v+' · '+counts[k]+' voix')});if(g===0){put('p','Un point par bon pronostic, aucun en cas d’égalité.');if(counts[0]!==counts[1])pred.forEach((x,i)=>score[i]+=Number(counts[x]===best))}after();if(g!==2)next()})}
+menu()
+</script></html>
