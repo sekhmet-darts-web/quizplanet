@@ -232,3 +232,7 @@ Le plan initial laisse 214 places avant ce lot et 204 après. Les 875 entrées a
 Les identifiants 885 à 894 couvrent six sujets de nature et quatre d’histoire. La question sur la tour Eiffel vise l’événement qui a motivé sa construction, sans redemander sa ville ni sa date d’inauguration. Les dix fiches citent les sources consultées, notamment le zoo de San Diego, la NOAA, l’American Chemical Society, Chambord, Versailles et la Ville de Paris. Certains contrôles utilisent les extraits indexés.
 
 Les 885 premières entrées et difficultés sont conservées. Le plan passe de 204 à 194 places. Sur 895 questions, 806 sont actives (403 faciles, 242 intermédiaires, 161 difficiles), dont 426 vérifiées et 380 en attente. Les 89 archives restent inchangées.
+
+## 17 décembre 2026 — trois questions ibériques
+
+Les questions 91, 334 et 356, repérées dans les groupes de choix communs, portent sur des faits distincts. Les formulations précisent la région de Valence, la spécialité de Belém et le 25 avril. Les fiches citent les extraits indexés consultés sur Spain.info, Visit Portugal et Vie publique. Aucune modification des choix, réponses, niveaux ou identifiants. Le total reste de 806 actives et 89 archives, avec 429 vérifiées et 377 en attente.
