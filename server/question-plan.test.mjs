@@ -50,3 +50,20 @@ test('Le dernier lot raccourcit même si une difficulté est surreprésentée', 
   assert.deepEqual(plan.planned,[0,1,0]);
   assert.equal(plan.remaining,0);
 });
+
+test('Une onzième rubrique exige une décision avant tout élargissement', () => {
+  const categories = Object.fromEntries(Array.from({length:11}, (_,i)=>[i,[]]));
+  assert.throws(() => planQuestions(1200,categories,[]), /10 catégories/);
+});
+
+test('Les excédents historiques comptent dans le plafond de mille actives', () => {
+  const categories = Object.fromEntries(Array.from({length:10}, (_,i)=>
+    [i,Array.from({length:i===0 ? 101 : i===9 ? 98 : 100}, (_,j)=>i*101+j)]));
+  const levels = Array(1010).fill(1);
+  const last = planQuestions(50,categories,levels);
+  assert.equal(last.missing,1);
+  assert.equal(last.remaining,0);
+  assert.deepEqual(last.planned,[0,1,0]);
+  categories[9].push(1007);
+  assert.deepEqual(planQuestions(50,categories,levels).planned,[0,0,0]);
+});
