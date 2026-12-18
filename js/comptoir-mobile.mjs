@@ -7,7 +7,7 @@ export function mount(getToken,copyControl){
   let code=sessionStorage.getItem(key), view, busy=false, pending, timer, hideTimer, offset=0;
   let invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
   if(invited&&invited!==code)code=null;
-  let invitation;
+  let invitation, visibilityEpoch=0;
   let seconds=30,tipsy=1;
   let deadline, clock, conceal=()=>{};
   function add(tag,text,parent=area){
@@ -202,6 +202,7 @@ export function mount(getToken,copyControl){
       if(busy==='liveState'&&command.type!=='liveState')pending=command;
       return;
     }
+    const epoch=visibilityEpoch;
     busy=command.type;
     clearTimeout(timer);
     const poll=command.type==='liveState';
@@ -224,7 +225,12 @@ export function mount(getToken,copyControl){
       }
       const data=await response.json();
       if(command.type==='invite'){
-        if(!invitation||document.hidden)return;
+        if(!invitation||document.hidden||epoch!==visibilityEpoch)return;
+        if(data.link!==location.origin+'/comptoir.html#'+code||
+          typeof data.image!=='string'||!data.image.startsWith('data:image/svg+xml;base64,')){
+          notice.textContent='Invitation invalide. Demande un nouveau QR code.';
+          return;
+        }
         const img=add('img','',invitation);
         img.alt='Invitation à la table '+code;
         img.src=data.image;
@@ -272,18 +278,21 @@ export function mount(getToken,copyControl){
     }
   }
   setInterval(countdown,250);
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){
-      conceal();
-      clearTimeout(timer);
-      if(invitation){
-        invitation.replaceChildren();
-        invitation.show.textContent='Afficher mon QR code';
-      }
+  function hidePrivate(){
+    visibilityEpoch++;
+    if(pending?.type==='invite')pending=null;
+    conceal();
+    clearTimeout(timer);
+    if(invitation){
+      invitation.replaceChildren();
+      invitation.show.textContent='Afficher mon QR code';
     }
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)hidePrivate();
     else if(code)send({type:'liveState'});
   });
-  window.addEventListener('pagehide',()=>conceal());
+  window.addEventListener('pagehide',hidePrivate);
   if(code)send({type:'liveState'});
   else enter();
 }
