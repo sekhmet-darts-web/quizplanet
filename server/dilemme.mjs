@@ -86,7 +86,17 @@ export const dilemmes=Object.freeze([
   ['Faire une entrée de star dans le mauvais bar','Faire un signe à ton reflet en croyant reconnaître un pote'],
   ['Retrouver le titre qui te trotte dans la tête depuis dix ans','Pouvoir retirer une chanson de la tête de toute la table'],
   ['Gagner un tournoi avec le nom d’équipe de tes adversaires','Perdre en finale avec des maillots déjà brodés « champions »'],
-  ['Pouvoir mettre la soirée en pause pour faire une sieste','Pouvoir rejouer les dix secondes qui ont fait rire tout le bar']
+  ['Pouvoir mettre la soirée en pause pour faire une sieste','Pouvoir rejouer les dix secondes qui ont fait rire tout le bar'],
+  ['Revoir tes amis de collège le temps d’une récré','Revoir ta première équipe de boulot le temps d’une pause café'],
+  ['Avoir ton prénom sur le record du flipper pendant vingt ans','Avoir ton rond de serviette au comptoir à vie'],
+  ['Décrocher le fixe en plein flirt de ta sœur','Entendre ton père décrocher le fixe en plein flirt'],
+  ['Faire le service en patins à roulettes','Changer un fût en costume de dinosaure gonflable'],
+  ['Retrouver un mot doux dans ton vieux plumier','Retrouver un billet de cent francs dans ta vieille veste'],
+  ['Recevoir une dédicace à la radio avec le mauvais prénom','Passer à la télé en arrière-plan avec le doigt dans le nez'],
+  ['Avoir le droit de râler sur la musique une fois par soir','Pouvoir couper une seule chanson par an au premier refrain'],
+  ['Faire un câlin au videur en le prenant pour ton cousin','Montrer ta carte d’identité à ton cousin en le prenant pour le videur'],
+  ['Passer une heure à démêler des scoubidous','Passer dix minutes à chercher le début du rouleau de scotch'],
+  ['Récupérer ta veste au vestiaire avec un numéro de téléphone dedans','Récupérer ta voix le lendemain d’un concert']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
