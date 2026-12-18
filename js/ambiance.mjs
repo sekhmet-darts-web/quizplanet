@@ -30,6 +30,13 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     },true);
     if(rules[v.kind])add('p',rules[v.kind]);
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
+    if(Number.isInteger(v.readyCount)){
+      add('p',v.names.length>=3&&v.readyCount===v.names.length?'Tout le monde est prêt !':
+        'Prêts à jouer · '+v.readyCount+' / '+v.names.length);
+      button(v.myReady?'Je ne suis plus prêt':'Je suis prêt',
+        ()=>send({type:v.myReady?'unready':'ready',kind:v.kind}),true);
+      if(v.host)add('small','Ces confirmations sont facultatives. Tu gardes la main sur le départ.');
+    }
     if(v.locked)add('p','Inscriptions fermées. Seuls les joueurs déjà à table peuvent revenir.');
     const missing=3-v.names.length;
     if(missing>0){
