@@ -153,7 +153,10 @@ function seatOf(state,uid){
 export function tellStory(state,uid,story,trueStory){
   if(seatOf(state,uid)!==state.narrator || state.phase!=='story')
     throw Error('Récit refusé');
-  if(typeof story!=='string'||!story.trim()||story.trim().length>280||typeof trueStory!=='boolean')
+  // A phone can paste invisible text that survives trim(). Check visibility
+  // without stripping joiners inside emoji or changing the submitted story.
+  if(typeof story!=='string'||story.trim().length>280||typeof trueStory!=='boolean'||
+     !/[^\s\p{Cc}\p{Cf}\p{Default_Ignorable_Code_Point}\u2800]/u.test(story))
     throw Error('Anecdote invalide');
   return {...state,phase:'vote',story:story.trim(),trueStory,votes:state.seats.map(()=>null)};
 }
