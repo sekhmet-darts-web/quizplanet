@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+312:{"status":"verified","source":"https://www.turismoroma.it/fr/node/1539","explanation":"À Rome, deux ponts relient l’île aux rives du Tibre. Le pont Cestius mène au Trastevere et le pont Fabricius rejoint l’autre rive.","checkedAt":"2026-12-18"},
+336:{"status":"verified","source":"https://www.govinfo.gov/content/pkg/PLAW-118publ206/html/PLAW-118publ206.htm","explanation":"Le 23 décembre 2024, la loi américaine a officiellement désigné le pygargue à tête blanche, appelé bald eagle en anglais.","checkedAt":"2026-12-18"},
+536:{"status":"verified","source":"https://www.visitlisboa.com/fr/des-entroits/port-de-lisbonne","explanation":"À Lisbonne, le port occupe les rives du large estuaire du Tage. Les navires de croisière y font escale depuis longtemps.","checkedAt":"2026-12-18"},
 525:{"status":"verified","source":"https://www.acdc.com/music/highway-to-hell/","explanation":"AC/DC a confié la production de cet album à Robert « Mutt » Lange. Après Highway to Hell, le disque enchaîne avec Girls Got Rhythm.","checkedAt":"2026-12-18"},
 361:{"status":"verified","source":"https://www.u2.com/products/war","explanation":"U2 a enregistré War aux studios Windmill Lane à Dublin. Sunday Bloody Sunday précède Seconds sur le disque.","checkedAt":"2026-12-18"},
 117:{"status":"verified","source":"https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/","explanation":"Sur le vinyle de Pink Floyd sorti en mars 1973, Money lance la face B, juste avant Us and Them.","checkedAt":"2026-12-18"},
