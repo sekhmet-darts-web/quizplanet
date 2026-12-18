@@ -473,4 +473,18 @@ for (const [category, question, choices, correct, level] of expansion31) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion32=[
+  ["Géographie","Quel fleuve longe l’ancien arsenal de Rochefort avant de rejoindre l’Atlantique ?",["La Loire","La Garonne","La Charente","La Seine"],2,1],
+  ["Géographie","Depuis Port-des-Barques, quelle île rejoint-on à marée basse par la passe aux Bœufs ?",["L’île Madame","L’île de Ré","L’île d’Aix","L’île d’Oléron"],0,3],
+  ["Histoire","Bien avant ses épreuves télévisées, en quoi Fort Boyard a-t-il été transformé quelques années après sa construction ?",["En casino","En phare","En station thermale","En prison"],3,2],
+  ["Histoire","Le fort Lupin, achevé en 1689 pour défendre l’accès à Rochefort, a été construit sur les plans de qui ?",["André Le Nôtre","Vauban","Gustave Eiffel","Eugène Viollet-le-Duc"],1,3],
+  ["Culture","Sur l’île d’Aix, quel musée rassemble les souvenirs d’expéditions du baron Napoléon Gourgaud ?",["Le musée de la Marine","Le musée de la Chasse","Le musée Africain","Le musée de la Pêche"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion32) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
