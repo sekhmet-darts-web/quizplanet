@@ -177,6 +177,7 @@ function phone(post,uid,hash=''){
     }};
   runInNewContext(mobile+'\nmount(getToken);',context);
   return {calls,storage,location,notice,events,poll:()=>poll(),hide(){document.hidden=true;visibility();},
+    gameSelect:()=>play.all().find(n=>n.tag==='select'),
     inputs:()=>play.all().filter(n=>n.tag==='input'),
     button:label=>play.all().find(n=>n.textContent===label),
     image:()=>play.all().find(n=>n.tag==='img')};
@@ -395,4 +396,30 @@ test('Téléphones · l’hôte change de jeu et les invités retrouvent la tabl
     assert.ok(!p.storage.has('qp-ambiance-a-cote'));
     assert.ok(p.button('Alice · Bob'));
   }
+});
+
+test('Aperçu dépliant des cinq jeux sans ouvrir de table ni dévoiler de contenu aux invités',()=>{
+  const host=phone(null,'a');
+  const select=host.gameSelect();
+  assert.ok(host.button('Règles du jeu · Complètement à côté'));
+  assert.ok(host.button('3 à 10 joueurs · Un téléphone par personne · TV facultative'));
+  for(const [kind,label,fragment] of [
+    ['grand-bluff','Le Grand Bluff','45 secondes'],
+    ['qui-de-nous','Qui de nous ?','Désigne'],
+    ['dilemme','Le Dilemme','pronostic'],
+    ['red-flag','Red Flag','portraits'],
+    ['a-cote','Complètement à côté','2 min']
+  ]){
+    select.value=kind;
+    select.onchange();
+    const summary=host.button('Règles du jeu · '+label);
+    assert.equal(summary.tag,'summary');
+    assert.equal(summary.parentElement.tag,'details');
+    assert.ok(summary.parentElement.children.at(-1).textContent.includes(fragment));
+  }
+  assert.deepEqual(host.calls,[]);
+  const guest=phone(null,'b','#123456');
+  assert.ok(!guest.button('Règles du jeu · Complètement à côté'));
+  assert.ok(guest.button('Rejoindre'));
+  assert.deepEqual(guest.calls,[]);
 });
