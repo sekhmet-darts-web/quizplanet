@@ -2,6 +2,11 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+895:{"status":"verified","source":"https://animals.sandiegozoo.org/animals/giant-panda","explanation":"Le panda géant vit dans des forêts de montagne du sud-ouest de la Chine, notamment au Sichuan.","checkedAt":"2026-12-18"},
+896:{"status":"verified","source":"https://iba-world.com/iba-cocktail/espresso-martini/","explanation":"La recette de l’International Bartenders Association prévoit trois grains de café en décoration après le passage au shaker.","checkedAt":"2026-12-18"},
+897:{"status":"verified","source":"https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-5/","explanation":"Samus Aran est la chasseuse de primes de la série Metroid. Nintendo présente ses pouvoirs dans le cinquième rapport consacré à Metroid Dread.","checkedAt":"2026-12-18"},
+898:{"status":"verified","source":"https://animals.sandiegozoo.org/animals/flamingo?qt-animals_page_content_tabs=1","explanation":"Le flamant retourne son bec dans l’eau. Les lamelles retiennent de petites proies pendant que l’eau ressort par les côtés.","checkedAt":"2026-12-18"},
+899:{"status":"verified","source":"https://www.minecraft.net/pt-br/article/meet-creeper","explanation":"Le modèle du cochon était trop haut au lieu d’être allongé. Cette silhouette accidentelle a inspiré le monstre explosif.","checkedAt":"2026-12-18"},
 479:{"status":"verified","source":"https://www.gaumont.com/fr/film/les-tontons-flingueurs","explanation":"Georges Lautner adapte le roman Grisbi or not grisbi d’Albert Simonin. Les répliques du film sont signées Michel Audiard.","checkedAt":"2026-12-18"},
 500:{"status":"verified","source":"https://www.gaumont.com/fr/film/le-diner-de-cons","explanation":"Francis Veber réalise Le Dîner de cons. Pierre Brochant invite le passionné de maquettes François Pignon pour se moquer de lui.","checkedAt":"2026-12-18"},
 509:{"status":"verified","source":"https://www.cinematheque.fr/film/la-grande-vadrouille-50401","explanation":"Dans La Grande Vadrouille de Gérard Oury, Louis de Funès joue Lefort et Bourvil joue Bouvet. Le film sort en 1966.","checkedAt":"2026-12-18"},
