@@ -312,3 +312,9 @@ Le plan avant ajout laissait 149 places. Les identifiants 940 à 947 suivent les
 Le plan avant ajout proposait 5 faciles, 3 intermédiaires et 2 difficiles en Sciences. Les ID 948 à 957 couvrent notamment la condensation sur un verre froid, le vent en terrasse et les roches volcaniques. Les documents consultés proviennent du National Weather Service, de l’USGS et du National Park Service. Les questions sur le vent distinguent sa direction et sa vitesse. La question 437 porte sur la pression. Les deux questions sur l’échelle de Mohs visent des minéraux différents, sans révéler l’autre réponse dans les choix.
 
 958 entrées, 869 actives (434 faciles, 261 intermédiaires et 174 difficiles), dont 504 vérifiées et 365 en attente. Les 89 archives restent inchangées. Sciences atteint 91 actives (45/28/18). Il reste 131 places.
+
+## 18 décembre 2026 — souvenirs d’Europe
+
+Histoire avait encore 10 places faciles et 4 intermédiaires. Le lot 958 à 965 en utilise 6 et 2, aucune difficile. Les documents consultés proviennent de l’Union européenne, de la Banque centrale européenne, de la Banque de France et de Getlink. La question 475 sur le traité de Maastricht reste distincte de celle sur les frontières. Les deux questions relatives à l’euro portent sur la mise en circulation des espèces et le taux de conversion.
+
+966 entrées, 877 actives (440 faciles, 263 intermédiaires et 174 difficiles), dont 512 vérifiées et 365 en attente. Les 89 archives restent inchangées. Histoire atteint 94 actives (46/28/20). Il reste 123 places.
