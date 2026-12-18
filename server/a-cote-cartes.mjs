@@ -108,7 +108,18 @@ export const situations = Object.freeze([
   'Au fond de mon café, ma tante a vu mon avenir. Je finis mes jours avec ___.',
   'Au comptoir, on a parié que je pouvais faire tenir ___ en équilibre sur mon menton.',
   'À la sortie du bar, le chauffeur du taxi a refusé de prendre ___ sur ses genoux.',
-  'Pour le dernier rappel, le public a allumé les lampes des téléphones. Mamie a brandi ___.'
+  'Pour le dernier rappel, le public a allumé les lampes des téléphones. Mamie a brandi ___.',
+
+  'Pour esquiver la bise, je garde toujours ___ sous le bras.',
+  'Sur ma photo de permis, on aperçoit ___ par-dessus mon épaule.',
+  'Le prof de salsa m’a pris à part. Il dit que je danse comme ___.',
+  'Le serveur a sorti le mètre pour vérifier que ___ rentrait bien dans mon verre.',
+  'La marée a effacé nos initiales dans le sable mais elle a laissé ___.',
+  'Pour échapper au contrôle du billet, mamie a fait diversion avec ___.',
+  'En plein solo de batterie, le vigile a dû évacuer ___ sur une civière.',
+  'Le jour du déménagement, on a descendu ___ par la fenêtre avec deux draps.',
+  'La dernière fois que j’ai dit « surprise », les pompiers ont dû découper ___.',
+  'Sur le répondeur du bar, après le bip, on entend ___ pendant six minutes.'
 ]);
 
 export const repliques = Object.freeze([
@@ -362,5 +373,27 @@ export const repliques = Object.freeze([
   'un texto de 161 caractères qui a coûté deux fois trop cher',
   'le premier slow de ma vie chronométré par ma sœur',
   'une paire de rollers qui ne sait freiner que dans les haies',
-  'la tirelire en cochon qui fait encore la conversion en francs'
+  'la tirelire en cochon qui fait encore la conversion en francs',
+
+  'un paquet de chips qui s’ouvre uniquement pendant les minutes de silence',
+  'la serviette sur laquelle on a dessiné le plan pour rentrer à pied',
+  'le mousseux que mon oncle débouche avec une pelle à tarte',
+  'un joueur de fléchettes qui recalcule encore son score au petit déjeuner',
+  'une carte de fidélité au nom de « Lui, là, au bout »',
+  'un couple qui se dispute en morse avec des dessous de verre',
+  'un mètre de bière commandé par un géomètre pointilleux',
+  'une olive fourrée avec la fève de la galette de janvier',
+  'le seul verre propre du bar à deux minutes du coup de feu',
+  'un micro sans fil attaché au comptoir pour éviter les vols',
+
+  'la mine de crayon qui se promène encore dans ma calculatrice',
+  'un lecteur MP3 qui confond les slows et les cours d’allemand',
+  'le pantalon taille basse qui a révélé mon signe astrologique',
+  'une photo de camping prise juste avant que la table ne se replie',
+  'un poster de boys band accroché avec du dentifrice',
+  'la facture du premier mois où j’ai découvert les SMS surtaxés',
+  'un poisson pané carré élevé dans un bac à glaçons',
+  'une autruche qui baisse la tête sur toutes les photos de groupe',
+  'le diable qui a servi à monter le piano au huitième étage',
+  'une moule qui a demandé sa frite en mariage'
 ]);
