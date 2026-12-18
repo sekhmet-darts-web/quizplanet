@@ -96,7 +96,12 @@ export const dilemmes=Object.freeze([
   ['Avoir le droit de râler sur la musique une fois par soir','Pouvoir couper une seule chanson par an au premier refrain'],
   ['Faire un câlin au videur en le prenant pour ton cousin','Montrer ta carte d’identité à ton cousin en le prenant pour le videur'],
   ['Passer une heure à démêler des scoubidous','Passer dix minutes à chercher le début du rouleau de scotch'],
-  ['Récupérer ta veste au vestiaire avec un numéro de téléphone dedans','Récupérer ta voix le lendemain d’un concert']
+  ['Récupérer ta veste au vestiaire avec un numéro de téléphone dedans','Récupérer ta voix le lendemain d’un concert'],
+  ['Faire le blind test avec les titres en morse','Reconnaître les tubes à la seule partie de triangle'],
+  ['Laisser ton premier pseudo MSN sur l’ardoise du bar','Signer chaque addition avec ton adresse Skyblog'],
+  ['Rattraper un verre au vol sans aucun témoin','Renverser ton verre au ralenti sur le direct du concert'],
+  ['Couper le saucisson de la planche avec un fil à beurre','Étaler le pâté avec un médiator'],
+  ['Avoir les doigts collants pendant tout le tournoi de fléchettes','Avoir le nez qui gratte à chaque fois que tu vises']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
