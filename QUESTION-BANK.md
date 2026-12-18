@@ -246,3 +246,9 @@ Les fiches de Gaumont permettent de distinguer la réalisation des dialogues pou
 Le plan avant ajout laissait 194 places. Cinq questions originales vérifiées, de 895 à 899, portent sur le panda géant, la garniture de l’Espresso Martini, Metroid Dread, le flamant et les origines du Creeper. Les fiches citent les pages consultées du zoo de San Diego et de Minecraft ainsi que les extraits indexés de Nintendo et de l’IBA. Les anciennes questions sur le panda, le flamant et le cocktail abordent d’autres faits.
 
 811 actives (405 faciles, 244 intermédiaires, 162 difficiles), 437 vérifiées et 374 en attente. Les 89 archives restent inchangées. Le plan conserve 189 places.
+
+## 18 décembre 2026 — sport, trois compétitions
+
+Trois questions actives ont été précisées à partir des extraits indexés consultés sur les sites officiels de Roland-Garros (216), de la Ryder Cup (217) et de la FIFA (218). Les explications donnent un détail sur la couleur des courts, les équipes de 1927 et le match décisif de 1950. Les choix, corrigés, niveaux et identifiants sont conservés.
+
+811 actives, dont 440 vérifiées et 371 en attente. Les 89 archives restent inchangées.

@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+216:{"status":"verified","source":"https://www.rolandgarros.com/fr-fr/page/terre-battue-histoire-composition-et-caracteristiques-roland-garros","explanation":"La terre battue de Roland-Garros doit sa couleur à la brique pilée. Cette couche de surface ne mesure que deux millimètres.","checkedAt":"2026-12-18"},
+217:{"status":"verified","source":"https://www.rydercup.com/news-media/how-the-ryder-cup-was-different-in-1927","explanation":"En 1927, la première Ryder Cup opposait huit golfeurs américains à huit Britanniques. En 2018, chaque équipe comptait douze joueurs.","checkedAt":"2026-12-18"},
+218:{"status":"verified","source":"https://www.fifa.com/en/articles/uruguay-brazil-1950-maracanazo","explanation":"Le 16 juillet 1950, l’Uruguay bat le Brésil 2 à 1 à Rio de Janeiro grâce aux buts de Schiaffino et de Ghiggia.","checkedAt":"2026-12-18"},
 895:{"status":"verified","source":"https://animals.sandiegozoo.org/animals/giant-panda","explanation":"Le panda géant vit dans des forêts de montagne du sud-ouest de la Chine, notamment au Sichuan.","checkedAt":"2026-12-18"},
 896:{"status":"verified","source":"https://iba-world.com/iba-cocktail/espresso-martini/","explanation":"La recette de l’International Bartenders Association prévoit trois grains de café en décoration après le passage au shaker.","checkedAt":"2026-12-18"},
 897:{"status":"verified","source":"https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-5/","explanation":"Samus Aran est la chasseuse de primes de la série Metroid. Nintendo présente ses pouvoirs dans le cinquième rapport consacré à Metroid Dread.","checkedAt":"2026-12-18"},
