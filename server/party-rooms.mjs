@@ -80,6 +80,12 @@ export function partyRooms({access,clock=Date.now}){
       if(type!=='liveState')deny();
       return {phase:'closed',kind:room.kind};
     }
+    if(type==='rematch'){
+      check(uid,'liveState',room,onsite);
+      if(room.phase!=='finished'||room.owner!==uid)deny();
+      // Keep results readable on the original code. Guests opt in again.
+      return create(uid,room.kind,room.roster.find(p=>p.uid===uid).name,onsite);
+    }
     if(type==='ready'||type==='unready'){
       check(uid,'liveState',room,onsite);
       if(room.phase!=='lobby'||request.kind!==room.kind)deny();
