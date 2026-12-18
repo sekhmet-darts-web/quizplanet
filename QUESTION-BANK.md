@@ -306,3 +306,9 @@ Le plan avant ajout laissait 155 places et proposait six questions faciles en Na
 Le plan avant ajout laissait 149 places. Les identifiants 940 à 947 suivent les trois places intermédiaires et cinq difficiles proposées en Sport. Les palmarès et récits officiels de l’UEFA, de la Formule 1, de Roland-Garros et de Paris-Roubaix ont été consultés. Chaque fiche conserve sa source, son explication et la date. La comparaison avec les questions sportives distingue notamment le trophée de l’Euro des vainqueurs de chaque édition et le nom de l’écurie de Button de la question 410 sur le champion de 1996.
 
 948 entrées, 859 actives (429 faciles, 258 intermédiaires et 172 difficiles), dont 494 vérifiées et 365 en attente. Les 89 archives restent inchangées. Sport atteint 90 actives (45/27/18). Il reste 141 places.
+
+## 18 décembre 2026 — sciences du quotidien et géologie
+
+Le plan avant ajout proposait 5 faciles, 3 intermédiaires et 2 difficiles en Sciences. Les ID 948 à 957 couvrent notamment la condensation sur un verre froid, le vent en terrasse et les roches volcaniques. Les documents consultés proviennent du National Weather Service, de l’USGS et du National Park Service. Les questions sur le vent distinguent sa direction et sa vitesse. La question 437 porte sur la pression. Les deux questions sur l’échelle de Mohs visent des minéraux différents, sans révéler l’autre réponse dans les choix.
+
+958 entrées, 869 actives (434 faciles, 261 intermédiaires et 174 difficiles), dont 504 vérifiées et 365 en attente. Les 89 archives restent inchangées. Sciences atteint 91 actives (45/28/18). Il reste 131 places.
