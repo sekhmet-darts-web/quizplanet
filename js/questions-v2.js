@@ -567,4 +567,21 @@ for (const [category, question, choices, correct, level] of expansion37) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion38=[
+  ["Sport","À Saint-Denis en 2016, quelle sélection a gâché la fête des Bleus en finale de l’Euro masculin de football ?",["L’Allemagne","L’Italie","Le Portugal","La Belgique"],2,3],
+  ["Sport","Quel pilote espagnol a décroché deux titres mondiaux de Formule 1 de suite en 2005 et 2006 ?",["Fernando Alonso","Carlos Sainz Jr","Pedro de la Rosa","Jaime Alguersuari"],0,3],
+  ["Sport","En football masculin, quelle équipe a soulevé le trophée de l’Euro en 2008 puis en 2012 ?",["La France","Les Pays-Bas","L’Allemagne","L’Espagne"],3,3],
+  ["Sport","À Roland-Garros en 2011, quelle joueuse chinoise a remporté le simple dames face à Francesca Schiavone ?",["Peng Shuai","Li Na","Zheng Jie","Zhang Shuai"],1,4],
+  ["Sport","Dans la boue de Paris-Roubaix en octobre 2021, qui a gagné le sprint final de la course masculine ?",["Sonny Colbrelli","Mathieu van der Poel","Florian Vermeersch","Gianni Moscon"],0,4],
+  ["Sport","Pour quelle écurie roulait Jenson Button lors de son titre mondial de Formule 1 en 2009 ?",["McLaren","Honda","Brawn GP","Williams"],2,4],
+  ["Sport","Quelle sélection a battu l’Allemagne à Göteborg en finale de l’Euro masculin de football 1992 ?",["La Norvège","Le Danemark","La Suède","La Finlande"],1,4],
+  ["Sport","Quel nom porte la coupe remise au vainqueur de l’Euro masculin de football ?",["Jules Rimet","Gabriel Hanot","Jacques Ferran","Henri Delaunay"],3,4],
+];
+for (const [category, question, choices, correct, level] of expansion38) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
