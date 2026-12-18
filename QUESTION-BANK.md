@@ -324,3 +324,9 @@ Histoire avait encore 10 places faciles et 4 intermédiaires. Le lot 958 à 965 
 Le plan avant ajout proposait 4 faciles, 3 intermédiaires et 1 difficile en Cinéma. Les ID 966 à 973 suivent ces quotas. Les extraits consultés de D23 et de 20th Century Studios couvrent huit films de 1989 à 1997. Les questions portent sur les personnages et les situations. La vitesse minimale du bus de Speed reste distincte des 88 miles par heure de Retour vers le futur (870).
 
 974 entrées, 885 actives (444 faciles, 266 intermédiaires et 175 difficiles), dont 520 vérifiées et 365 en attente. Les 89 archives restent inchangées. Cinéma atteint 92 actives (46/28/18). Il reste 115 places.
+
+## 18 décembre 2026 — musique du karaoké au rock
+
+Le plan avant ajout proposait six faciles et une intermédiaire en Musique. Les ID 974 à 980 vont du disco au rap-rock. Les notices du Rock & Roll Hall of Fame, les archives de Bon Jovi et les extraits de la Bibliothèque du Congrès et du site de Whitney Houston documentent ce lot. Le titre de Titanic a été écarté pour éviter un recoupement avec la question 681.
+
+981 entrées, 892 actives (450 faciles, 267 intermédiaires et 175 difficiles), dont 527 vérifiées et 365 en attente. Les 89 archives restent inchangées. Musique atteint 93 actives (46/28/19). Il reste 108 places.
