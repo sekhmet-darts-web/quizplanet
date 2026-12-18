@@ -1,4 +1,4 @@
-import {randomInt} from 'node:crypto';
+import {randomInt,randomUUID} from 'node:crypto';
 import {wordDeck} from './comptoir-words.mjs';
 import {roomAccess} from './room-access.mjs';
 import {startRound,finishClue,tickRound,castVote,publicRound,playerRound} from './comptoir.mjs';
@@ -56,16 +56,21 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     if(game.round){
       const spectator=game.out?.some(p=>p.uid===uid)??false;
       const view=spectator?publicRound(game.round):playerRound(game.round,uid);
-      return {...view,...summary(game),spectator};
+      return {...view,...summary(game),spectator,
+        ...(game.phase==='finished'&&game.owner===uid?{canRematch:true}:{})};
     }
     return {phase:'lobby',locked:game.locked===true,myName:game.players[uid].name,expiresAt:game.createdAt+lobbyMs,names:Object.values(game.players).map(p=>p.name),
       readyCount:Object.values(game.players).filter(p=>p.ready===true).length,myReady:game.players[uid].ready===true,
       host:uid===game.owner,remote:game.inviteVenue===venueId};
   }
   function create(uid,name,onsite=false){
+    return newLobby(uid,name,onsite);
+  }
+  function newLobby(uid,name,onsite,rematchId){
     check(uid,'create',null,onsite);
     const createdAt=clock();
     const game={kind:'comptoir',createdAt,owner:uid,phase:'lobby',players:{[uid]:participant(uid,name)}};
+    if(rematchId)game.fromRematch=rematchId;
     store.sweep(createdAt);
     if(uid===ownerUid)game.inviteVenue=venueId;
     for(let i=0;i<10;i++){
@@ -100,6 +105,22 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     const {game,version}=load(code);
     const now=clock();
     const {type}=request;
+    if(type==='rematch'){
+      check(uid,'liveState',game,onsite);
+      if(game.phase!=='finished'||game.owner!==uid)throw Error('Accès refusé');
+      // Bind retries to this exact successor, even if a six-digit code is recycled.
+      if(game.rematch){
+        const next=load(game.rematch.code).game;
+        if(!game.rematch.id||next.fromRematch!==game.rematch.id||next.owner!==uid||
+          next.phase==='closed')throw Error('Revanche indisponible');
+        return {code:game.rematch.code,state:read(game.rematch.code,uid,onsite)};
+      }
+      const id=randomUUID();
+      const next=newLobby(uid,game.players[uid].name,onsite,id);
+      game.rematch={id,code:next.code};
+      store.write(code,version,game);
+      return next;
+    }
     if(type==='leave'||type==='cancel'){
       check(uid,'liveState',game,onsite);
       if(game.phase!=='lobby'||(type==='cancel')!==(uid===game.owner))throw Error('Accès refusé');
