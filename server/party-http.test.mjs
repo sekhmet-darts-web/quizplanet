@@ -467,3 +467,28 @@ test('Présence volontaire par jeu, sans bloquer le départ ni identifier les re
   assert.equal(play.readyCount,undefined);
   await post('b',{...signal,kind:'red-flag'},403);
 });
+
+test('Retour au premier plan pendant une requête lente · seule la main fraîche est affichée',async()=>{
+  let release;
+  const hand=card=>({kind:'a-cote',phase:'choix',round:1,situation:'Au bar ___.',hand:[card],names:['A','B','C']});
+  let polls=0;
+  const client=phone(async(_,body)=>{
+    if(body.type==='create')return {code:'123456',state:hand('première carte')};
+    if(++polls===1)return new Promise(resolve=>{release=resolve;});
+    return hand('carte actuelle');
+  },'a');
+  client.inputs()[0].value='Alice';
+  client.button('Créer une table').onclick();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(client.button('première carte'));
+  const delayed=client.poll();
+  await new Promise(resolve=>setImmediate(resolve));
+  client.events.pagehide({persisted:true});
+  assert.ok(!client.button('première carte'));
+  await client.events.pageshow({persisted:true});
+  release(hand('carte périmée'));
+  await delayed;
+  assert.ok(!client.button('carte périmée'));
+  assert.ok(client.button('carte actuelle'));
+  assert.deepEqual(client.calls,['create','liveState','liveState']);
+});
