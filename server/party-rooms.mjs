@@ -83,8 +83,18 @@ export function partyRooms({access,clock=Date.now}){
     if(type==='rematch'){
       check(uid,'liveState',room,onsite);
       if(room.phase!=='finished'||room.owner!==uid)deny();
-      // Keep results readable on the original code. Guests opt in again.
-      return create(uid,room.kind,room.roster.find(p=>p.uid===uid).name,onsite);
+      // A retry can recover only this result's own lobby, even if a code is reused.
+      const prior=room.rematch;
+      const lobby=prior&&rooms.get(prior.code);
+      if(lobby&&lobby.origin===prior.token&&clock()<lobby.expiresAt&&lobby.phase==='lobby'){
+        check(uid,'liveState',lobby,onsite);
+        return {code:prior.code,state:view(lobby,uid)};
+      }
+      const next=create(uid,room.kind,room.roster.find(p=>p.uid===uid).name,onsite);
+      const token=Symbol();
+      rooms.get(next.code).origin=token;
+      room.rematch={code:next.code,token};
+      return next;
     }
     if(type==='ready'||type==='unready'){
       check(uid,'liveState',room,onsite);

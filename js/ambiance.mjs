@@ -413,7 +413,7 @@ export function mount(getToken,renderNew,copyControl){
       notice.textContent=error.status===429?'Trop de tentatives. Patiente une minute.':
         error.status===403?'Action refusée. Vérifie le code, ton pseudo et ta connexion au bar.':'Connexion indisponible.';
       if(command.type==='rematch'){
-        notice.textContent='Nouvelle table non confirmée. Tes résultats restent disponibles.';
+        if(error.status!==429)notice.textContent='Revanche non confirmée. Réessaie pour retrouver la table si elle a déjà été créée.';
         return;
       }
       if(code){
