@@ -7,7 +7,7 @@ export function mount(getToken,copyControl){
   let code=sessionStorage.getItem(key), view, busy=false, pending, timer, hideTimer, offset=0;
   let invited=/^#\d{6}$/.test(location.hash)?location.hash.slice(1):null;
   if(invited&&invited!==code)code=null;
-  let invitation, visibilityEpoch=0;
+  let invitation, visibilityEpoch=0, suspended=false;
   let seconds=30,tipsy=1;
   let deadline, clock, conceal=()=>{};
   function add(tag,text,parent=area){
@@ -209,6 +209,7 @@ export function mount(getToken,copyControl){
     button('Changer de table',home,true);
   }
   async function send(command){
+    if(suspended||document.hidden)return;
     if(busy){
       if(busy==='liveState'&&command.type!=='liveState')pending=command;
       return;
@@ -217,7 +218,7 @@ export function mount(getToken,copyControl){
     busy=command.type;
     clearTimeout(timer);
     const poll=command.type==='liveState';
-    let delay=1500;
+    let delay=1500,responseOK=false;
     try{
       const token=await getToken();
       if(!token)throw Error();
@@ -235,6 +236,7 @@ export function mount(getToken,copyControl){
         return;
       }
       const data=await response.json();
+      responseOK=true;
       if(command.type==='invite'){
         if(!invitation||document.hidden||epoch!==visibilityEpoch)return;
         if(data.link!==location.origin+'/comptoir.html#'+code||
@@ -267,6 +269,7 @@ export function mount(getToken,copyControl){
       offset=(Date.parse(response.headers.get('date'))||Date.now())-Date.now();
       code=data.code??command.code??code;
       sessionStorage.setItem(key,code);
+      if(suspended||document.hidden||epoch!==visibilityEpoch)return;
       notice.textContent='';
       const next=data.state??data;
       if(JSON.stringify(next)!==JSON.stringify(view)){
@@ -279,31 +282,38 @@ export function mount(getToken,copyControl){
       notice.textContent='Connexion interrompue. '+(code?'Nouvel essai automatique.':'Vérifie ta connexion.');
     }finally{
       busy=false;
+      // A late response may belong to a turn that ended while the page was hidden.
+      if(epoch!==visibilityEpoch&&code&&!suspended&&!document.hidden&&delay===1500&&responseOK)
+        return send({type:'liveState'});
       if(pending){
         const next=pending;
         pending=null;
         if(view&&delay===1500&&!document.hidden)return send(next);
       }
-      if(!document.hidden&&code&&view?.phase!=='finished'&&(view||delay!==1500))
+      if(!suspended&&!document.hidden&&code&&view?.phase!=='finished'&&(view||delay!==1500))
         timer=setTimeout(()=>send({type:'liveState'}),delay);
     }
   }
   setInterval(countdown,250);
   function hidePrivate(){
     visibilityEpoch++;
-    if(pending?.type==='invite')pending=null;
-    conceal();
+    pending=null;
     clearTimeout(timer);
-    if(invitation){
-      invitation.replaceChildren();
-      invitation.show.textContent='Afficher mon QR code';
-    }
+    if(code)lock();
   }
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden)hidePrivate();
     else if(code)send({type:'liveState'});
   });
-  window.addEventListener('pagehide',hidePrivate);
+  window.addEventListener('pagehide',()=>{
+    suspended=true;
+    hidePrivate();
+  });
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    suspended=false;
+    if(code&&!document.hidden)send({type:'liveState'});
+  });
   if(code)send({type:'liveState'});
   else enter();
 }
