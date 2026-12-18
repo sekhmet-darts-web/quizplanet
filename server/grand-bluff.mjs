@@ -139,7 +139,18 @@ export const inspirations=Object.freeze([
   'Pourquoi la vidéo de ton déménagement a fini au ralenti sur la télé du bar.',
   'Pourquoi tu as fini le repas de famille à la table des enfants à trente ans passés.',
   'Le jour où ton réveil a sonné au fond de la valise de quelqu’un d’autre.',
-  'La fois où tu as dû expliquer à un enfant pourquoi le Père Noël pointait au chômage.'
+  'La fois où tu as dû expliquer à un enfant pourquoi le Père Noël pointait au chômage.',
+
+  'Le soir où tu as fait croire à tout le bar que tu savais lire sur les lèvres.',
+  'Ce que ton grand-père a commandé en scannant son premier QR code.',
+  'Pourquoi le livreur de fleurs a dû faire trois fois le tour du comptoir.',
+  'La fois où ton voisin de palier a reconnu son canapé dans ton clip de rap.',
+  'Comment une tache de café sur ton CV t’a décroché un entretien.',
+  'Le dimanche où ton club de randonnée a parcouru douze mètres.',
+  'Ce que tu as annoncé au micro du supermarché pour retrouver tes parents à 35 ans.',
+  'La fois où le correcteur de ton téléphone a rebaptisé toute ton équipe.',
+  'Pourquoi le serveur t’a demandé de dédicacer la dernière rondelle de saucisson.',
+  'Le jour où tu as gagné une course de canards en plastique sans acheter de canard.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
