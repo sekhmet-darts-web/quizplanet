@@ -103,3 +103,45 @@ test('Suggestions locales sans lancement, selon la taille de la table et sans r�
   choose('large');
   assert.equal(next(),'comptoir');
 });
+
+import {joinTable} from '../js/bar-auth.mjs';
+
+test('Menu · invitations locales sans requête automatique ni redirection externe',async()=>{
+  const html=await readFile(new URL('../bar.html',import.meta.url),'utf8');
+  assert.match(html,/id="join-table" hidden/);
+  const field={},game={parentElement:{}},button={},status={},paths=[];
+  const panel={querySelector:s=>({input:field,select:game,button,'[role=status]':status})[s]};
+  const origin='https://quiz.example';
+  const reset=joinTable(panel,origin,path=>paths.push(path));
+  function type(value){field.value=value;field.oninput();}
+  type('001 234');
+  button.onclick();
+  assert.ok(status.textContent);
+  assert.equal(game.parentElement.hidden,false);
+  game.value='comptoir';
+  button.onclick();
+  assert.equal(field.value,'');
+  assert.equal(game.value,'');
+  type('001-234');
+  game.value='ambiance';
+  field.onkeydown({key:'Enter',preventDefault(){}});
+  assert.deepEqual(paths,['/comptoir.html#001234','/ambiance.html#001234']);
+  for(const path of ['/comptoir.html#001111','/ambiance.html#987654']){
+    const count=paths.length;
+    type(origin+path);
+    assert.equal(game.parentElement.hidden,true);
+    assert.equal(paths.length,count);
+    button.onclick();
+    assert.equal(paths.at(-1),path);
+  }
+  for(const raw of ['1234567','https://quiz.example.evil/ambiance.html#123456',
+    origin+'/admin#123456',origin+'/ambiance.html#123456?secret=x','javascript:alert(1)']){
+    type(raw);
+    button.onclick();
+    assert.ok(status.textContent);
+  }
+  assert.equal(paths.length,4);
+  reset();
+  assert.equal(field.value,'');
+  assert.equal(panel.open,false);
+});
