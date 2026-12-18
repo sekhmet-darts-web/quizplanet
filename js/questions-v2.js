@@ -487,4 +487,19 @@ for (const [category, question, choices, correct, level] of expansion32) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion33=[
+  ["Sciences","Quelle planète du Système solaire a le plus grand diamètre ?",["Mars","Jupiter","Vénus","Saturne"],1,1],
+  ["Histoire","Qui a été le premier humain à voyager dans l’espace en 1961 ?",["Neil Armstrong","Buzz Aldrin","John Glenn","Youri Gagarine"],3,1],
+  ["Sciences","Sur quelle planète faudrait-il poser sa fusée pour escalader le volcan Olympus Mons ?",["Mars","Vénus","Mercure","La Terre"],0,3],
+  ["Sciences","Quel télescope spatial la navette Discovery a-t-elle emporté en 1990 ?",["Kepler","James Webb","Hubble","Spitzer"],2,1],
+  ["Culture générale","En 1963, qui devient la première femme à voyager dans l’espace ?",["Sally Ride","Valentina Terechkova","Claudie Haigneré","Mae Jemison"],1,3],
+  ["Sciences","Quelle lune du Système solaire détient le record du plus grand diamètre ?",["Titan","Europe","Callisto","Ganymède"],3,4],
+];
+for (const [category, question, choices, correct, level] of expansion33) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

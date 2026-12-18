@@ -270,3 +270,9 @@ Les extraits indexés des discographies officielles de Pink Floyd (117), U2 (361
 Les fiches des offices de tourisme de Rome et de Lisbonne et le texte de la loi américaine 118-206 ont été consultés. La question 312 précise le passage par l’île Tibérine. La 336 distingue le statut légal d’oiseau national de la valeur symbolique du pygargue. La 536 situe le port sur l’estuaire du Tage et évite de dire que le fleuve traverse Lisbonne. La question inverse 205 reste archivée.
 
 Trois questions existantes corrigées et vérifiées, sans changement des choix, réponses ou niveaux. Sur 816 actives, 451 sont vérifiées et 365 restent en attente. Les 89 archives restent inchangées.
+
+## 18 décembre 2026 — six questions sur l’espace
+
+Le plan avant ajout laissait 184 places. Les identifiants 905 à 910 ajoutent quatre questions de sciences, une d’histoire et une de culture générale. Les fiches de la NASA et de l’Agence spatiale européenne ont été consultées pour chaque réponse. Les sources et explications figurent dans le registre de vérification. La comparaison avec les entrées existantes distingue par exemple le diamètre de Jupiter de sa vitesse de rotation (701) et le premier vol humain du premier pas sur la Lune (800).
+
+911 entrées, 822 actives (410 faciles, 248 intermédiaires, 164 difficiles), 457 vérifiées, 365 en attente et 89 archives. Il reste 178 places.
