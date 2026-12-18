@@ -330,3 +330,9 @@ Le plan avant ajout proposait 4 faciles, 3 intermédiaires et 1 difficile en Cin
 Le plan avant ajout proposait six faciles et une intermédiaire en Musique. Les ID 974 à 980 vont du disco au rap-rock. Les notices du Rock & Roll Hall of Fame, les archives de Bon Jovi et les extraits de la Bibliothèque du Congrès et du site de Whitney Houston documentent ce lot. Le titre de Titanic a été écarté pour éviter un recoupement avec la question 681.
 
 981 entrées, 892 actives (450 faciles, 267 intermédiaires et 175 difficiles), dont 527 vérifiées et 365 en attente. Les 89 archives restent inchangées. Musique atteint 93 actives (46/28/19). Il reste 108 places.
+
+## 19 décembre 2026 — souvenirs du coffre à jouets
+
+Le plan avant ajout laissait 2 places faciles, 9 intermédiaires et 8 difficiles en Culture générale. Les ID 981 à 990 utilisent cinq places intermédiaires et cinq difficiles. Dix notices du National Toy Hall of Fame du Strong National Museum of Play ont été consultées, en page ou par extrait. La première profession de Barbie est distincte des questions musicales 449 et 873. Le lot écarte LEGO et le Rubik’s Cube, déjà abordés plusieurs fois.
+
+991 entrées, 902 actives (450 faciles, 272 intermédiaires et 180 difficiles), dont 537 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture générale atteint 91 actives (48/26/17). Il reste 98 places.
