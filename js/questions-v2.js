@@ -637,4 +637,20 @@ for (const [category, question, choices, correct, level] of expansion41) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion42=[
+  ["Musique","Au mariage, toute la table se lève pour former les lettres de Y.M.C.A. Quel groupe a lancé ce tube disco ?",["Earth, Wind & Fire","Village People","Bee Gees","Kool & The Gang"],1,1],
+  ["Musique","Dans Bodyguard, qui interprète la version de 1992 de I Will Always Love You ?",["Mariah Carey","Tina Turner","Diana Ross","Whitney Houston"],3,1],
+  ["Musique","Quelle chanteuse a donné à son album de 1984 le même titre qu’à sa chanson Like a Virgin ?",["Madonna","Cher","Kylie Minogue","Cyndi Lauper"],0,1],
+  ["Musique","Quel groupe retrouve-t-on derrière le riff de Sweet Child O’ Mine sur l’album Appetite for Destruction ?",["AC/DC","Metallica","Guns N’ Roses","Scorpions"],2,2],
+  ["Musique","Au karaoké, ton voisin veut chanter Livin’ on a Prayer. Quel groupe doit-il chercher dans le catalogue pour la version originale ?",["Bon Jovi","Europe","Van Halen","Def Leppard"],0,2],
+  ["Musique","Quel groupe a enregistré Every Breath You Take sur l’album Synchronicity de 1983 ?",["The Cure","The Police","The Clash","The Smiths"],1,2],
+  ["Musique","En 1986, quel groupe de rap s’associe à Aerosmith pour une nouvelle version de Walk This Way ?",["Public Enemy","Beastie Boys","N.W.A","Run-DMC"],3,3],
+];
+for (const [category, question, choices, correct, level] of expansion42) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
