@@ -584,4 +584,23 @@ for (const [category, question, choices, correct, level] of expansion38) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion39=[
+  ["Sciences","Ton verre est intact et pourtant le dessous de verre est trempé. Quel phénomène forme des gouttes sur la paroi froide ?",["La fusion","La condensation","La sublimation","L’évaporation"],1,1],
+  ["Sciences","Quel instrument, souvent en forme de coq sur un toit, indique la direction du vent ?",["Une boussole","Une éolienne","Une rose des vents","Une girouette"],3,1],
+  ["Sciences","Quel nom prend le magma quand il sort du volcan et coule à la surface ?",["La lave","La cendre","Le soufre","La tourbe"],0,1],
+  ["Sciences","Quel instrument te dira combien de millimètres de pluie sont tombés sur la terrasse cette nuit ?",["Un altimètre","Un thermomètre","Un pluviomètre","Un baromètre"],2,1],
+  ["Sciences","Quel minéral occupe le sommet de l’échelle de Mohs pour sa résistance aux rayures ?",["Le quartz","Le diamant","La topaze","Le gypse"],1,2],
+  ["Sciences","Le parasol vient de décoller. Quel instrument mesure la vitesse du vent ?",["Un anémomètre","Un sonomètre","Un baromètre","Un tachymètre"],0,3],
+  ["Sciences","Comme les sportifs, les plantes perdent de l’eau. Quel nom porte le rejet de vapeur d’eau par leurs feuilles ?",["La germination","La pollinisation","La photosynthèse","La transpiration"],3,3],
+  ["Sciences","Un hygromètre accroché au mur affiche 65 %. Que mesure-t-il dans le bar ?",["Le taux de CO₂","La luminosité","L’humidité relative","Le taux d’oxygène"],2,3],
+  ["Sciences","Quel verre volcanique souvent noir servait à tailler des pointes très tranchantes ?",["L’obsidienne","Le silex","L’ardoise","Le graphite"],0,4],
+  ["Sciences","Quel minéral de référence correspond au degré 9 sur l’échelle de Mohs ?",["L’apatite","La calcite","Le corindon","L’orthose"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion39) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
