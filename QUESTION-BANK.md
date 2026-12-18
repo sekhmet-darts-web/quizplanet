@@ -240,3 +240,9 @@ Les questions 91, 334 et 356, repérées dans les groupes de choix communs, port
 ## 18 décembre 2026 — trois comédies françaises
 
 Les fiches de Gaumont permettent de distinguer la réalisation des dialogues pour Les Tontons flingueurs (479) et de replacer les maquettes de François Pignon dans Le Dîner de cons (500). Le générique de La Grande Vadrouille (509) a été contrôlé auprès de la Cinémathèque française. Les trois questions conservent leurs identifiants, choix, solutions et niveaux. Chaque fiche porte sa source et sa date de consultation. Le catalogue garde 806 actives et 89 archives. Parmi les actives, 432 sont vérifiées et 374 restent en attente.
+
+## 18 décembre 2026 — le catalogue atteint 900 entrées
+
+Le plan avant ajout laissait 194 places. Cinq questions originales vérifiées, de 895 à 899, portent sur le panda géant, la garniture de l’Espresso Martini, Metroid Dread, le flamant et les origines du Creeper. Les fiches citent les pages consultées du zoo de San Diego et de Minecraft ainsi que les extraits indexés de Nintendo et de l’IBA. Les anciennes questions sur le panda, le flamant et le cocktail abordent d’autres faits.
+
+811 actives (405 faciles, 244 intermédiaires, 162 difficiles), 437 vérifiées et 374 en attente. Les 89 archives restent inchangées. Le plan conserve 189 places.
