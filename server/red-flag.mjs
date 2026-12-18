@@ -101,7 +101,19 @@ export const talents = Object.freeze([
   'fait sauter les bouchons de fête pile sur le dernier coup de minuit',
   'sait lire le menu à la craie même après une averse sur la terrasse',
   'récupère le médiator tombé dans la guitare en une seule secousse',
-  'fait repartir ton baladeur en nettoyant les contacts avec une gomme'
+  'fait repartir ton baladeur en nettoyant les contacts avec une gomme',
+  'récupère la balle du baby-foot coincée au milieu sans faire de roulette',
+  'te trouve une chaise en terrasse le soir de la fête de la Musique',
+  'sait verser une grenadine en trois couches dignes d’un coucher de soleil',
+  'fait danser les deux familles avant même l’arrivée des mariés',
+  'sait faire passer un plateau de nachos au premier rang sans perdre une chips',
+  'reconnaît ta clé parmi trente trousseaux oubliés au comptoir',
+  'déniche un duo de karaoké où tu n’as que deux mots à chanter',
+  'trouve une prise libre au bar un soir de finale à la première tentative',
+  'fait tenir un château de cartes sur la table juste à côté des enceintes',
+  'découpe une rondelle de citron si fine que tu peux lire le menu à travers',
+  'te gagne la peluche géante de la tombola avec le ticket que tu allais jeter',
+  'connaît le seul coin du bar où tu entends tes potes et le solo de guitare'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -203,7 +215,19 @@ export const quirks = Object.freeze([
   'signe les cartes postales avec la date de péremption de son yaourt',
   'attend le dernier slow de la soirée pour te présenter son conseiller bancaire',
   'remplace toutes les photos de famille par des captures de son meilleur score au démineur',
-  'réclame un supplément de mousse sur son jus de tomate'
+  'réclame un supplément de mousse sur son jus de tomate',
+  'demande au serveur de lui laisser la carafe en garde alternée',
+  'prononce « pénalty » chaque fois que quelqu’un laisse tomber une frite',
+  'apporte son propre triangle au concert au cas où le groupe aurait besoin de renfort',
+  'fait semblant de taper un code secret sur ton front pour te dire bonjour',
+  'réclame la carte des vins pour choisir la couleur de son prochain canapé',
+  'exige qu’on lui lise le classement du blind test avec roulement de tambour',
+  'part aux toilettes dès que le terminal de paiement approche de la table',
+  'vend des places au premier rang pour sa prochaine dispute au téléphone',
+  'passe le bol de chips en annonçant la station suivante comme dans le métro',
+  'demande une table pour deux et précise que la deuxième personne reste à trouver',
+  'rentre le ventre devant le miroir derrière les bouteilles à chaque commande',
+  'te demande de filmer son lancer de fléchettes jusqu’à ce que ça fasse un triple'
 ]);
 
 function sample(items){
