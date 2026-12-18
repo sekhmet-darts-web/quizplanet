@@ -127,7 +127,20 @@ export const questions=Object.freeze([
   'Qui de nous laisserait passer trois personnes au comptoir pour répéter sa commande dans sa tête ?',
   'Qui de nous se vexerait de voir le chien du bar préférer quelqu’un qui a du jambon ?',
   'Qui de nous tenterait de faire démarrer la soirée mousse avec le savon des toilettes ?',
-  'Qui de nous soufflerait les bougies par réflexe le jour de l’anniversaire de quelqu’un d’autre ?'
+  'Qui de nous soufflerait les bougies par réflexe le jour de l’anniversaire de quelqu’un d’autre ?',
+  'Qui de nous rangerait ses sous-bocks par ordre de rareté pour les jouer comme des pogs ?',
+  'Qui de nous lancerait un concours de grimaces dès que la boule à facettes renvoie son reflet ?',
+  'Qui de nous irait réclamer son quart d’heure de gloire au DJ avec une démo sur MiniDisc ?',
+  'Qui de nous donnerait le numéro fixe de ses parents en essayant de dicter le sien ?',
+  'Qui de nous saurait encore faire un scoubidou avec les deux pailles de son cocktail ?',
+  'Qui de nous écrirait « vu à la télé » sur la carte après trois secondes dans le journal régional ?',
+  'Qui de nous refuserait de changer de place à la mi-temps parce que la France gagne depuis qu’il y est ?',
+  'Qui de nous repérerait une ancienne aventure en terrasse et se cacherait derrière la carte des desserts ?',
+  'Qui de nous ferait un concours de lancer de noyaux de cerise avec les règles officielles de la pétanque ?',
+  'Qui de nous ressortirait son vieux survêtement à pressions pour une entrée spectaculaire au karaoké ?',
+  'Qui de nous serait capable de rater le dernier bus en racontant comment ça lui est arrivé la veille ?',
+  'Qui de nous irait au photomaton avec toute la table et ne garderait que la photo du rideau ?',
+  'Qui de nous se rappellerait le prix exact du bonbon à la boulangerie mais jamais celui de sa tournée ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
