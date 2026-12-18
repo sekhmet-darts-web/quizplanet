@@ -59,6 +59,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       return {...view,...summary(game),spectator};
     }
     return {phase:'lobby',locked:game.locked===true,myName:game.players[uid].name,expiresAt:game.createdAt+lobbyMs,names:Object.values(game.players).map(p=>p.name),
+      readyCount:Object.values(game.players).filter(p=>p.ready===true).length,myReady:game.players[uid].ready===true,
       host:uid===game.owner,remote:game.inviteVenue===venueId};
   }
   function create(uid,name,onsite=false){
@@ -120,12 +121,24 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
       store.write(code,version,game);
       return state(game,uid);
     }
+    if(type==='ready'||type==='unready'){
+      check(uid,'liveState',game,onsite);
+      if(game.phase!=='lobby'||!Object.hasOwn(game.players,uid))throw Error('Accès refusé');
+      const player=game.players[uid];
+      const ready=type==='ready';
+      if((player.ready===true)!==ready){
+        player.ready=ready;
+        store.write(code,version,game);
+      }
+      return state(game,uid);
+    }
     if(type==='rename'){
       check(uid,'liveState',game,onsite);
       if(game.phase!=='lobby')throw Error('Accès refusé');
       const p=participant(uid,request.name);
       if(Object.values(game.players).some(x=>x.uid!==uid&&x.name.normalize('NFC').toLowerCase()===p.name.toLowerCase()))
         throw Error('Pseudo déjà pris');
+      p.ready=game.players[uid].ready===true;
       game.players[uid]=p;
       store.write(code,version,game);
       return state(game,uid);
