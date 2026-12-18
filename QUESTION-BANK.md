@@ -300,3 +300,9 @@ Le plan avant ajout laissait 163 places. Les identifiants 926 à 933 suivent la 
 Le plan avant ajout laissait 155 places et proposait six questions faciles en Nature. Les identifiants 934 à 939 suivent cette proposition. Les fiches de l’aquarium de Monterey et de la NOAA ont été consultées. Sources, explications et dates figurent dans le registre. La piste du plus grand animal a été écartée pour sa proximité avec la question 8. La 934 porte sur le refuge du poisson-clown et la 805 sur son identification au cinéma.
 
 940 entrées, 851 actives (429 faciles, 255 intermédiaires et 167 difficiles), dont 486 vérifiées et 365 en attente. Les 89 archives restent inchangées. Nature atteint 89 actives (44/28/17). Il reste 149 places.
+
+## 18 décembre 2026 — souvenirs de compétitions sportives
+
+Le plan avant ajout laissait 149 places. Les identifiants 940 à 947 suivent les trois places intermédiaires et cinq difficiles proposées en Sport. Les palmarès et récits officiels de l’UEFA, de la Formule 1, de Roland-Garros et de Paris-Roubaix ont été consultés. Chaque fiche conserve sa source, son explication et la date. La comparaison avec les questions sportives distingue notamment le trophée de l’Euro des vainqueurs de chaque édition et le nom de l’écurie de Button de la question 410 sur le champion de 1996.
+
+948 entrées, 859 actives (429 faciles, 258 intermédiaires et 172 difficiles), dont 494 vérifiées et 365 en attente. Les 89 archives restent inchangées. Sport atteint 90 actives (45/27/18). Il reste 141 places.
