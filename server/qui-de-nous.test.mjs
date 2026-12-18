@@ -44,8 +44,8 @@ test('Qui de nous — moins de trois bulletins, aucun résultat ni point',()=>{
   assert.deepEqual(a.display().scores,[2,1,0,0]);
 });
 
-test('Qui de nous — au moins 85 questions distinctes même sans ponctuation ni accents',()=>{
-  assert.ok(questions.length>=85);
+test('Qui de nous — au moins 95 questions distinctes même sans ponctuation ni accents',()=>{
+  assert.ok(questions.length>=95);
   for(const q of questions){
     assert.match(q,/^Qui de nous .+ \?$/);
     assert.ok(q.length<=120,q);
