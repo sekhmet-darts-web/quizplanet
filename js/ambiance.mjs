@@ -30,8 +30,13 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     if(rules[v.kind])add('p',rules[v.kind]);
     add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
     if(v.locked)add('p','Inscriptions fermées. Seuls les joueurs déjà à table peuvent revenir.');
-    if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;
-    else add('p','L’hôte lance la partie dès que tout le monde est là.');
+    const missing=3-v.names.length;
+    if(missing>0){
+      add('p',missing===1?'Il manque une personne pour jouer.':'Il manque deux personnes pour jouer.');
+      if(v.locked)add('p',v.host?'Rouvre les inscriptions pour compléter la table.':'Demande à l’hôte de rouvrir les inscriptions.');
+    }else if(v.names.length===10)add('p','Table complète.');
+    if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=missing>0;
+    else if(missing<=0)add('p','L’hôte lance la partie dès que tout le monde est là.');
     if(v.host){
       const chooser=add('details','');
       add('summary','Changer de jeu',chooser);
