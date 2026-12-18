@@ -112,7 +112,22 @@ export const questions=Object.freeze([
   'Qui de nous finirait par tricoter une écharpe aux couleurs de son équipe de fléchettes ?',
   'Qui de nous se lèverait pour retourner le disque alors que la musique vient du téléphone ?',
   'Qui de nous ferait goûter sa limonade à la table comme un grand cru ?',
-  'Qui de nous garderait un rond de serviette à son nom au comptoir ?'
+  'Qui de nous garderait un rond de serviette à son nom au comptoir ?',
+  'Qui de nous demanderait un stylo pour corriger une faute sur le tatouage du videur ?',
+  'Qui de nous se ferait éliminer du blind test en criant la réponse dans le micro de l’animateur ?',
+  'Qui de nous essaierait de scanner le motif de la chemise du serveur pour avoir la carte ?',
+  'Qui de nous commanderait « comme d’habitude » le soir de l’ouverture du bar ?',
+  'Qui de nous finirait par avouer que son fameux pas de danse vient d’une guêpe dans son pantalon ?',
+  'Qui de nous proposerait de diviser l’addition par six alors qu’on est cinq pour payer moins cher ?',
+  'Qui de nous ferait semblant de s’étirer après avoir fait coucou à un inconnu qui saluait quelqu’un derrière ?',
+  'Qui de nous mettrait une alarme pour penser à rentrer et appuierait sur « répéter » jusqu’à la fermeture ?',
+  'Qui de nous ferait le tour des tables pour retrouver le propriétaire d’un parapluie qui est le sien ?',
+  'Qui de nous appellerait le bar depuis la terrasse pour demander qu’on baisse le soleil ?',
+  'Qui de nous dirait « ça ne pique pas du tout » avec les yeux pleins de larmes et le nez qui coule ?',
+  'Qui de nous laisserait passer trois personnes au comptoir pour répéter sa commande dans sa tête ?',
+  'Qui de nous se vexerait de voir le chien du bar préférer quelqu’un qui a du jambon ?',
+  'Qui de nous tenterait de faire démarrer la soirée mousse avec le savon des toilettes ?',
+  'Qui de nous soufflerait les bougies par réflexe le jour de l’anniversaire de quelqu’un d’autre ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
