@@ -123,7 +123,23 @@ export const inspirations=Object.freeze([
   'La fois où tu as reconnu ton voisin à sa façon de décapsuler une bouteille.',
   'Pourquoi une fanfare a escorté ton départ du café jusqu’à l’arrêt de bus.',
   'Comment ton équipe a réussi à perdre un concours de silence en trois secondes.',
-  'La dispute que tu as réglée en ressortant un vieux catalogue de jouets.'
+  'La dispute que tu as réglée en ressortant un vieux catalogue de jouets.',
+
+  'Le soir où tu as demandé un verre d’eau et reçu les clés du bar.',
+  'La seule chose que tu as réussi à vendre pendant ton premier vide-grenier.',
+  'Ce que tu avais écrit sur ton plâtre avant de savoir que ton chef allait le signer.',
+  'Comment tu as fini par tenir la perche du micro au mariage de deux inconnus.',
+  'La fois où tu as applaudi le serveur qui venait de casser ton téléphone.',
+  'Le soir où ta playlist de course à pied a remplacé la musique du spectacle de danse.',
+  'Le soir où tu as demandé un taxi et où ton ex a baissé la vitre.',
+  'La fois où tu as dû montrer ton permis de conduire pour récupérer une raclette.',
+  'Le mot de passe du Wi-Fi que tu as eu honte de prononcer devant tes parents.',
+  'Comment le ventilateur de la scène a révélé que tu portais une perruque.',
+  'La fois où tu as voulu aider un magicien et rendu la soirée beaucoup plus longue.',
+  'Pourquoi la vidéo de ton déménagement a fini au ralenti sur la télé du bar.',
+  'Pourquoi tu as fini le repas de famille à la table des enfants à trente ans passés.',
+  'Le jour où ton réveil a sonné au fond de la valise de quelqu’un d’autre.',
+  'La fois où tu as dû expliquer à un enfant pourquoi le Père Noël pointait au chômage.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
