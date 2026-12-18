@@ -276,3 +276,9 @@ Trois questions existantes corrigées et vérifiées, sans changement des choix,
 Le plan avant ajout laissait 184 places. Les identifiants 905 à 910 ajoutent quatre questions de sciences, une d’histoire et une de culture générale. Les fiches de la NASA et de l’Agence spatiale européenne ont été consultées pour chaque réponse. Les sources et explications figurent dans le registre de vérification. La comparaison avec les entrées existantes distingue par exemple le diamètre de Jupiter de sa vitesse de rotation (701) et le premier vol humain du premier pas sur la Lune (800).
 
 911 entrées, 822 actives (410 faciles, 248 intermédiaires, 164 difficiles), 457 vérifiées, 365 en attente et 89 archives. Il reste 178 places.
+
+## 18 décembre 2026 — souvenirs de bandes dessinées
+
+Le plan avant ajout laissait 178 places, dont quatre faciles et deux intermédiaires proposées en Culture. Les questions 911 à 916 occupent ces six places. Les fiches de Dupuis, du Parc Astérix et des sites officiels de Tintin et des Schtroumpfs ont été consultées. Les liens et explications sont consignés par identifiant. La piste du château ayant inspiré Moulinsart a été écartée, car la question 609 traite déjà ce sujet.
+
+917 entrées, 828 actives (414 faciles, 250 intermédiaires et 164 difficiles), dont 463 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture atteint 87 actives (43/26/18). Il reste 172 places au total.
