@@ -294,3 +294,9 @@ Le plan avant ajout laissait 172 places. Les neuf questions 917 à 925 occupent 
 Le plan avant ajout laissait 163 places. Les identifiants 926 à 933 suivent la proposition de quatre faciles, deux intermédiaires et deux difficiles en Géographie. Les fiches de l’UNESCO et de son programme sur les réserves de biosphère ont été consultées. La piste de Gizeh a été écartée pour éviter la proximité avec la question 354. La nouvelle question sur le Parthénon demande de situer le monument, la 325 porte sur ses bâtisseurs.
 
 934 entrées, 845 actives (423 faciles, 255 intermédiaires et 167 difficiles), dont 480 vérifiées et 365 en attente. Les 89 archives restent inchangées. Géographie atteint 89 actives (44/27/18). Il reste 155 places au total.
+
+## 18 décembre 2026 — six rencontres sous la mer
+
+Le plan avant ajout laissait 155 places et proposait six questions faciles en Nature. Les identifiants 934 à 939 suivent cette proposition. Les fiches de l’aquarium de Monterey et de la NOAA ont été consultées. Sources, explications et dates figurent dans le registre. La piste du plus grand animal a été écartée pour sa proximité avec la question 8. La 934 porte sur le refuge du poisson-clown et la 805 sur son identification au cinéma.
+
+940 entrées, 851 actives (429 faciles, 255 intermédiaires et 167 difficiles), dont 486 vérifiées et 365 en attente. Les 89 archives restent inchangées. Nature atteint 89 actives (44/28/17). Il reste 149 places.
