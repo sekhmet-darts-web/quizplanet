@@ -342,3 +342,53 @@ test('Deux tables de six en parallèle, dernier vote rejoué et carnets indépen
     }
   }
 });
+
+test('Dix joueurs, reprise à une milliseconde du délai et vote expiré sans fuite ni points',()=>{
+  let now=0;
+  const seats=Array.from({length:10},(_,i)=>({uid:'private'+i,name:'Nom'+i}));
+  const game=grandBluff(seats,{clock:()=>now});
+  const views=()=>[game.display(),...seats.map(p=>game.phone(p.uid))];
+  for(let round=1;round<=10;round++){
+    const author=seats[round-1].uid;
+    const voters=seats.filter(p=>p.uid!==author);
+    const ballot={type:'vote',round,guess:true};
+    const cancelled=round===5;
+    const before=seats.map(p=>game.phone(p.uid).score);
+    game.act(author,{type:'story',round,story:cancelled?'Récit oublié':story,trueStory:!cancelled});
+    for(const {uid} of voters.slice(0,-1))game.act(uid,ballot);
+    const last=voters.at(-1).uid;
+    now=game.display().deadline-1;
+    game.tick();
+    assert.equal(game.phone(last).hasVoted,false);
+    assert.equal(game.phone(voters[0].uid).hasVoted,true);
+    assert.equal(game.display().received,8);
+    assert.doesNotMatch(JSON.stringify(views()),/private|"(?:inspirations?|trueStory|votes|guess|points|fooled|revealedStories)":/);
+    if(cancelled){
+      now++;
+      game.tick();
+      assert.equal(game.display().skipped,'votes incomplets');
+      assert.throws(()=>game.act(last,ballot));
+      assert.deepEqual(seats.map(p=>game.phone(p.uid).score),before);
+      assert.doesNotMatch(JSON.stringify(views()),/Récit oublié|"(?:story|trueStory|votes|guess|hasVoted|received)":/);
+    }else{
+      game.act(last,ballot);
+      assert.equal(game.display().fooled,0);
+    }
+    if(round<10){
+      now=game.display().deadline;
+      game.tick();
+      assert.throws(()=>game.act(last,ballot),/Manche expirée/);
+      assert.equal(game.display().round,round+1);
+    }
+  }
+  assert.equal(game.display().phase,'fin');
+  assert.deepEqual(game.display().winners,['Nom4']);
+  assert.doesNotMatch(JSON.stringify(views()),/Récit oublié|private|"(?:votes|guess|inspirations?)":/);
+  for(const [i,p] of seats.entries()){
+    const phone=game.phone(p.uid);
+    assert.equal(phone.narratorSkipped,i===4);
+    assert.equal(phone.score,i===4?9:8);
+    assert.equal(phone.possibleGuesses,phone.score);
+    assert.deepEqual(phone.revealedStories.map(r=>r.round),[1,2,3,4,6,7,8,9,10]);
+  }
+});
