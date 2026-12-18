@@ -113,7 +113,22 @@ export const dilemmes=Object.freeze([
   ['Jouer une finale de billard avec une queue de la taille d’un crayon','Jouer une finale de ping-pong avec une poêle à crêpes'],
   ['Entendre la radio annoncer chaque matin la tenue que tu portes','Voir la météo du soir illustrée par ta coiffure du jour'],
   ['Décrocher le dernier billet du concert à côté de la sono','En avoir deux derrière un poteau'],
-  ['Avoir un ouvre-bouteille qui réclame un mot de passe','Avoir une salière qui ne fonctionne que sous les applaudissements']
+  ['Avoir un ouvre-bouteille qui réclame un mot de passe','Avoir une salière qui ne fonctionne que sous les applaudissements'],
+  ['Faire la bise à toute la terrasse avant de trouver ta table','Serrer la main à ton meilleur pote après trois ans sans le voir'],
+  ['Lancer un « bon appétit » au serveur qui repart','Répondre « toi aussi » au groupe qui te souhaite bon anniversaire'],
+  ['Arriver au bar avec une étiquette de prix sur le front','En repartir avec la carte des desserts collée dans le dos'],
+  ['Négocier le partage de l’addition avec six comptables','Choisir une date de sortie avec six intermittents du spectacle'],
+  ['Devoir reconnaître tes potes au bruit de leur trousseau de clés','Reconnaître le serveur au seul bruit de ses baskets'],
+  ['Trouver un vieux billet de festival dans un vinyle d’occasion','Découvrir un ticket de concert dans un paquet de chips'],
+  ['Voir chaque « juste un verre » inscrit dans ton agenda jusqu’à 3 h','Recevoir un bilan de tes « j’arrive » avec ton retard moyen'],
+  ['Devoir changer de chaise toutes les cinq minutes pour rester à l’ombre','Rester au soleil avec une trace de bronzage en forme de passoire'],
+  ['Ne pouvoir applaudir qu’avec les pieds','Ne pouvoir siffler qu’en aspirant une nouille'],
+  ['Entrer dans le bar le jour où tout le monde parle en rimes','Y travailler le soir où tout le monde paie en énigmes'],
+  ['Signer des autographes pour un groupe dont tu ignores le nom','Faire visiter Rochefort à des gens persuadés que tu es le maire'],
+  ['Taper dans la main de quelqu’un qui appelait le serveur','Lever ton verre à un inconnu qui nettoyait ses lunettes'],
+  ['Faire un brin de causette avec chaque portrait du bar','Écouter le récit de carrière d’une vieille cible de fléchettes'],
+  ['Faire la fermeture avec les copains de ton premier boulot','Faire l’ouverture avec les copains de ta dernière soirée'],
+  ['Récupérer ta pièce coincée dans le baby-foot en 1997','Récupérer le point que ton grand frère refuse de compter depuis 1997']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
