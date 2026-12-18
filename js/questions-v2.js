@@ -459,4 +459,18 @@ for (const [category, question, choices, correct, level] of expansion30) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion31=[
+  ["Nature","Dans quel pays peut-on croiser un panda géant à l’état sauvage dans les montagnes du Sichuan ?",["Le Japon","La Chine","La Mongolie","La Corée du Sud"],1,1],
+  ["Gastronomie","Sur un Espresso Martini préparé selon la recette de l’IBA, que sont les trois petits grains qui flottent sur la mousse ?",["Du poivre noir","Du cacao","Du café","De la cardamome"],2,1],
+  ["Culture générale","Dans Metroid Dread, quelle chasseuse de primes se cache sous le casque de l’armure ?",["Samus Aran","Lara Croft","Jill Valentine","Chun-Li"],0,2],
+  ["Nature","Pour filtrer son déjeuner dans l’eau, dans quelle position le flamant tient-il son bec ?",["La pointe vers le ciel","À la verticale hors de l’eau","Sur le côté, à moitié émergé","À l’envers sous l’eau"],3,2],
+  ["Culture générale","Dans Minecraft, le Creeper est né d’un modèle raté. Quel animal le créateur essayait-il de dessiner en blocs ?",["Un mouton","Un cochon","Une vache","Un poulet"],1,3],
+];
+for (const [category, question, choices, correct, level] of expansion31) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
