@@ -535,4 +535,21 @@ for (const [category, question, choices, correct, level] of expansion35) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion36=[
+  ["Géographie","Dans quelle ville peut-on grimper sur l’Acropole pour admirer le Parthénon ?",["Rome","Athènes","Istanbul","Sofia"],1,1],
+  ["Géographie","Au large de quel pays peut-on enfiler ses palmes pour explorer la Grande Barrière de corail ?",["Le Brésil","Cuba","L’Australie","Le Mexique"],2,1],
+  ["Géographie","Dans quel pays peut-on gravir les pentes du mont Fuji ?",["Le Japon","La Chine","La Corée du Sud","Les Philippines"],0,1],
+  ["Géographie","Sur la photo, tu fais semblant de retenir une tour penchée sur la Piazza del Duomo. Dans quelle ville italienne es-tu ?",["Vérone","Milan","Florence","Pise"],3,1],
+  ["Géographie","Depuis Siem Reap, on part explorer les temples d’Angkor. Dans quel pays a-t-on posé ses valises ?",["La Thaïlande","Le Cambodge","Le Vietnam","Le Laos"],1,3],
+  ["Géographie","Dans quel pays européen les lacs du parc national de Plitvice se déversent-ils en cascade les uns dans les autres ?",["La Slovénie","La Slovaquie","La Bulgarie","La Croatie"],3,3],
+  ["Géographie","Quel pays abrite le désert du Wadi Rum près de sa frontière avec l’Arabie saoudite ?",["La Jordanie","L’Égypte","Le Sultanat d’Oman","Le Koweït"],0,4],
+  ["Géographie","À quel pays appartient l’archipel de Socotra, connu pour ses dragonniers en forme de parasol ?",["La Somalie","Oman","Le Yémen","Djibouti"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion36) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
