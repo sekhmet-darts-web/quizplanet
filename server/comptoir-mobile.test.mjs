@@ -22,20 +22,20 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   const nodes={'#play':new Element(),'#notice':new Element(),'#room':new Element()};
   const all=()=>nodes['#play'].all();
   const button=text=>all().find(n=>n.tag==='button'&&n.textContent===text);
-  const timers=new Map();
+  const timers=new Map(),events={};
   const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
     addEventListener(type,fn){this[type]=fn;}};
   let work;
-  const ctx={document,location:{hash,origin:"https://quiz.example"},history:{replaceState(){}},window:{prompt:()=> 'Béatrice',confirm:()=>true,addEventListener(){}},
+  const ctx={document,location:{hash,origin:"https://quiz.example"},history:{replaceState(){}},window:{prompt:()=> 'Béatrice',confirm:()=>true,addEventListener(type,fn){events[type]=fn;}},
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
     sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
     AbortSignal,fetch:(path,opt)=>transport(url+path,opt),getToken:async()=>uid,
     record:p=>{work=p;}};
   runInNewContext(source.replace('export function mount','function mount')
-    .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
+    .replace('async function send(command){','function send(c){const task=request(c);record(task);return task;} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {inputs:()=>all().filter(n=>n.tag==="input"),storage,document,button,inviteLink:()=>all().find(n=>n.readOnly)?.value,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
+  return {events,inputs:()=>all().filter(n=>n.tag==="input"),storage,document,button,inviteLink:()=>all().find(n=>n.readOnly)?.value,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -311,4 +311,31 @@ test('Coller un code ou une invitation locale sans rejoindre automatiquement',()
     'https://quiz.example/autre.html#001234','https://quiz.example/comptoir.html#001234?x=1'])
     assert.equal(paste(raw),'');
   assert.equal(client.ready(),undefined);
+});
+
+test('Retour du cache sans visibilitychange · masquer le code et rafraîchir sans rejouer une commande',async()=>{
+  let release;
+  const calls=[];
+  const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async(_,opts)=>{
+    calls.push(JSON.parse(opts.body).type);
+    const n=calls.length;
+    if(n===2)await new Promise(resolve=>{release=resolve;});
+    return Response.json({phase:'lobby',host:true,remote:true,canInvite:true,names:['Alice','Joueur '+n]});
+  });
+  await p.ready();
+  const slow=p.poll();
+  await new Promise(resolve=>setImmediate(resolve));
+  p.events.pagehide({persisted:true});
+  assert.doesNotMatch(p.text(),/123456|Alice/);
+  p.events.pageshow({persisted:true});
+  release();
+  await slow;
+  await p.ready();
+  assert.match(p.text(),/Joueur 3/);
+  assert.deepEqual(calls,['liveState','liveState','liveState']);
+  assert.ok(p.polling());
+  p.events.pagehide({persisted:true});
+  p.events.pageshow({persisted:true});
+  await p.ready();
+  assert.match(p.text(),/Joueur 4/);
 });
