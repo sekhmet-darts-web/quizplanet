@@ -2,6 +2,13 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+974:{"status":"verified","source":"https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/descriptions-and-essays/","explanation":"Parmi les six personnages des Village People, on trouve notamment un cow-boy, un policier et un motard.","checkedAt":"2026-12-18"},
+975:{"status":"verified","source":"https://www.whitneyhouston.com/track/i-will-always-love-you/","explanation":"La version de Whitney Houston figure sur la bande originale du film. Le single sort aux États-Unis en novembre 1992.","checkedAt":"2026-12-18"},
+976:{"status":"verified","source":"https://axiell.rockhall.com/rrhof-ais/Details/fullCatalogue/200032232","explanation":"Madonna interprète le morceau qui donne son nom à l’album. Billy Steinberg et Tom Kelly en sont les auteurs.","checkedAt":"2026-12-18"},
+977:{"status":"verified","source":"https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200014993","explanation":"Sur cet album de 1987, on retrouve Axl Rose au chant et Slash à la guitare.","checkedAt":"2026-12-18"},
+978:{"status":"verified","source":"https://backstage.bonjovi.com/artifact/slippery-when-wet-roughs","explanation":"Les archives de Bon Jovi conservent même une cassette de travail du morceau datant des environs de 1986.","checkedAt":"2026-12-18"},
+979:{"status":"verified","source":"https://catalog.rockhall.com/rrhof-ais/Details/fullCatalogue/200010942","explanation":"Pour cet album, The Police a enregistré à Montserrat, dans les Caraïbes, et au Québec.","checkedAt":"2026-12-18"},
+980:{"status":"verified","source":"https://rockhall.com/inductees/run-dmc/","explanation":"Cette rencontre entre rap et rock figure sur Raising Hell, l’album de Run-DMC sorti en 1986.","checkedAt":"2026-12-18"},
 966:{"status":"verified","source":"https://d23.com/a-to-z/cool-runnings-film/cool-runnings/","explanation":"Trois sprinteurs et un pilote de caisse à savon forment une équipe de bobsleigh. Pour la neige, il faudra quitter la Jamaïque !","checkedAt":"2026-12-18"},
 967:{"status":"verified","source":"https://family.20thcenturystudios.com/movies/mrs-doubtfire","explanation":"Daniel se fait passer pour une nounou britannique. Le déguisement lui permet de passer du temps avec ses trois enfants.","checkedAt":"2026-12-18"},
 968:{"status":"verified","source":"https://d23.com/a-to-z/honey-i-shrunk-the-kids-film/","explanation":"Le père les jette avec les ordures par mégarde. À leur nouvelle taille, traverser le jardin devient une expédition.","checkedAt":"2026-12-18"},
