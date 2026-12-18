@@ -101,7 +101,13 @@ export const inspirations=Object.freeze([
   'Le soir où ton téléphone à clapet a sauvé le concert.',
   'Le souvenir que tu as rapporté de ta première boum dans une boîte à chaussures.',
   'La fois où le chien du voisin de terrasse est reparti avec ta tong.',
-  'Pourquoi il y a une règle à ton nom sur le flipper du café.'
+  'Pourquoi il y a une règle à ton nom sur le flipper du café.',
+
+  'Le soir où toute la terrasse a suivi ton match sur le reflet de la vitrine.',
+  'La raison pour laquelle tu as réservé une table pour toi et six nains de jardin.',
+  'Comment tu as démasqué le tricheur de la belote grâce à une olive.',
+  'Ce que tu as répondu quand ta mère a appelé sur le téléphone fixe du bar.',
+  'La première fois que tu as dû goûter un cocktail les yeux bandés et le nez pincé.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
