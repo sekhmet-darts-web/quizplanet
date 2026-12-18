@@ -80,7 +80,13 @@ export const situations = Object.freeze([
   'Au loto du village, on a frôlé l’émeute quand deux tables ont réclamé ___.',
   'Pour faire taire le voisin qui perce le dimanche, le syndic recommande ___.',
   'J’ai demandé une chanson pour ma mère. Le DJ a dédié le morceau à toute la famille, y compris ___.',
-  'La sortie de secours est juste derrière ___. Bonne chance.'
+  'La sortie de secours est juste derrière ___. Bonne chance.',
+
+  'Le barman a secoué le shaker. Depuis, on cherche ___ dans le faux plafond.',
+  'Sur le livre d’or du bar, quelqu’un a écrit « Merci pour ___, on en rit encore à la gendarmerie ».',
+  'Au billard, mon père annonce toujours le coup. Cette fois, il a annoncé ___ dans la poche du fond.',
+  'Le jukebox a avalé ma pièce. En appuyant sur « Remboursement », j’ai reçu ___.',
+  'Depuis que la terrasse est chauffée, on voit ___ migrer vers Rochefort en novembre.'
 ]);
 
 export const repliques = Object.freeze([
@@ -279,5 +285,16 @@ export const repliques = Object.freeze([
   'le seul pêcheur qui remet les photos à l’eau',
   'un mouton de poussière adopté sous le canapé',
   'une crêpe pliée en quatre pour rentrer dans le portefeuille',
-  'le potager virtuel que ma tante arrose en cachette au bureau'
+  'le potager virtuel que ma tante arrose en cachette au bureau',
+
+  'un glaçon taillé dans le pare-brise de la Clio',
+  'la doublure cascade du serveur pour les soirs de finale',
+  'un vide-grenier organisé dans le fond de mon sac',
+  'un mime qui fait les chœurs au karaoké',
+  'la trace de rouge à lèvres qui a survécu à six lavages',
+  'un routier qui connaît toutes les sorties sauf celle du bar',
+  'un client qui a réussi à plier un transat du premier coup',
+  'une pyramide de verres montée sans lire la notice',
+  'une discomobile tractée par un Solex',
+  'le gars qui souffle sur les dés avant de jouer au Scrabble'
 ]);
