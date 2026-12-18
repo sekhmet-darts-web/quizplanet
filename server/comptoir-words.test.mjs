@@ -6,8 +6,8 @@ import {RoomStore} from './room-store.mjs';
 import {comptoirRooms} from './comptoir-rooms.mjs';
 
 const players=['a','b','c','d'].map(uid=>({uid,name:uid}));
-const cycleSize=100;
-test('100 paires jouables et 200 mots distincts par cycle, sans répétition à la frontière',()=>{
+const cycleSize=110;
+test('110 paires jouables et 220 mots distincts par cycle, sans répétition à la frontière',()=>{
   const deck=wordDeck();
   let last,reference;
   for(let cycle=0;cycle<3;cycle++){
@@ -45,7 +45,7 @@ test('la copie obtenue avant validation ne permet pas de modifier le paquet',()=
   assert.throws(()=>deck.consume());
 });
 
-test('100 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
+test('110 tables sans fournisseur externe, démarrages refusés et cartes privées',()=>{
   const store=new RoomStore();
   const api=comptoirRooms({store,access:{ownerUid:'owner',venueId:'alpha'}});
   const seen=new Set();
