@@ -423,3 +423,20 @@ test('Aperçu dépliant des cinq jeux sans ouvrir de table ni dévoiler de conte
   assert.ok(guest.button('Rejoindre'));
   assert.deepEqual(guest.calls,[]);
 });
+
+test('Coller un code ou une invitation locale sans rejoindre automatiquement',()=>{
+  const client=phone(null,'a');
+  const pin=client.inputs()[1];
+  function paste(value){
+    let intercepted=false;
+    pin.onpaste({preventDefault(){intercepted=true;},clipboardData:{getData:()=>value}});
+    assert.ok(intercepted);
+    return pin.value;
+  }
+  for(const raw of ['001234','001 234','001-234',' 001 234 ','https://bar.example/ambiance.html#001234'])
+    assert.equal(paste(raw),'001234');
+  for(const raw of ['0012345','00123','001abc234','https://autre.example/ambiance.html#001234',
+    'https://bar.example/autre.html#001234','https://bar.example/ambiance.html#001234?x=1'])
+    assert.equal(paste(raw),'');
+  assert.deepEqual(client.calls,[]);
+});
