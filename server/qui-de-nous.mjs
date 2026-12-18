@@ -85,7 +85,17 @@ export const questions=Object.freeze([
   'Qui de nous mettrait son blouson sur un tabouret pour réserver une place à son sac ?',
   'Qui de nous finirait la grille de mots croisés oubliée par le client précédent ?',
   'Qui de nous reconnaîtrait son cartable de primaire à la seule odeur de la colle aux amandes ?',
-  'Qui de nous inventerait une météo de terrasse avec un risque de cacahuètes sous les rafales ?'
+  'Qui de nous inventerait une météo de terrasse avec un risque de cacahuètes sous les rafales ?',
+  'Qui de nous demanderait un joker pour se souvenir de son propre pseudo ?',
+  'Qui de nous saurait encore taper le rythme du générique de son dessin animé avec deux cuillères ?',
+  'Qui de nous planterait le noyau de son olive en espérant ne plus jamais payer l’apéro ?',
+  'Qui de nous tenterait de payer la tournée avec les billets du jeu de société ?',
+  'Qui de nous aurait gravé un CD « Tubes de l’été » avec douze fois la même chanson ?',
+  'Qui de nous dirait « laisse, je gère » juste avant de rentrer la boule blanche au billard ?',
+  'Qui de nous réclamerait un mot des parents pour autoriser un pote à partir avant minuit ?',
+  'Qui de nous aurait encore son adresse de blog du collège brodée sur une trousse ?',
+  'Qui de nous ferait tourner le plateau de fromages pour avoir le dernier morceau de son côté ?',
+  'Qui de nous rentrerait avec le numéro du bar enregistré sous « Maman » ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
