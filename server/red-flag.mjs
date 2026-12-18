@@ -76,7 +76,17 @@ export const talents = Object.freeze([
   'réussit à décoller une vignette de foot sans arracher la page de ton album',
   'fait sonner tout un orchestre avec huit bouteilles et une petite cuillère',
   'rembobine une cassette au crayon jusqu’au début exact de ton slow préféré',
-  'te dessine un lion dans la mousse du café avec un cure-dent'
+  'te dessine un lion dans la mousse du café avec un cure-dent',
+  'te récupère la bague tombée dans la grille de la terrasse avec un lacet',
+  'reproduit le bruit du sabre laser avec une simple paille',
+  'sait mettre une housse de couette sans disparaître à l’intérieur',
+  'te trouve une rime avec ton prénom pour le refrain du groupe',
+  'réussit à sortir un cornichon du fond du bocal sans se mouiller les doigts',
+  'répare la sangle de ta guitare avec une ceinture avant le premier morceau',
+  'gagne au jeu des sept erreurs avant même que le café arrive',
+  'fait rentrer le parasol dans sa housse du premier coup',
+  'sait écrire ton prénom à l’envers sur la vitre embuée du café',
+  'te retrouve le code du dernier niveau de ton jeu vidéo de 1994'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -153,7 +163,17 @@ export const quirks = Object.freeze([
   'imite le bruit du modem des années 90 quand tu demandes le code du Wi-Fi',
   'insiste pour compter les points du billard en francs puis en euros',
   'fait circuler un livre d’or à la fin de chaque tournée',
-  'te laisse un message sur le répondeur pour te dire de ne pas écouter le précédent'
+  'te laisse un message sur le répondeur pour te dire de ne pas écouter le précédent',
+  'veut faire un tour de table des prénoms à chaque changement de serveur',
+  'met une cravate pour passer une commande au drive',
+  'exige de tirer au sort qui aura le droit de sentir le bouchon',
+  'vient au concert avec une pancarte réclamant le générique de la météo',
+  'passe le sèche-cheveux sur sa salade pour économiser l’essoreuse',
+  'refuse de trinquer tant que les verres ne sont pas classés par hauteur',
+  'garde la dernière part de quiche sous clé dans le coffre de l’hôtel',
+  'te fait écouter toutes les sonneries de son premier portable à chaque réveillon',
+  'demande au DJ de dédicacer la prochaine chanson à son contrôle technique',
+  'note les heures supplémentaires de son poisson rouge quand il nage après minuit'
 ]);
 
 function sample(items){
