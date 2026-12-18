@@ -95,7 +95,12 @@ export const questions=Object.freeze([
   'Qui de nous réclamerait un mot des parents pour autoriser un pote à partir avant minuit ?',
   'Qui de nous aurait encore son adresse de blog du collège brodée sur une trousse ?',
   'Qui de nous ferait tourner le plateau de fromages pour avoir le dernier morceau de son côté ?',
-  'Qui de nous rentrerait avec le numéro du bar enregistré sous « Maman » ?'
+  'Qui de nous rentrerait avec le numéro du bar enregistré sous « Maman » ?',
+  'Qui de nous donnerait un coup de hanche au flipper avant même de lancer la bille ?',
+  'Qui de nous reconnaîtrait sa classe sur une vieille photo rien qu’aux coupes de cheveux ?',
+  'Qui de nous dessinerait le trajet du retour sur la vitre embuée juste avant que le serveur ne l’essuie ?',
+  'Qui de nous sortirait son album de foot de 1998 pour prouver qu’il lui manque toujours un gardien ?',
+  'Qui de nous jouerait les espions au bar avec deux trous pour les yeux dans le journal du jour ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
