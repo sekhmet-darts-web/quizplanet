@@ -90,7 +90,18 @@ export const inspirations=Object.freeze([
   'La consigne que tu as mal comprise pendant une séance de yoga sur la plage.',
   'Ce que ton équipe a fabriqué avec les pailles en attendant les résultats du quiz.',
   'Le soir où tu as dû départager deux sosies de ton oncle.',
-  'Pourquoi tu as fini le réveillon avec un numéro de vestiaire tatoué au feutre.'
+  'Pourquoi tu as fini le réveillon avec un numéro de vestiaire tatoué au feutre.',
+
+  'La photo de classe qui a servi de pièce à conviction pendant un apéro.',
+  'Ce que tu as dû offrir pour que le DJ coupe ta chanson au bout de dix secondes.',
+  'Le jour où ton vieux pseudo MSN est apparu sur un badge professionnel.',
+  'Pourquoi le patron a encadré ton premier chèque au lieu de l’encaisser.',
+  'La dédicace du speaker quand tu as fini bon dernier du tournoi de pétanque.',
+  'Comment tu as fini par faire la vaisselle à une soirée où tu ne connaissais personne.',
+  'Le soir où ton téléphone à clapet a sauvé le concert.',
+  'Le souvenir que tu as rapporté de ta première boum dans une boîte à chaussures.',
+  'La fois où le chien du voisin de terrasse est reparti avec ta tong.',
+  'Pourquoi il y a une règle à ton nom sur le flipper du café.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
