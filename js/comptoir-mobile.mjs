@@ -187,6 +187,10 @@ export function mount(getToken,copyControl){
       add('p','Fin de partie · Manche '+v.roundNumber).className='step';
       add('h3','Les cartes de la table');
       for(const p of v.result.reveal)add('p',p.name+' · '+p.role+' · '+(p.word??'Sans mot'));
+      if(v.canRematch){
+        add('p','Partage le nouveau code avec tes invités. Les résultats restent accessibles avec l’ancien code pendant 24 h.');
+        button('Nouvelle table pour la revanche',()=>send({type:'rematch'}));
+      }
       button('Retour à l’accueil',home);
     }else{
       const roundNumber=v.roundNumber;
@@ -259,6 +263,11 @@ export function mount(getToken,copyControl){
         headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         body:JSON.stringify({code,...command}),signal:AbortSignal.timeout(9000)});
       if(!response.ok){
+        if(command.type==='rematch'&&view?.phase==='finished'){
+          notice.textContent=response.status===429?'Patiente une minute avant de réessayer.':
+            'Revanche indisponible. Vérifie ton accès ou attends 30 secondes entre deux créations de table.';
+          return;
+        }
         const denied=poll&&[401,403].includes(response.status);
         if(code)lock(denied);
         if(response.status===429)delay=60000;
@@ -310,6 +319,10 @@ export function mount(getToken,copyControl){
         view=next;
       }
     }catch{
+      if(command.type==='rematch'&&view?.phase==='finished'){
+        notice.textContent='Connexion interrompue. Réessaie pour retrouver la même revanche.';
+        return;
+      }
       if(code)lock();
       delay=4000;
       notice.textContent='Connexion interrompue. '+(code?'Nouvel essai automatique.':'Vérifie ta connexion.');
