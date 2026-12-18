@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+525:{"status":"verified","source":"https://www.acdc.com/music/highway-to-hell/","explanation":"AC/DC a confié la production de cet album à Robert « Mutt » Lange. Après Highway to Hell, le disque enchaîne avec Girls Got Rhythm.","checkedAt":"2026-12-18"},
+361:{"status":"verified","source":"https://www.u2.com/products/war","explanation":"U2 a enregistré War aux studios Windmill Lane à Dublin. Sunday Bloody Sunday précède Seconds sur le disque.","checkedAt":"2026-12-18"},
+117:{"status":"verified","source":"https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/","explanation":"Sur le vinyle de Pink Floyd sorti en mars 1973, Money lance la face B, juste avant Us and Them.","checkedAt":"2026-12-18"},
 900:{"status":"verified","source":"https://www.rochefort-ocean.com/decouvrir/l-arsenal-de-rochefort-et-la-corderie-royale/les-sentiers-de-l-arsenal-de-rochefort","explanation":"En 1666, Louis XIV choisit Rochefort, au bord de la Charente, pour y installer un grand arsenal de construction navale.","checkedAt":"2026-12-18"},
 901:{"status":"verified","source":"https://www.rochefort-ocean.com/horaires-ile-madame","explanation":"La passe aux Bœufs relie le continent à l’île Madame. Ce chemin submersible mesure environ 800 mètres.","checkedAt":"2026-12-18"},
 902:{"status":"verified","source":"https://www.rochefort-ocean.com/organiser/activites/visiter-les-sites-de-rochefort-ocean/fort-boyard-539000","explanation":"Conçu pour défendre notamment l’arsenal de Rochefort contre la marine anglaise, Fort Boyard a ensuite servi de prison.","checkedAt":"2026-12-18"},
