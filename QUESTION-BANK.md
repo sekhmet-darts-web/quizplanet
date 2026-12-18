@@ -252,3 +252,9 @@ Le plan avant ajout laissait 194 places. Cinq questions originales vérifiées, 
 Trois questions actives ont été précisées à partir des extraits indexés consultés sur les sites officiels de Roland-Garros (216), de la Ryder Cup (217) et de la FIFA (218). Les explications donnent un détail sur la couleur des courts, les équipes de 1927 et le match décisif de 1950. Les choix, corrigés, niveaux et identifiants sont conservés.
 
 811 actives, dont 440 vérifiées et 371 en attente. Les 89 archives restent inchangées.
+
+## 18 décembre 2026 — Rochefort et son estuaire
+
+Cinq questions originales (900 à 904) documentées sur les pages consultées de l’office de tourisme Rochefort Océan. Elles portent sur la Charente, la passe aux Bœufs, une ancienne fonction de Fort Boyard, les plans du fort Lupin et la collection du musée Africain de l’île d’Aix. La question 651 concernait déjà Fort Boyard, mais demandait de situer le fort.
+
+Le plan avant ajout laissait 189 places. Le catalogue compte maintenant 816 actives (407 faciles, 246 intermédiaires et 163 difficiles), dont 445 vérifiées et 371 en attente. Les 89 archives restent inchangées. Il reste 184 places.
