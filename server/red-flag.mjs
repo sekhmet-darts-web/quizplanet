@@ -113,7 +113,20 @@ export const talents = Object.freeze([
   'fait tenir un château de cartes sur la table juste à côté des enceintes',
   'découpe une rondelle de citron si fine que tu peux lire le menu à travers',
   'te gagne la peluche géante de la tombola avec le ticket que tu allais jeter',
-  'connaît le seul coin du bar où tu entends tes potes et le solo de guitare'
+  'connaît le seul coin du bar où tu entends tes potes et le solo de guitare',
+  'te fabrique une sourdine pour les maracas du petit dernier avec deux moufles',
+  'fait tenir un concours de limbo dans le couloir du bar sans bloquer les toilettes',
+  'peut nommer les sept nains même sous la pression du dernier point du quiz',
+  'te retrouve la chanson de ta première boum sur un vieux 45 tours',
+  'sait convaincre le DJ de passer un slow juste quand tu as le courage de te lancer',
+  'a toujours une paire de baskets de secours à ta taille après trois heures de danse',
+  'rattrape ton téléphone avant qu’il ne plonge dans la sauce au poivre',
+  'transforme le tableau des scores en caricature de toute l’équipe à la mi-temps',
+  'sait faire rebondir un bouchon de liège jusque dans la poche de sa veste',
+  'te déniche le seul banc sec du port après une journée de pluie',
+  'peut enlever le bracelet du festival sans couper le tissu ni te déboîter le pouce',
+  'connaît une recette de cocktail sans alcool qui fait applaudir les citrons',
+  'te fait gagner au concours de grimaces en restant derrière le jury'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -227,7 +240,20 @@ export const quirks = Object.freeze([
   'passe le bol de chips en annonçant la station suivante comme dans le métro',
   'demande une table pour deux et précise que la deuxième personne reste à trouver',
   'rentre le ventre devant le miroir derrière les bouteilles à chaque commande',
-  'te demande de filmer son lancer de fléchettes jusqu’à ce que ça fasse un triple'
+  'te demande de filmer son lancer de fléchettes jusqu’à ce que ça fasse un triple',
+  'dit « bonne route » à chaque fléchette avant de la lancer',
+  'demande à être payé en points de fidélité pour faire la chenille',
+  'fait tourner la boule de billard sous son nez pour choisir son parfum',
+  'te présente comme son contact d’urgence au premier rendez-vous',
+  'apporte une râpe à fromage au bar pour personnaliser ses chips',
+  'impose une photo de classe aux gens qui attendent devant les toilettes',
+  'crie « changement de côté » au milieu de chaque slow',
+  'sort un carton rouge quand tu trempes ta frite deux fois dans la sauce',
+  'demande au groupe de rock de jouer moins fort pour enregistrer son vocal',
+  'te fait lever la main pour avoir la parole même quand vous êtes deux',
+  'salue les gens de la terrasse depuis la fenêtre du bus en simulant un couronnement',
+  'réclame une paille de secours pour le jour où la première partira à la retraite',
+  'se fait livrer des fleurs au comptoir et feint la surprise tous les vendredis'
 ]);
 
 function sample(items){
