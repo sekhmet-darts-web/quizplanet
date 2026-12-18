@@ -128,7 +128,20 @@ export const dilemmes=Object.freeze([
   ['Taper dans la main de quelqu’un qui appelait le serveur','Lever ton verre à un inconnu qui nettoyait ses lunettes'],
   ['Faire un brin de causette avec chaque portrait du bar','Écouter le récit de carrière d’une vieille cible de fléchettes'],
   ['Faire la fermeture avec les copains de ton premier boulot','Faire l’ouverture avec les copains de ta dernière soirée'],
-  ['Récupérer ta pièce coincée dans le baby-foot en 1997','Récupérer le point que ton grand frère refuse de compter depuis 1997']
+  ['Récupérer ta pièce coincée dans le baby-foot en 1997','Récupérer le point que ton grand frère refuse de compter depuis 1997'],
+  ['Ouvrir une bouteille de champagne avec un public de démineurs','Découper le gâteau devant douze pâtissiers'],
+  ['Devoir porter le costume de la mascotte pendant la finale','Devoir consoler la mascotte adverse après le match'],
+  ['Avoir ton poids en jetons de caddie','Trouver toujours deux euros dans la doublure de ta veste'],
+  ['Mettre une pièce dans la tirelire à chaque « du coup »','Faire une pompe à chaque « en vrai »'],
+  ['Revivre un mercredi au vidéoclub avec dix francs','Revivre un samedi chez le disquaire avec un bon cadeau'],
+  ['Faire deviner une chanson en tapant sur tes joues','Faire deviner un film avec les objets de la table'],
+  ['Avoir un voisin de table qui finit tes phrases','Avoir un voisin qui les répète au passé simple'],
+  ['Porter les alliances au mariage de tes ex','Tenir le livre d’or à la retraite de ton pire patron'],
+  ['Avoir le droit de piquer une frite dans chaque assiette','Recevoir toutes les cerises des cocktails de la soirée'],
+  ['Accueillir tes beaux-parents avec un tatouage temporaire raté','Accueillir ton patron avec un masque au concombre'],
+  ['Te faire livrer une pizza au milieu d’un cours de sport','Te faire livrer un tapis de course au milieu d’une soirée pizza'],
+  ['Avoir une télé qui coupe le son dès que tu parles','Avoir un canapé qui te déplie un lit dès que tu bâilles'],
+  ['Retourner au camping avec la tente de tes quinze ans','Retourner en colo avec tes collègues de bureau']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
