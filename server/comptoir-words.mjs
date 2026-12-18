@@ -69,7 +69,15 @@ const pairs=[
 
   ['Pain de mie','Brioche'], ['Macaron','Meringue'],
   ['Chausson aux pommes','Pain aux raisins'], ['Sorbet','Granité'],
-  ['Pomme d’amour','Banane flambée']
+  ['Pomme d’amour','Banane flambée'],
+
+  ['Piano','Synthétiseur'], ['Trompette','Trombone'],
+  ['Violon','Violoncelle'], ['Casque audio','Écouteurs'],
+  ['Chorale','Fanfare'],
+
+  ['Toupie','Yo-yo'], ['Pâte à modeler','Pâte à sel'],
+  ['Stylo plume','Stylo à bille'], ['Diapositive','Négatif photo'],
+  ['Carnet de correspondance','Cahier de textes']
 ];
 
 // One cycle per service instance, shared across tables. Commit only after
