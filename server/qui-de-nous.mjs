@@ -100,7 +100,19 @@ export const questions=Object.freeze([
   'Qui de nous reconnaîtrait sa classe sur une vieille photo rien qu’aux coupes de cheveux ?',
   'Qui de nous dessinerait le trajet du retour sur la vitre embuée juste avant que le serveur ne l’essuie ?',
   'Qui de nous sortirait son album de foot de 1998 pour prouver qu’il lui manque toujours un gardien ?',
-  'Qui de nous jouerait les espions au bar avec deux trous pour les yeux dans le journal du jour ?'
+  'Qui de nous jouerait les espions au bar avec deux trous pour les yeux dans le journal du jour ?',
+  'Qui de nous ferait les chœurs au karaoké depuis la file des toilettes ?',
+  'Qui de nous garderait un écouteur libre pour partager la musique de son baladeur ?',
+  'Qui de nous attendrait le bip du répondeur pour chanter la fin du refrain ?',
+  'Qui de nous ferait une demande de slow par fax au DJ de la soirée ?',
+  'Qui de nous saurait encore faire passer un ressort en plastique de marche en marche ?',
+  'Qui de nous sortirait une flûte à bec du collège pour rejoindre le bœuf de fin de soirée ?',
+  'Qui de nous organiserait un covoiturage pour les trois personnes qui habitent au-dessus du bar ?',
+  'Qui de nous cacherait une dédicace dans la liste des chansons du juke-box ?',
+  'Qui de nous finirait par tricoter une écharpe aux couleurs de son équipe de fléchettes ?',
+  'Qui de nous se lèverait pour retourner le disque alors que la musique vient du téléphone ?',
+  'Qui de nous ferait goûter sa limonade à la table comme un grand cru ?',
+  'Qui de nous garderait un rond de serviette à son nom au comptoir ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
