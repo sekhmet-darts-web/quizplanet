@@ -33,6 +33,12 @@ export function renderGame(v,add,button,send,renderNew,draft={}){
     if(v.host)button('Lancer la partie',()=>send({type:'start'})).disabled=v.names.length<3;
     else add('p','L’hôte lance la partie dès que tout le monde est là.');
     if(v.host){
+      const chooser=add('details','');
+      add('summary','Changer de jeu',chooser);
+      add('p','Même code, mêmes joueurs. La partie démarre quand tu la lances.',chooser);
+      for(const [kind,label] of Object.entries(games)){
+        if(kind!==v.kind)button(label,()=>send({type:'changeGame',kind}),true,chooser);
+      }
       button(v.locked?'Rouvrir les inscriptions':'Verrouiller les inscriptions',
         ()=>send({type:v.locked?'unlock':'lock'}),true);
       button('Annuler la table',()=>{
@@ -207,8 +213,8 @@ export function mount(getToken,renderNew,copyControl){
     parent.append(el);
     return el;
   }
-  function button(label,action,alt=false){
-    const b=add('button',label);
+  function button(label,action,alt=false,parent=area){
+    const b=add('button',label,parent);
     if(alt)b.className='alt';
     b.onclick=action;
     return b;
@@ -352,7 +358,9 @@ export function mount(getToken,renderNew,copyControl){
       }
       if(Object.hasOwn(games,state.kind)){
         requested=state.kind;
-        key=roomKey(state.kind);
+        const nextKey=roomKey(state.kind);
+        if(nextKey!==key&&sessionStorage.getItem(key)===code)sessionStorage.removeItem(key);
+        key=nextKey;
         if(new URLSearchParams(location.search).get('game')!==state.kind)
           history.replaceState(null,'','?game='+state.kind);
       }

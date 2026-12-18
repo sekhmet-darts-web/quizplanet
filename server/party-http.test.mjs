@@ -340,3 +340,59 @@ for(const kind of ['a-cote','grand-bluff','qui-de-nous','dilemme','red-flag']){
     assert.ok(host.image());
   });
 }
+
+test('Le changement de jeu garde le groupe, le verrou, la durée et les droits du salon',async t=>{
+  let now=1000;
+  const post=await fixture(t,[],origin,()=>now);
+  const {code,state}=await post('a',{type:'create',kind:'a-cote',name:'A'},201);
+  for(const name of ['B','C'])await post(name,{type:'join',code,name});
+  await post('a',{type:'lock',code});
+  const change={type:'changeGame',code,kind:'grand-bluff'};
+  await post('B',{...change,host:true},403);
+  await post('x',change,403);
+  await post('a',{...change,kind:'comptoir'},403);
+  now+=20000;
+  for(const kind of ['grand-bluff','qui-de-nous','dilemme','red-flag','a-cote']){
+    const v=await post('a',{...change,kind});
+    assert.equal(v.kind,kind);
+    assert.deepEqual(v.names,['A','B','C']);
+    assert.equal(v.expiresAt,state.expiresAt);
+    assert.equal(v.locked,true);
+    assert.equal(v.remote,true);
+    assert.equal((await post('C',{type:'liveState',code})).kind,kind);
+  }
+  await post('x',{type:'join',code,name:'X'},403);
+  await post('a',{type:'invite',code},403);
+  assert.equal((await post('a',{type:'start',code})).phase,'choix');
+  await post('a',change,403);
+  assert.equal((await post('B',{type:'liveState',code})).phase,'choix');
+});
+
+test('Téléphones · l’hôte change de jeu et les invités retrouvent la table sous le bon titre',async t=>{
+  const post=await fixture(t,[],origin);
+  const host=phone(post,'a');
+  host.inputs()[0].value='Alice';
+  host.button('Créer une table').onclick();
+  async function ready(predicate){
+    for(let n=0;n<100;n++){
+      if(predicate())return;
+      await new Promise(resolve=>setTimeout(resolve,10));
+    }
+    assert.fail('Salon indisponible');
+  }
+  await ready(()=>host.storage.size);
+  const code=host.storage.get('qp-ambiance-a-cote');
+  const guest=phone(post,'B','#'+code);
+  guest.inputs()[0].value='Bob';
+  guest.button('Rejoindre').onclick();
+  await ready(()=>guest.storage.size);
+  await host.poll();
+  assert.equal(guest.button('Le Grand Bluff'),undefined);
+  await host.button('Le Grand Bluff').onclick();
+  await guest.poll();
+  for(const p of [host,guest]){
+    assert.equal(p.storage.get('qp-ambiance-grand-bluff'),code);
+    assert.ok(!p.storage.has('qp-ambiance-a-cote'));
+    assert.ok(p.button('Alice · Bob'));
+  }
+});

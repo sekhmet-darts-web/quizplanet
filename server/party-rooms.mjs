@@ -80,6 +80,12 @@ export function partyRooms({access,clock=Date.now}){
       if(type!=='liveState')deny();
       return {phase:'closed',kind:room.kind};
     }
+    if(type==='changeGame'){
+      check(uid,'start',room,onsite);
+      if(!games.has(request.kind))deny();
+      room.kind=request.kind;
+      return view(room,uid);
+    }
     if(type==='lock'||type==='unlock'){
       check(uid,'liveState',room,onsite);
       if(room.phase!=='lobby'||room.owner!==uid)deny();
