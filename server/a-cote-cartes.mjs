@@ -340,5 +340,27 @@ export const repliques = Object.freeze([
   'une épuisette pour les lunettes tombées dans la sangria',
   'un banc de sardines qui chante faux mais fort',
   'la petite cuillère qui a creusé un tunnel sous la mousse au chocolat',
-  'un taxi qui attend depuis le premier « on y va »'
+  'un taxi qui attend depuis le premier « on y va »',
+
+  'un jukebox qui réclame deux euros pour se taire',
+  'la craie de billard que mon oncle a prise pour un sucre',
+  'un concours de grimaces dans le dos du miroir du bar',
+  'le barman qui reconnaît les habitués au bruit de leur béquille de moto',
+  'un plateau de verres en équilibre sur la tête du perdant',
+  'la dernière brochette de bonbons du bal des pompiers',
+  'un pilier de bar inscrit au cadastre',
+  'le petit parasol du cocktail emporté par un éternuement',
+  'une carte des vins avec une rubrique coloriage',
+  'un client qui commande à voix basse pour ne pas réveiller la levure',
+
+  'un sac banane rempli de jetons de salle d’arcade',
+  'le ressort multicolore qui a passé mon enfance emmêlé',
+  'un vieux réveil qui sonne encore pour les dessins animés du mercredi',
+  'la gomme parfumée à la fraise avec une seule trace de dents',
+  'un album de foot complet sauf le gardien de la Bulgarie',
+  'la télé à roulettes qui annonçait un bon cours de géographie',
+  'un texto de 161 caractères qui a coûté deux fois trop cher',
+  'le premier slow de ma vie chronométré par ma sœur',
+  'une paire de rollers qui ne sait freiner que dans les haies',
+  'la tirelire en cochon qui fait encore la conversion en francs'
 ]);
