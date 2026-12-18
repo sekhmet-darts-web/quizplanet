@@ -348,3 +348,31 @@ test('Retour du cache sans visibilitychange · masquer le code et rafraîchir sa
   await p.ready();
   assert.match(p.text(),/Joueur 4/);
 });
+
+test('Invitation · prioriser la table reçue et pouvoir décliner sans requête',async()=>{
+  const p=phone('a','https://quiz.example',new Map(),'#001234');
+  assert.equal(p.button('Créer une table'),undefined);
+  assert.equal(p.button('Reprendre ma table précédente'),undefined);
+  assert.ok(p.button('Rejoindre'));
+  assert.equal(p.pin(),'001234');
+  await p.click('Ignorer cette invitation');
+  assert.ok(p.button('Créer une table'));
+  assert.ok(!p.pin());
+  assert.equal(p.ready(),undefined);
+  assert.equal(p.storage.size,0);
+  assert.ok(phone('a','https://quiz.example',new Map(),'#1234567').button('Créer une table'));
+});
+
+test('Autre invitation · retrouver la table précédente en lecture seule',async()=>{
+  const calls=[];
+  const storage=new Map([['qp-comptoir','004321']]);
+  const p=phone('a','https://quiz.example',storage,'#123456',async(_,opts)=>{
+    calls.push(JSON.parse(opts.body));
+    return Response.json({phase:'lobby',names:['Alice'],host:false});
+  });
+  assert.equal(calls.length,0);
+  await p.click('Reprendre ma table précédente');
+  assert.deepEqual(calls,[{type:'liveState',code:'004321'}]);
+  assert.equal(storage.get('qp-comptoir'),'004321');
+  assert.doesNotMatch(p.text(),/123456/);
+});
