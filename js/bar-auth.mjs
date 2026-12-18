@@ -106,7 +106,57 @@ export function suggestGame(root,random=Math.random){
   panel.hidden=false;
 }
 
+// Invitations use two independent code spaces. Never probe both services.
+export function joinTable(panel,origin,navigate){
+  if(!panel)return ()=>{};
+  const field=panel.querySelector('input'),game=panel.querySelector('select');
+  const status=panel.querySelector('[role=status]');
+  const numeric=()=>/^\d{3}[\s-]*\d{3}$/.test(field.value.trim());
+  field.oninput=()=>{
+    game.parentElement.hidden=!numeric();
+    if(game.parentElement.hidden)game.value='';
+    status.textContent='';
+  };
+  function reset(){
+    field.value='';
+    field.oninput();
+    panel.open=false;
+  }
+  function open(){
+    const raw=field.value.trim();
+    let target;
+    if(numeric()){
+      if(!['ambiance','comptoir'].includes(game.value)){
+        game.parentElement.hidden=false;
+        status.textContent='Choisis le jeu indiqué par ton groupe.';
+        return;
+      }
+      target='/'+game.value+'.html#'+raw.replace(/[\s-]/g,'');
+    }else{
+      for(const path of ['/ambiance.html#','/comptoir.html#']){
+        const prefix=origin+path;
+        if(raw.startsWith(prefix)&&/^\d{6}$/.test(raw.slice(prefix.length)))
+          target=path+raw.slice(prefix.length);
+      }
+    }
+    if(!target){
+      status.textContent='Vérifie les six chiffres ou colle le lien complet de ce site.';
+      return;
+    }
+    reset();
+    navigate(target);
+  }
+  panel.querySelector('button').onclick=open;
+  field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();open();}};
+  panel.ontoggle=()=>{if(!panel.open)reset();};
+  reset();
+  panel.hidden=false;
+  return reset;
+}
+
 export async function menu(){
+  const resetInvite=joinTable(document.querySelector('#join-table'),location.origin,path=>location.assign(path));
+  window.addEventListener('pagehide',resetInvite);
   suggestGame(document);
   const status=document.querySelector('#status'),form=document.querySelector('form');
   const exit=document.querySelector('#exit');
@@ -124,7 +174,7 @@ export async function menu(){
     window.addEventListener('pagehide',()=>recentTables(document,null));
     window.addEventListener('pageshow',event=>{if(event.persisted)update();});
     exit.onclick=async()=>{
-      try{await sdk.signOut(auth);resetRooms();update();}
+      try{await sdk.signOut(auth);resetInvite();resetRooms();update();}
       catch{status.textContent='Déconnexion impossible. Réessaie.';}
     };
     form.onsubmit=async e=>{
