@@ -603,4 +603,21 @@ for (const [category, question, choices, correct, level] of expansion39) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion40=[
+  ["Histoire","Le 31 janvier 2020, quel pays a quitté l’Union européenne ?",["L’Irlande","La Suède","Le Royaume-Uni","Le Danemark"],2,1],
+  ["Histoire","En France, en quelle année les premières pièces et les premiers billets en euros ont-ils circulé ?",["2002","1999","2005","1995"],0,2],
+  ["Histoire","Quel programme lancé en 1987 a permis à des étudiants de partir étudier dans un autre pays européen ?",["Galileo","Copernicus","Interrail","Erasmus"],3,1],
+  ["Histoire","Le 6 mai 1994, qu’inaugurent Élisabeth II et François Mitterrand en coupant un ruban à Coquelles ?",["Le pont de Normandie","Le tunnel sous la Manche","Le viaduc de Millau","Le tunnel du Mont-Blanc"],1,1],
+  ["Histoire","Quel village a donné son nom à l’accord européen qui a facilité les voyages sans contrôle aux frontières intérieures ?",["Schengen","Maastricht","Lisbonne","Rome"],0,2],
+  ["Histoire","Tu retrouves une vieille addition de café. À combien de francs français correspondait un euro, au centime près ?",["4,56 francs","5,56 francs","7,56 francs","6,56 francs"],3,2],
+  ["Histoire","En 1986, quel pays a rejoint les Communautés européennes en même temps que le Portugal ?",["La Grèce","L’Espagne","L’Autriche","La Finlande"],1,3],
+  ["Histoire","En 1951, quels produits industriels sont au cœur du projet européen appelé CECA ?",["Le pétrole et le gaz","Le cuivre et le zinc","Le charbon et l’acier","Le coton et la laine"],2,3],
+];
+for (const [category, question, choices, correct, level] of expansion40) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
