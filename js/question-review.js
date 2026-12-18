@@ -2,6 +2,12 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+905:{"status":"verified","source":"https://science.nasa.gov/jupiter/jupiter-facts/","explanation":"Jupiter arrive en tête. Son volume est tel qu’on pourrait y loger environ mille Terres.","checkedAt":"2026-12-18"},
+906:{"status":"verified","source":"https://www.esa.int/articles/about-us/who-we-are/member-states/united-kingdom/tribute-to-yuri-gagarin-50th-anniversary-of-the-first-man-in-space","explanation":"Le 12 avril 1961, le cosmonaute soviétique Youri Gagarine a décollé à bord de Vostok et fait le tour de la Terre.","checkedAt":"2026-12-18"},
+907:{"status":"verified","source":"https://science.nasa.gov/mars/facts/","explanation":"Olympus Mons se dresse sur Mars. C’est le plus grand volcan connu du Système solaire.","checkedAt":"2026-12-18"},
+908:{"status":"verified","source":"https://science.nasa.gov/mission/hubble/overview/about-hubble/","explanation":"Déployé par Discovery en 1990, ce télescope porte le nom de l’astronome Edwin Hubble.","checkedAt":"2026-12-18"},
+909:{"status":"verified","source":"https://www.esa.int/articles/about-us/who-we-are/history/first-woman-in-space-valentina","explanation":"Valentina Terechkova a décollé le 16 juin 1963 à bord de Vostok 6. Elle a passé près de trois jours dans l’espace.","checkedAt":"2026-12-18"},
+910:{"status":"verified","source":"https://science.nasa.gov/jupiter/jupiter-moons/ganymede/facts/","explanation":"Ganymède tourne autour de Jupiter. Son diamètre dépasse même celui de Mercure, qui est pourtant une planète.","checkedAt":"2026-12-18"},
 312:{"status":"verified","source":"https://www.turismoroma.it/fr/node/1539","explanation":"À Rome, deux ponts relient l’île aux rives du Tibre. Le pont Cestius mène au Trastevere et le pont Fabricius rejoint l’autre rive.","checkedAt":"2026-12-18"},
 336:{"status":"verified","source":"https://www.govinfo.gov/content/pkg/PLAW-118publ206/html/PLAW-118publ206.htm","explanation":"Le 23 décembre 2024, la loi américaine a officiellement désigné le pygargue à tête blanche, appelé bald eagle en anglais.","checkedAt":"2026-12-18"},
 536:{"status":"verified","source":"https://www.visitlisboa.com/fr/des-entroits/port-de-lisbonne","explanation":"À Lisbonne, le port occupe les rives du large estuaire du Tage. Les navires de croisière y font escale depuis longtemps.","checkedAt":"2026-12-18"},
