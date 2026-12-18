@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {redFlag,talents,quirks} from './red-flag.mjs';
 
-test('Red Flag — au moins 7 225 combinaisons de traits distincts',()=>{
-  assert.ok(talents.length>=85 && quirks.length>=85);
+test('Red Flag — au moins 10 000 combinaisons de traits distincts',()=>{
+  assert.ok(talents.length>=100 && quirks.length>=100);
   const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
   for(const trait of [...talents,...quirks]){
     assert.equal(trait.trim(),trait);
