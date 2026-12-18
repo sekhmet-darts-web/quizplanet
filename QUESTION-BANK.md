@@ -282,3 +282,9 @@ Le plan avant ajout laissait 184 places. Les identifiants 905 à 910 ajoutent qu
 Le plan avant ajout laissait 178 places, dont quatre faciles et deux intermédiaires proposées en Culture. Les questions 911 à 916 occupent ces six places. Les fiches de Dupuis, du Parc Astérix et des sites officiels de Tintin et des Schtroumpfs ont été consultées. Les liens et explications sont consignés par identifiant. La piste du château ayant inspiré Moulinsart a été écartée, car la question 609 traite déjà ce sujet.
 
 917 entrées, 828 actives (414 faciles, 250 intermédiaires et 164 difficiles), dont 463 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture atteint 87 actives (43/26/18). Il reste 172 places au total.
+
+## 18 décembre 2026 — le tour de France au comptoir
+
+Le plan avant ajout laissait 172 places. Les neuf questions 917 à 925 occupent les cinq places faciles, trois intermédiaires et une difficile proposées en Gastronomie pour ce lot. Les trois pages de France.fr sur les terroirs, Lyon et la Côte d’Azur ont été consultées. Les liens, les explications et la date figurent dans le registre. La comparaison avec les questions existantes distingue notamment la farine de la socca du pois chiche utilisé dans le houmous et les falafels.
+
+926 entrées, 837 actives (419 faciles, 253 intermédiaires et 165 difficiles), dont 472 vérifiées et 365 en attente. Les 89 archives restent inchangées. Gastronomie atteint 86 actives (43/26/17). Il reste 163 places au total.
