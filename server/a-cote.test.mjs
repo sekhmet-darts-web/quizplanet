@@ -304,3 +304,61 @@ test('six joueurs, deux minutes par étape et passage immédiat à la dernière 
     if(round<5){t+=8000;game.tick();}
   }
 });
+
+test('Deux tables de six sur cinq manches, reprise et carnets séparés pour les mêmes comptes',()=>{
+  const group=players.slice(0,6);
+  const tables=[0,1].map(favorite=>({
+    game:aCote(group,{clock:()=>1000}),favorite,books:group.map(()=>[])
+  }));
+  function publicView(game){
+    const view=game.display();
+    assert.doesNotMatch(JSON.stringify(view),/private-|"(?:hand|own|votes|choices|sent|myLines|notebooks)":/);
+    return view;
+  }
+  for(let round=1;round<=5;round++){
+    for(const {game,books} of tables){
+      const {situation}=publicView(game);
+      for(const [i,{uid}] of group.entries()){
+        const index=round-1;
+        const card=game.phone(uid).hand[index];
+        game.act(uid,{type:'choix',round,index});
+        if(publicView(game).phase==='choix'){
+          assert.equal(game.phone(uid).sent,true);
+          assert.equal(game.phone(uid).hand,undefined);
+          assert.equal(publicView(game).lines,undefined);
+        }
+        books[i].push({round,line:situation.replace('___',card)});
+      }
+    }
+    for(const [i,{uid}] of group.entries()){
+      for(const {game,favorite,books} of tables){
+        const view=publicView(game);
+        assert.equal(view.received,i);
+        assert.equal(view.results,undefined);
+        const own=game.phone(uid).own;
+        assert.equal(view.lines[own],books[i].at(-1).line);
+        const target=i===favorite?2:favorite;
+        const vote={type:'vote',round,index:game.phone(group[target].uid).own};
+        game.act(uid,vote);
+        if(i===0){
+          const resumed=game.phone(uid);
+          assert.equal(resumed.sent,true);
+          assert.equal(resumed.own,own);
+          assert.throws(()=>game.act(uid,vote),/Vote refusé/);
+        }
+      }
+    }
+    for(const {game,favorite,books} of tables){
+      const view=publicView(game);
+      assert.equal(view.phase,round===5?'fin':'verdict');
+      const points=group.map((_,i)=>i===favorite?5:i===2?1:0);
+      assert.deepEqual(view.scores,points.map(p=>p*round));
+      for(const [i,{uid}] of group.entries()){
+        books[i].at(-1).points=points[i];
+        assert.deepEqual(game.phone(uid).myLines,round===5?books[i]:undefined);
+      }
+      if(round<5)game.act(group[0].uid,{type:'suite',round});
+      else assert.deepEqual(view.winners,[group[favorite].name]);
+    }
+  }
+});
