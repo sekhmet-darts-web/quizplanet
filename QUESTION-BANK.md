@@ -258,3 +258,9 @@ Trois questions actives ont été précisées à partir des extraits indexés co
 Cinq questions originales (900 à 904) documentées sur les pages consultées de l’office de tourisme Rochefort Océan. Elles portent sur la Charente, la passe aux Bœufs, une ancienne fonction de Fort Boyard, les plans du fort Lupin et la collection du musée Africain de l’île d’Aix. La question 651 concernait déjà Fort Boyard, mais demandait de situer le fort.
 
 Le plan avant ajout laissait 189 places. Le catalogue compte maintenant 816 actives (407 faciles, 246 intermédiaires et 163 difficiles), dont 445 vérifiées et 371 en attente. Les 89 archives restent inchangées. Il reste 184 places.
+
+## 18 décembre 2026 — trois disques de rock
+
+Les extraits indexés des discographies officielles de Pink Floyd (117), U2 (361) et AC/DC (525) confirment les années et l’ordre des titres. Les formulations précisent les enregistrements visés. L’entrée 451, proche de la 117, reste archivée. Les choix, corrigés, identifiants et niveaux sont inchangés.
+
+816 actives, dont 448 vérifiées et 368 en attente. 89 archives.
