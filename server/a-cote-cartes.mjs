@@ -86,7 +86,18 @@ export const situations = Object.freeze([
   'Sur le livre d’or du bar, quelqu’un a écrit « Merci pour ___, on en rit encore à la gendarmerie ».',
   'Au billard, mon père annonce toujours le coup. Cette fois, il a annoncé ___ dans la poche du fond.',
   'Le jukebox a avalé ma pièce. En appuyant sur « Remboursement », j’ai reçu ___.',
-  'Depuis que la terrasse est chauffée, on voit ___ migrer vers Rochefort en novembre.'
+  'Depuis que la terrasse est chauffée, on voit ___ migrer vers Rochefort en novembre.',
+
+  'Le patron a visionné les images au ralenti. On me voit très bien trinquer avec ___.',
+  'Le serveur a lu la commande à voix haute. Qui a demandé ___ avec deux pailles ?',
+  'À la soirée années 90, j’ai dû apprendre aux plus jeunes à se servir de ___.',
+  'Le bar organise des rencontres à l’aveugle. Pour mon premier rendez-vous, on m’a présenté ___.',
+  'À la mi-temps, la télé du bar a coupé le match pour diffuser un reportage sur ___.',
+  'Au baby-foot, on a dû démonter toute la défense pour récupérer ___.',
+  'Mon pote ne se rappelle plus son discours de mariage. Il a quand même remercié ___ trois fois.',
+  'En terrasse, le serveur a crié « Ne bougez plus ! » avant de retirer ___ de mon dos.',
+  'Le guitariste a cassé un médiator. Au premier rang, quelqu’un lui a tendu ___.',
+  'Le GPS indique que je suis arrivé au bar. Pour entrer, je dois encore enjamber ___.'
 ]);
 
 export const repliques = Object.freeze([
@@ -296,5 +307,27 @@ export const repliques = Object.freeze([
   'un client qui a réussi à plier un transat du premier coup',
   'une pyramide de verres montée sans lire la notice',
   'une discomobile tractée par un Solex',
-  'le gars qui souffle sur les dés avant de jouer au Scrabble'
+  'le gars qui souffle sur les dés avant de jouer au Scrabble',
+
+  'un demi avec plus de mousse que mon bain',
+  'le client qui lève la main en dormant pour commander une autre tournée',
+  'une boîte à rythmes remplie de noyaux d’olives',
+  'la tête du patron quand on lui demande de séparer la note en treize',
+  'un serveur qui écrit « comme d’habitude » sur le bon de commande',
+  'le trait de craie qui sépare les deux clans de la belote',
+  'un amateur de vin qui fait tourner son verre avant de boire un diabolo',
+  'un bouquet de tickets perdants du PMU',
+  'une rondelle de concombre en reconversion après dix ans en institut',
+  'la chaise qu’on garde pour un copain qui vient de se coucher',
+
+  'un portemanteau qui repart avec la plus belle veste',
+  'le caleçon que mon père appelle son short de festival',
+  'une compil de tubes de l’été enregistrée avec les interventions de l’animateur',
+  'un élève de CM2 qui vend des codes de triche à la récré',
+  'un appareil photo jetable dont personne n’ose faire développer la pellicule',
+  'la boule de billard qui a pris la sortie de secours',
+  'une épuisette pour les lunettes tombées dans la sangria',
+  'un banc de sardines qui chante faux mais fort',
+  'la petite cuillère qui a creusé un tunnel sous la mousse au chocolat',
+  'un taxi qui attend depuis le premier « on y va »'
 ]);
