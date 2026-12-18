@@ -394,3 +394,20 @@ test('Dix joueurs, reprise à une milliseconde du délai et vote expiré sans fu
     assert.deepEqual(phone.revealedStories.map(r=>r.round),[1,2,3,4,6,7,8,9,10]);
   }
 });
+
+test('Une anecdote invisible ne lance pas le vote et peut être corrigée sur le téléphone',()=>{
+  let t=1000;
+  const game=grandBluff(roster,{clock:()=>t});
+  const before=game.phone('private0');
+  const submit=story=>game.act('private0',{type:'story',story,trueStory:false,round:1});
+  t+=15000;
+  for(const empty of ['\u200B','\u200D \u2060','\u0000\u00AD','\uFE0F\u200E\u202E','\u2800']){
+    assert.throws(()=>submit(empty),/Anecdote invalide/);
+    assert.deepEqual(game.phone('private0'),before);
+    assert.equal(game.display().phase,'story');
+  }
+  const visible='J’ai servi un chef 👨‍🍳 !';
+  assert.equal(submit(visible).deadline,t+45000);
+  assert.equal(game.display().story,visible);
+  assert.equal(game.display().received,0);
+});
