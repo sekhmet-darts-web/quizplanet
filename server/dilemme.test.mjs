@@ -139,3 +139,48 @@ test('Pronostics personnels à la fin, sans égalités, absences ou manches sans
   assert.deepEqual(game.phone('secretB').personalResult,expected);
   assert.throws(()=>game.phone('intrus'));
 });
+
+test('Deux tables sur cinq manches, retour de l’hôte après une coupure et pronostics isolés',()=>{
+  let t=0;
+  const clock=()=>t;
+  // Les mêmes identifiants participent avec des pronostics opposés.
+  const a=dilemme(players,{clock}),b=dilemme(players,{clock});
+  function publicView(game){
+    const view=game.display();
+    assert.doesNotMatch(JSON.stringify(view),/secret|"(?:uid|sent|votes|guess|index|scores?|personalResult)":/);
+    return view;
+  }
+  for(let round=1;round<=5;round++){
+    for(const {uid} of players.slice(1))a.act(uid,vote(0,false,round));
+    const waiting=publicView(a);
+    assert.equal(waiting.received,3);
+    assert.equal(waiting.result,undefined);
+    assert.equal(publicView(b).received,round===4?1:0);
+    for(const {uid} of players.slice(round===4?1:0))b.act(uid,vote(1,uid==='secretA',round));
+    assert.deepEqual(publicView(b).result,{totals:[0,4],majority:1});
+    if(round===3)t+=4000; // Décaler les échéances des deux tables.
+    if(round<5)b.act('secretA',{type:'suite',round});
+    assert.deepEqual(publicView(a),waiting);
+    if(round===3){
+      // La table B a déjà ouvert la quatrième manche pendant la coupure de A.
+      t+=4000;
+      b.act('secretA',vote(1,true,4));
+      t+=22000;
+      a.tick();
+      assert.throws(()=>a.act('secretA',vote(0,false,3)));
+      assert.equal(a.phone('secretA').score,2);
+      assert.equal(b.phone('secretA').sent,true);
+      assert.deepEqual(publicView(a).result,{totals:[3,0],majority:0});
+    }else{
+      a.act('secretA',vote(0,false,round));
+      assert.deepEqual(publicView(a).result,{totals:[4,0],majority:0});
+    }
+    if(round<5)a.act('secretA',{type:'suite',round});
+  }
+  assert.deepEqual(publicView(a).history.map(r=>r.majority),[0,0,0,0,0]);
+  assert.deepEqual(publicView(b).history.map(r=>r.majority),[1,1,1,1,1]);
+  assert.deepEqual(a.phone('secretA').scores,[4,5,5,5]);
+  assert.deepEqual(b.phone('secretA').scores,[5,0,0,0]);
+  assert.equal(a.phone('secretA').personalResult.missed,1);
+  assert.equal(b.phone('secretA').personalResult.missed,0);
+});
