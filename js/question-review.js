@@ -2,6 +2,14 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+966:{"status":"verified","source":"https://d23.com/a-to-z/cool-runnings-film/cool-runnings/","explanation":"Trois sprinteurs et un pilote de caisse à savon forment une équipe de bobsleigh. Pour la neige, il faudra quitter la Jamaïque !","checkedAt":"2026-12-18"},
+967:{"status":"verified","source":"https://family.20thcenturystudios.com/movies/mrs-doubtfire","explanation":"Daniel se fait passer pour une nounou britannique. Le déguisement lui permet de passer du temps avec ses trois enfants.","checkedAt":"2026-12-18"},
+968:{"status":"verified","source":"https://d23.com/a-to-z/honey-i-shrunk-the-kids-film/","explanation":"Le père les jette avec les ordures par mégarde. À leur nouvelle taille, traverser le jardin devient une expédition.","checkedAt":"2026-12-18"},
+969:{"status":"verified","source":"https://d23.com/a-to-z/hocus-pocus-film/hocus-pocus-2/","explanation":"Trois sorcières se réveillent à Salem. Max, Dani et Allison vont devoir leur tenir tête.","checkedAt":"2026-12-18"},
+970:{"status":"verified","source":"https://family.20thcenturystudios.com/movies/home-alone","explanation":"Pendant que sa famille part en France pour les fêtes, Kevin, huit ans, reste dans la banlieue de Chicago.","checkedAt":"2026-12-18"},
+971:{"status":"verified","source":"https://www.20thcenturystudios.com/movies/speed","explanation":"Le compteur doit rester au-dessus de 50 miles par heure, soit environ 80 km/h. Un mauvais jour pour tomber sur un feu rouge !","checkedAt":"2026-12-18"},
+972:{"status":"verified","source":"https://d23.com/a-to-z/sister-act-film/","explanation":"Deloris chante dans un casino de Reno. Témoin d’un meurtre, elle trouve refuge chez les religieuses.","checkedAt":"2026-12-18"},
+973:{"status":"verified","source":"https://d23.com/a-to-z/flubber-film/","explanation":"Weebo travaille avec le professeur sur une source d’énergie qui pourrait sauver son établissement, le Medfield College.","checkedAt":"2026-12-18"},
 958:{"status":"verified","source":"https://european-union.europa.eu/principles-countries-history/history-eu/2020-today_fr","explanation":"Avec le Brexit, le Royaume-Uni quitte l’Union après 47 ans de participation à la construction européenne.","checkedAt":"2026-12-18"},
 959:{"status":"verified","source":"https://www.ecb.europa.eu/euro/changeover/2002/html/index.fr.html","explanation":"Le 1er janvier 2002, douze pays ont mis en circulation les pièces et billets en euros.","checkedAt":"2026-12-18"},
 960:{"status":"verified","source":"https://european-union.europa.eu/principles-countries-history/history-eu/1980-89_en","explanation":"Le programme Erasmus est lancé le 13 juin 1987 pour financer des séjours universitaires dans un autre pays européen.","checkedAt":"2026-12-18"},

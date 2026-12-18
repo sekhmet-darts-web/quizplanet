@@ -620,4 +620,21 @@ for (const [category, question, choices, correct, level] of expansion40) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion41=[
+  ["Cinéma","Dans Rasta Rockett, dans quelle discipline les Jamaïcains tentent-ils leur chance aux Jeux d’hiver ?",["Le curling","Le bobsleigh","Le saut à ski","Le patinage de vitesse"],1,1],
+  ["Cinéma","Dans Madame Doubtfire, quel emploi Daniel décroche-t-il sous son déguisement pour voir ses enfants ?",["Infirmière","Directrice d’école","Secrétaire","Nounou"],3,1],
+  ["Cinéma","Dans Chérie, j’ai rétréci les gosses, quel endroit les enfants doivent-ils traverser comme une jungle pour rentrer chez eux ?",["Le jardin derrière la maison","Le potager de l’école","Le parc municipal","La jardinerie du quartier"],0,2],
+  ["Cinéma","Dans Hocus Pocus, combien de sœurs Sanderson reviennent à la vie le soir d’Halloween ?",["Deux","Quatre","Trois","Cinq"],2,2],
+  ["Cinéma","Dans Maman, j’ai raté l’avion !, vers quel pays la famille s’envole-t-elle en oubliant Kevin ?",["La France","Le Canada","L’Italie","Le Mexique"],0,3],
+  ["Cinéma","Dans Speed, sous quel seuil le bus ne doit-il surtout pas ralentir une fois la bombe armée ?",["30 miles par heure","40 miles par heure","50 miles par heure","60 miles par heure"],2,3],
+  ["Cinéma","Dans Sister Act, quel métier Deloris exerce-t-elle au casino avant de se cacher au couvent ?",["Croupière","Chanteuse","Serveuse","Magicienne"],1,3],
+  ["Cinéma","Dans Flubber, le film de 1997, quel est le nom du robot volant qui assiste le professeur Brainard ?",["Waldo","Wendy","Widget","Weebo"],3,4],
+];
+for (const [category, question, choices, correct, level] of expansion41) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
