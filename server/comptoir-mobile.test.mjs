@@ -65,6 +65,15 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
   await clients.a.click('Afficher mon QR code');
   assert.equal(clients.a.inviteLink(),'https://quiz.example/comptoir.html#'+store.codes()[0]);
   assert.ok(!clients.b.button('Afficher mon QR code'));
+  await clients.b.click('Je suis prêt');
+  await clients.a.poll();
+  assert.match(clients.a.text(),/Prêts à jouer · 1 \/ 4/);
+  assert.equal(clients.a.inviteLink(),'https://quiz.example/comptoir.html#'+store.codes()[0]);
+  for(const uid of 'acd')await clients[uid].click('Je suis prêt');
+  await clients.a.poll();
+  assert.match(clients.a.text(),/Tout le monde est prêt/);
+  await clients.b.click('Je ne suis plus prêt');
+  assert.match(clients.b.text(),/Prêts à jouer · 3 \/ 4/);
   await clients.a.click('Verrouiller les inscriptions');
   assert.equal(clients.a.inviteLink(),undefined);
   assert.ok(!clients.a.button('Afficher mon QR code'));

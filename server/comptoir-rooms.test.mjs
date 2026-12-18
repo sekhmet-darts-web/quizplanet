@@ -218,3 +218,24 @@ test('Salon local fermé, présence, confidentialité et expiration initiale pr�
   assert.equal(store.read(code),null);
   assert.equal(store.codes().length,1);
 });
+
+test('Prêts au Comptoir · état individuel facultatif, isolé et restauré',()=>{
+  const store=new RoomStore();
+  const api=comptoirRooms({...config,store});
+  const {code}=api.create('a','Alice');
+  const other=api.create('z','Zoé',true).code;
+  for(const uid of 'bcd')api.act(code,uid,{type:'join',name:uid});
+  assert.throws(()=>api.act(code,'x',{type:'ready'}));
+  for(let i=0;i<2;i++)assert.equal(api.act(code,'b',{type:'ready'}).readyCount,1);
+  assert.equal(api.read(code,'a').myReady,false);
+  assert.equal(api.read(other,'z',true).readyCount,0);
+  assert.equal(api.act(code,'b',{type:'rename',name:'Bob'}).myReady,true);
+  const restored=comptoirRooms({...config,store:new RoomStore(store.snapshot())});
+  assert.equal(restored.read(code,'b').myReady,true);
+  restored.act(code,'b',{type:'leave'});
+  assert.equal(restored.read(code,'a').readyCount,0);
+  assert.equal(restored.act(code,'b',{type:'join',name:'Bob'}).myReady,false);
+  const started=restored.act(code,'a',{type:'start'});
+  assert.equal('readyCount' in started,false);
+  assert.throws(()=>restored.act(code,'b',{type:'ready'}));
+});
