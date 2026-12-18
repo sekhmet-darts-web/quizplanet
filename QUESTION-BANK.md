@@ -318,3 +318,9 @@ Le plan avant ajout proposait 5 faciles, 3 intermédiaires et 2 difficiles en Sc
 Histoire avait encore 10 places faciles et 4 intermédiaires. Le lot 958 à 965 en utilise 6 et 2, aucune difficile. Les documents consultés proviennent de l’Union européenne, de la Banque centrale européenne, de la Banque de France et de Getlink. La question 475 sur le traité de Maastricht reste distincte de celle sur les frontières. Les deux questions relatives à l’euro portent sur la mise en circulation des espèces et le taux de conversion.
 
 966 entrées, 877 actives (440 faciles, 263 intermédiaires et 174 difficiles), dont 512 vérifiées et 365 en attente. Les 89 archives restent inchangées. Histoire atteint 94 actives (46/28/20). Il reste 123 places.
+
+## 18 décembre 2026 — souvenirs de vidéoclub
+
+Le plan avant ajout proposait 4 faciles, 3 intermédiaires et 1 difficile en Cinéma. Les ID 966 à 973 suivent ces quotas. Les extraits consultés de D23 et de 20th Century Studios couvrent huit films de 1989 à 1997. Les questions portent sur les personnages et les situations. La vitesse minimale du bus de Speed reste distincte des 88 miles par heure de Retour vers le futur (870).
+
+974 entrées, 885 actives (444 faciles, 266 intermédiaires et 175 difficiles), dont 520 vérifiées et 365 en attente. Les 89 archives restent inchangées. Cinéma atteint 92 actives (46/28/18). Il reste 115 places.
