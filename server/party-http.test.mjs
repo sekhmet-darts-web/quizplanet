@@ -75,6 +75,8 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
     const {code}=await post('a',{type:'create',kind,name:'A'},201);
     for(const name of ['B','C'])await post(name,{type:'join',code,name});
     await post('a',{type:'start',code});
+    const rematch={type:'rematch',code,kind:'a-cote',name:'Faux'};
+    await post('a',rematch,403);
     for(let round=1;round<=5;round++){
       for(const [i,uid] of ['a','B','C'].entries()){
         const index=kind==='qui-de-nous'?(i+1)%3:i%2;
@@ -91,6 +93,17 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
       assert.equal(result.phase,round===5?'fin':'verdict');
       if(round<5)await post('a',{type:'suite',round,code});
     }
+    await post('B',rematch,403);
+    const replay=await post('a',rematch);
+    assert.notEqual(replay.code,code);
+    assert.equal(replay.state.kind,kind);
+    assert.equal(replay.state.phase,'lobby');
+    assert.deepEqual(replay.state.names,['A']);
+    assert.equal(replay.state.readyCount,0);
+    await post('B',{type:'liveState',code:replay.code},403);
+    await post('a',rematch,403);
+    assert.equal((await post('B',{type:'liveState',code})).phase,'fin');
+    assert.equal((await post('B',{type:'join',code:replay.code,name:'B'})).phase,'lobby');
   });
 }
 
@@ -491,4 +504,21 @@ test('Retour au premier plan pendant une requête lente · seule la main fraîch
   assert.ok(!client.button('carte périmée'));
   assert.ok(client.button('carte actuelle'));
   assert.deepEqual(client.calls,['create','liveState','liveState']);
+});
+
+test('Revanche mobile · une nouvelle table remplace le code mémorisé après confirmation',async()=>{
+  const client=phone(async(_,body)=>{
+    if(body.type==='create')return {code:'123456',state:{kind:'a-cote',host:true,phase:'fin',
+      round:5,names:['Alice','Bob','Chloé'],scores:[1,0,0],winners:['Alice'],results:[]}};
+    assert.deepEqual(body,{code:'123456',type:'rematch'});
+    return {code:'654321',state:{kind:'a-cote',host:true,phase:'lobby',names:['Alice']}};
+  },'a');
+  client.inputs()[0].value='Alice';
+  client.button('Créer une table').onclick();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.ok(client.button('Classement final'));
+  await client.button('Nouvelle table pour la revanche').onclick();
+  assert.equal(client.storage.get('qp-ambiance-a-cote'),'654321');
+  assert.ok(client.button('Lancer la partie').disabled);
+  assert.ok(!client.button('Classement final'));
 });
