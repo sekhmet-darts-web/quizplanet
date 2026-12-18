@@ -46,7 +46,7 @@ export function partyRooms({access,clock=Date.now}){
     if(!games.has(kind)||!creations.allow(uid))deny();
     sweep();
     if(rooms.size>=1000||Array.from(rooms.values()).some(r=>r.owner===uid&&!['finished','closed'].includes(r.phase)))deny();
-    const room={owner:uid,kind,phase:'lobby',players:Object.create(null),roster:[],
+    const room={owner:uid,kind,phase:'lobby',players:Object.create(null),roster:[],ready:new Set(),
       expiresAt:clock()+900000};
     if(uid===ownerUid)room.inviteVenue=venueId;
     add(room,uid,name);
@@ -63,7 +63,7 @@ export function partyRooms({access,clock=Date.now}){
   }
   function view(room,uid){
     const info={kind:room.kind,host:uid===room.owner,remote:room.inviteVenue===venueId};
-    if(!room.engine)return {...info,phase:'lobby',locked:room.locked===true,myName:room.roster.find(p=>p.uid===uid).name,names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
+    if(!room.engine)return {...info,phase:'lobby',readyCount:room.ready.size,myReady:room.ready.has(uid),locked:room.locked===true,myName:room.roster.find(p=>p.uid===uid).name,names:room.roster.map(p=>p.name),expiresAt:room.expiresAt};
     const state=room.engine.phone(uid);
     if(state.phase==='fin'&&room.phase!=='finished'){
       room.phase='finished';
@@ -80,9 +80,17 @@ export function partyRooms({access,clock=Date.now}){
       if(type!=='liveState')deny();
       return {phase:'closed',kind:room.kind};
     }
+    if(type==='ready'||type==='unready'){
+      check(uid,'liveState',room,onsite);
+      if(room.phase!=='lobby'||request.kind!==room.kind)deny();
+      if(type==='ready')room.ready.add(uid);
+      else room.ready.delete(uid);
+      return view(room,uid);
+    }
     if(type==='changeGame'){
       check(uid,'start',room,onsite);
       if(!games.has(request.kind))deny();
+      if(room.kind!==request.kind)room.ready.clear();
       room.kind=request.kind;
       return view(room,uid);
     }
@@ -105,12 +113,14 @@ export function partyRooms({access,clock=Date.now}){
       if(type==='cancel'){
         if(uid!==room.owner)deny();
         // Keep only membership for the closure notice until the original expiry.
+        room.ready.clear();
         room.phase='closed';
         room.roster=[];
         return {phase:'closed',kind:room.kind};
       }
       if(uid===room.owner)deny();
       room.roster=room.roster.filter(player=>player.uid!==uid);
+      room.ready.delete(uid);
       delete room.players[uid];
       return {phase:'left',kind:room.kind};
     }
@@ -121,6 +131,7 @@ export function partyRooms({access,clock=Date.now}){
     }else if(type==='start'){
       check(uid,'start',room,onsite);
       room.engine=games.get(room.kind)(room.roster,{clock});
+      room.ready.clear();
       room.phase='playing';
       room.expiresAt=clock()+7200000;
     }else{
