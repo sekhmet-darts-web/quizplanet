@@ -149,6 +149,22 @@ export function copyControl(add,box,field,env=globalThis){
   copy.className='alt';
   const status=add('small','',box);
   status.setAttribute('role','status');
+  // The host chooses the recipient in the system sheet. Never share the host page.
+  if(typeof env.navigator?.share==='function'){
+    const share=add('button','Partager l’invitation',box);
+    share.type='button';
+    share.onclick=async()=>{
+      if(!share.isConnected||env.document.hidden||share.disabled)return;
+      share.disabled=true;
+      status.textContent='';
+      try{
+        await env.navigator.share({url:field.value});
+      }catch(error){
+        if(error?.name!=='AbortError'&&share.isConnected&&!env.document.hidden)
+          status.textContent='Partage indisponible. Utilise « Copier le lien ».';
+      }finally{share.disabled=false;}
+    };
+  }
   copy.onclick=async()=>{
     if(!copy.isConnected||env.document.hidden||copy.disabled)return;
     copy.disabled=true;

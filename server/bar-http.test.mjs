@@ -230,3 +230,42 @@ for(const kind of ['comptoir','a-cote','grand-bluff','qui-de-nous','dilemme','re
     assert.equal(playing.myName,undefined);
   });
 }
+
+test('Partage mobile volontaire du seul lien invité, annulation et copie de secours',async()=>{
+  for(const path of ['comptoir','ambiance']){
+    const nodes=[],sent=[],copies=[];
+    function add(tag,textContent){
+      const node={tag,textContent,isConnected:true,setAttribute(){}};
+      nodes.push(node);
+      return node;
+    }
+    const field={value:'https://quiz.example/'+path+'.html#123456'};
+    const env={document:{hidden:false},location:{href:'https://quiz.example/secret'},
+      navigator:{clipboard:{writeText:url=>copies.push(url)}}};
+    copyControl(add,{},field,env);
+    assert.equal(nodes.length,2);
+    nodes.length=0;
+    env.navigator.share=async data=>sent.push(data);
+    copyControl(add,{},field,env);
+    const [copy,status,share]=nodes;
+    assert.equal(sent.length,0);
+    env.document.hidden=true;
+    await share.onclick();
+    env.document.hidden=false;
+    share.isConnected=false;
+    await share.onclick();
+    share.isConnected=true;
+    await Promise.all([share.onclick(),share.onclick()]);
+    assert.deepEqual(sent,[{url:field.value}]);
+    env.navigator.share=async()=>{throw new DOMException('Annulé','AbortError');};
+    await share.onclick();
+    assert.equal(status.textContent,'');
+    assert.deepEqual(copies,[]);
+    env.navigator.share=async()=>{throw Error('refus');};
+    await share.onclick();
+    assert.match(status.textContent,/Copier le lien/);
+    assert.equal(share.disabled,false);
+    await copy.onclick();
+    assert.deepEqual(copies,[field.value]);
+  }
+});
