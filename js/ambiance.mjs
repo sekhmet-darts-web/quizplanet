@@ -252,7 +252,7 @@ export function mount(getToken,renderNew,copyControl){
     invitation=null;
     draft={};
     generation++;
-    sessionStorage.removeItem(key);
+    if(sessionStorage.getItem(key)===code)sessionStorage.removeItem(key);
     code=null;
     ended=false;
     notice.textContent='';
@@ -308,8 +308,29 @@ export function mount(getToken,renderNew,copyControl){
     pin.pattern='[0-9]{6}';
     pin.required=true;
     if(invited)pin.value=invited;
-    button('Rejoindre',()=>submit(false),true);
+    button('Rejoindre',()=>submit(false),!invited);
     button('Reprendre ma partie',()=>{if(pin.reportValidity())send({type:'liveState',code:pin.value});},true);
+    if(invited){
+      button('Ignorer cette invitation',()=>{
+        if(busy)return;
+        invited=null;
+        notice.textContent='';
+        enter();
+      },true);
+    }
+    // Only list this tab's saved games. Membership is checked on explicit resume.
+    const seen=new Set([invited]);
+    for(const [kind,label] of Object.entries(games)){
+      const savedKey=roomKey(kind);
+      const saved=sessionStorage.getItem(savedKey);
+      if(!/^\d{6}$/.test(saved)||seen.has(saved))continue;
+      seen.add(saved);
+      button('Reprendre · '+label,()=>{
+        if(busy||sessionStorage.getItem(savedKey)!==saved)return;
+        key=savedKey;
+        return send({type:'liveState',code:saved});
+      },true);
+    }
   }
   function showInvitation(){
     if(!qr)return;
@@ -371,7 +392,7 @@ export function mount(getToken,renderNew,copyControl){
   async function send(command){
     if(suspended||document.hidden)return;
     if(busy){
-      if(busy==='liveState'&&command.type!=='liveState'&&!pending)pending=command;
+      if(code&&busy==='liveState'&&command.type!=='liveState'&&!pending)pending=command;
       return;
     }
     busy=command.type;

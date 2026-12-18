@@ -168,7 +168,7 @@ import {runInNewContext} from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 const mobile=readFileSync(new URL('../js/ambiance.mjs',import.meta.url),'utf8').replace(/^export /gm,'');
-function phone(post,uid,hash=''){
+function phone(post,uid,hash='',saved=[]){
   class Element{
     constructor(tag){this.tag=tag;this.children=[];}
     append(child){child.parentElement=this;this.children.push(child);}
@@ -179,7 +179,7 @@ function phone(post,uid,hash=''){
   }
   const play=new Element(),notice=new Element();
   const nodes={'#play':play,'#notice':notice,'#room':new Element(),'#title':new Element()};
-  const storage=new Map(),calls=[];
+  const storage=new Map(saved),calls=[];
   let poll,visibility;
   const events={};
   const document={querySelector:id=>nodes[id],createElement:t=>new Element(t),
@@ -552,4 +552,37 @@ test('Revanche · perte de la première réponse puis récupération du salon su
   await retry();
   assert.equal(client.storage.get('qp-ambiance-a-cote'),'654321');
   assert.equal(client.notice.textContent,'');
+});
+
+test('Invitation · décliner ou retrouver une autre table sans dévoiler son code',async()=>{
+  const saved=[['qp-ambiance-a-cote','001234'],['qp-ambiance-red-flag','123456'],
+    ['qp-ambiance-dilemme','invalide']];
+  const p=phone(async(_,body)=>{
+    assert.deepEqual(body,{type:'liveState',code:'001234'});
+    return {phase:'lobby',kind:'a-cote',names:['Alice'],host:false};
+  },'a','#123456',saved);
+  assert.deepEqual(p.calls,[]);
+  assert.equal(p.button('Reprendre · Red Flag'),undefined);
+  assert.equal(p.button('Reprendre · Le Dilemme'),undefined);
+  assert.equal(p.button('001234'),undefined);
+  p.button('Ignorer cette invitation').onclick();
+  assert.ok(p.button('Créer une table'));
+  assert.ok(!p.inputs()[1].value);
+  assert.deepEqual([...p.storage],saved);
+  assert.deepEqual(p.calls,[]);
+  await p.button('Reprendre · Complètement à côté').onclick();
+  assert.deepEqual(p.calls,['liveState']);
+  assert.ok(p.button('Quitter la table'));
+  assert.equal(p.storage.get('qp-ambiance-red-flag'),'123456');
+});
+
+test('Reprise en cours · un second clic ne rejoint pas une autre table',async()=>{
+  const p=phone(async()=>({phase:'lobby',kind:'dilemme',names:['A'],host:false}),
+    'a','#654321',[['qp-ambiance-dilemme','123456']]);
+  p.inputs()[0].value='Alice';
+  const restore=p.button('Reprendre · Le Dilemme').onclick();
+  p.button('Rejoindre').onclick();
+  await restore;
+  assert.deepEqual(p.calls,['liveState']);
+  assert.equal(p.storage.get('qp-ambiance-dilemme'),'123456');
 });
