@@ -112,8 +112,8 @@ test('tables isolées, commandes périmées, récupération du téléphone et ex
   assert.equal(other.phone('private0').score,0);
 });
 
-test('au moins 100 amorces courtes et distinctes pour le téléphone',()=>{
-  assert.ok(inspirations.length>=100);
+test('au moins 115 amorces courtes et distinctes pour le téléphone',()=>{
+  assert.ok(inspirations.length>=115);
   const normalized=inspirations.map(line=>line.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,inspirations.length);
   for(const line of inspirations){
@@ -142,6 +142,8 @@ test('trente idées privées distinctes pour dix joueurs, stables à la reconnex
     const noHints=v=>{
       assert.ok(!('inspiration' in v));
       assert.ok(!('inspirations' in v));
+      const payload=JSON.stringify(v);
+      for(const hint of original)assert.ok(!payload.includes(hint));
     };
     noHints(game.display());
     for(const other of table)if(other.uid!==uid)noHints(game.phone(other.uid));

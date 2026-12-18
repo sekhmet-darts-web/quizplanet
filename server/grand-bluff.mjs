@@ -107,7 +107,23 @@ export const inspirations=Object.freeze([
   'La raison pour laquelle tu as réservé une table pour toi et six nains de jardin.',
   'Comment tu as démasqué le tricheur de la belote grâce à une olive.',
   'Ce que tu as répondu quand ta mère a appelé sur le téléphone fixe du bar.',
-  'La première fois que tu as dû goûter un cocktail les yeux bandés et le nez pincé.'
+  'La première fois que tu as dû goûter un cocktail les yeux bandés et le nez pincé.',
+
+  'Le jour où tu as dû faire garder ton Tamagotchi par le patron du bar.',
+  'La cassette que tu as rendue au vidéo-club avec quinze ans de retard.',
+  'Comment une poignée de francs a relancé la borne d’arcade du camping.',
+  'La surprise au développement des photos de ton appareil jetable.',
+  'Pourquoi le dernier SMS de ton forfait est parti chez le charcutier.',
+  'Le cadeau de la fête des mères que tu as fini par gagner à la pince.',
+  'Le jour où la sangle de ton sac banane a bloqué le tourniquet de la piscine.',
+  'Ce que tu as utilisé pour remplacer la boule noire du billard.',
+  'Pourquoi tu as fini le tournoi de fléchettes avec une seule chaussette.',
+  'Comment ta table a adopté un tabouret et lui a donné un prénom.',
+  'Le jour où ton petit cousin a vendu les places de ta terrasse aux enchères.',
+  'La fois où tu as reconnu ton voisin à sa façon de décapsuler une bouteille.',
+  'Pourquoi une fanfare a escorté ton départ du café jusqu’à l’arrêt de bus.',
+  'Comment ton équipe a réussi à perdre un concours de silence en trois secondes.',
+  'La dispute que tu as réglée en ressortant un vieux catalogue de jouets.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
