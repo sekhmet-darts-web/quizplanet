@@ -101,7 +101,19 @@ export const dilemmes=Object.freeze([
   ['Laisser ton premier pseudo MSN sur l’ardoise du bar','Signer chaque addition avec ton adresse Skyblog'],
   ['Rattraper un verre au vol sans aucun témoin','Renverser ton verre au ralenti sur le direct du concert'],
   ['Couper le saucisson de la planche avec un fil à beurre','Étaler le pâté avec un médiator'],
-  ['Avoir les doigts collants pendant tout le tournoi de fléchettes','Avoir le nez qui gratte à chaque fois que tu vises']
+  ['Avoir les doigts collants pendant tout le tournoi de fléchettes','Avoir le nez qui gratte à chaque fois que tu vises'],
+  ['Faire les chœurs du groupe avec un kazoo','Assurer les percussions avec deux cuillères et un bol'],
+  ['Garder ton animal virtuel en vie tout un festival','Finir le jeu du serpent dans le bus du retour'],
+  ['Repartir du concert avec la liste des morceaux signée','Rentrer avec la baguette du batteur coincée dans ta capuche'],
+  ['Écouter ton tube préféré avec un baladeur qui manque de piles','Le chanter en suivant un disque qui saute au refrain'],
+  ['Gagner ton poids en cornichons au loto du bar','Gagner un mètre de réglisse chaque vendredi'],
+  ['Répondre au téléphone du bar avec la voix du Père Noël','Annoncer la fermeture avec la voix du contrôleur du train'],
+  ['Être le seul à connaître la chorégraphie du tube de l’été','Être le seul à ne pas la connaître au mariage de ta sœur'],
+  ['Retrouver la peluche que tu avais perdue sur l’autoroute','Retrouver le copain de camping dont tu as oublié le nom'],
+  ['Jouer une finale de billard avec une queue de la taille d’un crayon','Jouer une finale de ping-pong avec une poêle à crêpes'],
+  ['Entendre la radio annoncer chaque matin la tenue que tu portes','Voir la météo du soir illustrée par ta coiffure du jour'],
+  ['Décrocher le dernier billet du concert à côté de la sono','En avoir deux derrière un poteau'],
+  ['Avoir un ouvre-bouteille qui réclame un mot de passe','Avoir une salière qui ne fonctionne que sous les applaudissements']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
