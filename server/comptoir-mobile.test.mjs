@@ -35,7 +35,7 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   runInNewContext(source.replace('export function mount','function mount')
     .replace('async function send(command){','function send(c){record(request(c))} async function request(command){')+
     '\nmount(getToken);',ctx);
-  return {storage,document,button,inviteLink:()=>all().find(n=>n.readOnly)?.value,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
+  return {inputs:()=>all().filter(n=>n.tag==="input"),storage,document,button,inviteLink:()=>all().find(n=>n.readOnly)?.value,polling:()=>[...timers.values()].includes(1500),settings:()=>all().filter(n=>n.tag==="select"),pin:()=>all().filter(n=>n.tag==="input")[1]?.value,ready:()=>work,
     text:()=>all().map(n=>n.textContent).join(' '),
     async poll(ms=1500){const fn=[...timers].find(([,delay])=>delay===ms)?.[0];assert.ok(fn);fn();await work;},
     async click(label){const b=button(label);assert.ok(b&&!b.disabled,label);b.onclick();await work;
@@ -294,4 +294,21 @@ test('Le retour au premier plan ne dévoile pas une invitation en attente',async
   await p.poll();
   await p.click('Afficher mon QR code');
   assert.equal(p.inviteLink(),'https://quiz.example/comptoir.html#123456');
+});
+
+test('Coller un code ou une invitation locale sans rejoindre automatiquement',()=>{
+  const client=phone('a','');
+  const pin=client.inputs()[1];
+  function paste(value){
+    let intercepted=false;
+    pin.onpaste({preventDefault(){intercepted=true;},clipboardData:{getData:()=>value}});
+    assert.ok(intercepted);
+    return pin.value;
+  }
+  for(const raw of ['001234','001 234','001-234',' 001 234 ','https://quiz.example/comptoir.html#001234'])
+    assert.equal(paste(raw),'001234');
+  for(const raw of ['0012345','00123','001abc234','https://autre.example/comptoir.html#001234',
+    'https://quiz.example/autre.html#001234','https://quiz.example/comptoir.html#001234?x=1'])
+    assert.equal(paste(raw),'');
+  assert.equal(client.ready(),undefined);
 });
