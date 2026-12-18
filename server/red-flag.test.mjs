@@ -116,3 +116,44 @@ test('Red Flag — aucune comparaison pour un joueur qui ne vote jamais',()=>{
   assert.deepEqual(game.phone(players[0].uid).personalResult,{agreed:0,eligible:0});
   assert.deepEqual(game.phone(players[1].uid).personalResult,{agreed:5,eligible:5});
 });
+
+test('Red Flag — deux tables, mêmes identifiants, reprise et bilans opposés sur cinq manches',()=>{
+  let t=0;
+  const a=redFlag(players,{clock:()=>t});
+  const b=redFlag(players,{clock:()=>t});
+  const host=players[0].uid;
+  for(let round=1;round<=5;round++){
+    vote(a,0,0,round);
+    vote(b,1,1,round);
+    // Le même téléphone a déjà voté sur A et doit encore voter sur B.
+    for(const [table,sent] of [[a,true],[b,false]]){
+      const tv=table.display();
+      assert.deepEqual(tv,{round,phase:'vote',deadline:t+30000,portrait:tv.portrait,
+        options:['Ça passe','Red flag'],received:1});
+      assert.deepEqual(table.phone(host),{...tv,sent});
+    }
+    assert.throws(()=>vote(a,0,1,round),/Vote refusé/);
+    vote(b,0,0,round);
+    for(const i of [1,2,3])vote(a,i,0,round);
+    assert.deepEqual(a.display().result.totals,[4,0]);
+    assert.equal(b.display().received,2);
+    assert.equal(b.phone(host).sent,true);
+    vote(b,2,1,round);
+    t+=29999;
+    vote(b,3,1,round);
+    assert.deepEqual(b.display().result.totals,[1,3]);
+    if(round<5){
+      a.tick();
+      assert.equal(a.display().round,round+1);
+      assert.equal(b.display().phase,'verdict');
+      b.act(host,{type:'suite',round});
+    }
+  }
+  for(const [table,verdict,agreed] of [[a,'ça passe',5],[b,'red flag',0]]){
+    const tv=table.display();
+    assert.equal(tv.phase,'fin');
+    assert.deepEqual(tv.results.map(r=>r.verdict),Array(5).fill(verdict));
+    assert.doesNotMatch(JSON.stringify(tv),/private-|joueur-|personalResult|"sent"/);
+    assert.deepEqual(table.phone(host),{...tv,personalResult:{agreed,eligible:5}});
+  }
+});
