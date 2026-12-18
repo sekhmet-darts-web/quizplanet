@@ -32,9 +32,13 @@ export function mount(getToken,copyControl){
     sessionStorage.removeItem(key);
     location.reload();
   }
+  function dismissInvite(){
+    if(invited&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+    invited=null;
+  }
   function enter(){
     area.replaceChildren();
-    add('h2','À partir de 4 joueurs');
+    add('h2',invited?'Invitation aux Infiltrés du Comptoir':'À partir de 4 joueurs');
     add('p','Donne un indice à voix haute, puis vote en secret pour démasquer les intrus.');
     const name=input('Ton pseudo');
     name.maxLength=30;
@@ -44,7 +48,7 @@ export function mount(getToken,copyControl){
       if(type==='join'&&!pin.reportValidity())return;
       send({type,name:name.value,code:type==='join'?pin.value:undefined});
     }
-    button('Créer une table',()=>submit('create'));
+    if(!invited)button('Créer une table',()=>submit('create'));
     const pin=input('Code de la table');
     pin.inputMode='numeric';
     pin.maxLength=6;
@@ -61,8 +65,22 @@ export function mount(getToken,copyControl){
     };
     pin.pattern='[0-9]{6}';
     if(invited)pin.value=invited;
-    button('Rejoindre',()=>submit('join'),true);
+    button('Rejoindre',()=>submit('join'),!invited);
     button('Reprendre avec ce code',()=>{if(pin.reportValidity())send({type:'liveState',code:pin.value});},true);
+    if(invited){
+      const previous=sessionStorage.getItem(key);
+      if(/^\d{6}$/.test(previous)&&previous!==invited){
+        button('Reprendre ma table précédente',()=>{
+          if(!busy)send({type:'liveState',code:previous});
+        },true);
+      }
+      button('Ignorer cette invitation',()=>{
+        if(busy)return;
+        dismissInvite();
+        notice.textContent='';
+        enter();
+      },true);
+    }
   }
   function countdown(){
     if(clock)clock.textContent=Math.max(0,Math.ceil((deadline-Date.now()-offset)/1000))+' s';
@@ -272,7 +290,7 @@ export function mount(getToken,copyControl){
         notice.textContent='';
         return;
       }
-      if(invited&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+      dismissInvite();
       if(data.phase==='closed'||data.phase==='left'){
         lock();
         code=invited=null;
