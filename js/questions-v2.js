@@ -653,4 +653,23 @@ for (const [category, question, choices, correct, level] of expansion42) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion43=[
+  ["Culture générale","Quel métier avait la toute première Barbie commercialisée en 1959 ?",["Hôtesse de l’air","Mannequin","Secrétaire","Infirmière"],1,3],
+  ["Culture générale","Une danse de quel archipel a donné son nom au Hula Hoop, le cerceau qu’on fait tourner autour des hanches ?",["Les Canaries","Les Seychelles","Les Bahamas","Hawaï"],3,3],
+  ["Culture générale","Quel président américain a inspiré le nom anglais de l’ours en peluche, le teddy bear ?",["Theodore Roosevelt","Abraham Lincoln","John Kennedy","Harry Truman"],0,3],
+  ["Culture générale","Quel jouet de plage s’est vendu sous le nom de Pluto Platter avant de changer de nom en 1958 ?",["Le ballon gonflable","La pelle à sable","Le frisbee","La raquette de plage"],2,3],
+  ["Culture générale","Pour quel jouet les concours de la marque Duncan ont-ils popularisé la figure appelée « promener le chien » ?",["Le diabolo","Le yo-yo","La toupie","Le bilboquet"],1,3],
+  ["Culture générale","Avant de finir dans les mains des enfants, la pâte à modeler Play-Doh servait à nettoyer quoi ?",["Les vitres","Les chaussures","Le papier peint","Les tapis"],2,4],
+  ["Culture générale","Le ressort Slinky dévale les escaliers. À bord de quoi son inventeur cherchait-il à stabiliser du matériel ?",["Un navire","Un avion","Un train","Un camion"],0,4],
+  ["Culture générale","Combien de modèles de voitures composaient la toute première gamme Hot Wheels de Mattel en 1968 ?",["8","12","24","16"],3,4],
+  ["Culture générale","Dans le four miniature Easy-Bake de Kenner, quel objet du quotidien fournissait la chaleur pour cuire de vrais petits gâteaux ?",["Une bougie chauffe-plat","Une ampoule électrique","Une bouillotte","Une allumette"],1,4],
+  ["Culture générale","Quel nom André Cassagnes avait-il donné à son jouet de dessin avant sa commercialisation sous le nom Etch A Sketch ?",["Le Crayon invisible","La Planche mystérieuse","L’Écran magique","Le Tableau minute"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion43) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
