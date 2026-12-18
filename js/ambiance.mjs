@@ -219,7 +219,7 @@ export function mount(getToken,renderNew,copyControl){
   }
   let invitation=null,qr=null;
   let draft={};
-  let generation=0,ended=false,pending,suspended=false;
+  let visibilityEpoch=0,generation=0,ended=false,pending,suspended=false;
   function add(tag,text,parent=area){
     const el=document.createElement(tag);
     el.textContent=text;
@@ -360,7 +360,7 @@ export function mount(getToken,renderNew,copyControl){
       return;
     }
     busy=command.type;
-    const current=generation;
+    const current=generation,epoch=visibilityEpoch;
     const poll=command.type==='liveState';
     clearTimeout(timer);
     let delay=1500;
@@ -374,7 +374,7 @@ export function mount(getToken,renderNew,copyControl){
       const data=await response.json();
       if(current!==generation)return;
       if(command.type==='invite'){
-        if(!qr||document.hidden)return;
+        if(!qr||document.hidden||epoch!==visibilityEpoch)return;
         if(data.url!==location.origin+'/ambiance.html#'+code||
           typeof data.image!=='string'||!data.image.startsWith('data:image/svg+xml;base64,'))throw Error();
         invitation=data;
@@ -399,7 +399,7 @@ export function mount(getToken,renderNew,copyControl){
           history.replaceState(null,'','?game='+state.kind);
       }
       sessionStorage.setItem(key,code);
-      if(suspended||document.hidden)return;
+      if(suspended||document.hidden||epoch!==visibilityEpoch)return;
       notice.textContent='';
       render(data.state??data);
     }catch(error){
@@ -419,6 +419,10 @@ export function mount(getToken,renderNew,copyControl){
       busy=false;
       const next=pending;
       pending=null;
+      // A response started before hiding can contain cards from an earlier turn.
+      // Refresh only the view, never repeat a submitted action.
+      if(epoch!==visibilityEpoch&&current===generation&&code&&delay===1500&&!suspended&&!document.hidden)
+        return send({type:'liveState'});
       if(next&&current===generation&&delay===1500&&!ended&&!document.hidden)return send(next);
       if(code&&!ended&&!suspended&&!document.hidden&&delay&&current===generation)
         timer=setTimeout(()=>send({type:'liveState'}),delay);
@@ -426,6 +430,7 @@ export function mount(getToken,renderNew,copyControl){
   }
   setInterval(countdown,250);
   function hideTable(){
+    visibilityEpoch++;
     pending=null;
     invitation=null;
     draft={};
