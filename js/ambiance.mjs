@@ -350,6 +350,10 @@ export function mount(getToken,renderNew,copyControl){
     if(v.sent||!['choix','vote'].includes(v.phase)||v.kind==='a-cote'&&v.phase==='vote')draft={};
     renderGame(v,add,button,send,renderNew,draft);
     ended=v.phase==='fin';
+    if(ended&&v.host){
+      add('p','Pour rejouer, ouvre une nouvelle table et partage son nouveau code. L’ancien code permet de revoir les résultats pendant 24 h.');
+      button('Nouvelle table pour la revanche',()=>send({type:'rematch'}));
+    }
     if(ended)button('Retour aux jeux',leave,true);
     previous=signature;
   }
@@ -408,6 +412,10 @@ export function mount(getToken,renderNew,copyControl){
       delay=manual?0:error.status===429?60000:4000;
       notice.textContent=error.status===429?'Trop de tentatives. Patiente une minute.':
         error.status===403?'Action refusée. Vérifie le code, ton pseudo et ta connexion au bar.':'Connexion indisponible.';
+      if(command.type==='rematch'){
+        notice.textContent='Nouvelle table non confirmée. Tes résultats restent disponibles.';
+        return;
+      }
       if(code){
         invitation=null;
         clear();
