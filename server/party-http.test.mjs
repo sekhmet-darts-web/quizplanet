@@ -440,3 +440,30 @@ test('Coller un code ou une invitation locale sans rejoindre automatiquement',()
     assert.equal(paste(raw),'');
   assert.deepEqual(client.calls,[]);
 });
+
+test('Présence volontaire par jeu, sans bloquer le départ ni identifier les retardataires',async t=>{
+  const post=await fixture(t,[],origin);
+  const kind='dilemme';
+  const {code,state}=await post('a',{type:'create',kind,name:'Alice'},201);
+  const signal={type:'ready',code,kind,uid:'a'};
+  await post('X',signal,403);
+  const join={type:'join',code,name:'Bob'};
+  await post('b',join);
+  for(let i=0;i<2;i++)assert.equal((await post('b',signal)).readyCount,1);
+  const host=await post('a',{type:'liveState',code});
+  assert.equal(host.myReady,false);
+  assert.equal(host.readyCount,1);
+  assert.equal(host.expiresAt,state.expiresAt);
+  assert.equal((await post('b',{...signal,type:'unready'})).readyCount,0);
+  await post('b',signal);
+  await post('b',{type:'leave',code});
+  assert.equal((await post('b',join)).myReady,false);
+  assert.equal((await post('a',signal)).readyCount,1);
+  const switched=await post('a',{type:'changeGame',kind:'red-flag',code});
+  assert.equal(switched.readyCount,0);
+  await post('b',signal,403);
+  await post('c',{...join,name:'Cléo'});
+  const play=await post('a',{type:'start',code});
+  assert.equal(play.readyCount,undefined);
+  await post('b',{...signal,kind:'red-flag'},403);
+});

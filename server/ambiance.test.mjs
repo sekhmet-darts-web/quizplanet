@@ -198,3 +198,15 @@ test('Les cinq salons indiquent les places manquantes et comment rouvrir une tab
     assert.ok(screen({...v,names:Array.from('ABCDEFGHIJ')}).find('Table complète.'));
   }
 });
+
+test('Le téléphone confirme sa disponibilité et peut se raviser avant le départ',()=>{
+  const v={kind:'dilemme',phase:'lobby',names:['A','B','C'],readyCount:2,myReady:false};
+  const before=screen(v);
+  assert.ok(before.find('Prêts à jouer · 2 / 3'));
+  before.find('Je suis prêt').click();
+  assert.deepEqual(before.commands,[{type:'ready',kind:v.kind}]);
+  const after=screen({...v,readyCount:3,myReady:true});
+  assert.ok(after.find('Tout le monde est prêt !'));
+  after.find('Je ne suis plus prêt').click();
+  assert.deepEqual(after.commands,[{type:'unready',kind:v.kind}]);
+});
