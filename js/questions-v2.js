@@ -517,4 +517,22 @@ for (const [category, question, choices, correct, level] of expansion34) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion35=[
+  ["Gastronomie","Dans une crêperie bretonne, quelle farine donne son goût à la galette complète traditionnelle ?",["Maïs","Sarrasin","Riz","Châtaigne"],1,1],
+  ["Gastronomie","À Lyon, de quelle couleur sont les pralines qui donnent leur éclat à la tarte locale ?",["Vertes","Bleues","Violettes","Roses"],3,1],
+  ["Gastronomie","Quel village du Pays basque donne son nom au piment rouge que l’on voit sécher sur les façades ?",["Espelette","Rocamadour","Cambo-les-Bains","Saint-Émilion"],0,1],
+  ["Gastronomie","À l’heure du plateau de fromages, quelle région réunit le livarot, le pont-l’évêque et le neufchâtel ?",["L’Auvergne","L’Alsace","La Normandie","La Corse"],2,1],
+  ["Gastronomie","Sur le marché de Nice, tomates, courgettes, aubergines et poivrons finissent ensemble dans la marmite. Quel plat mijote ?",["Une tartiflette","Une ratatouille","Une blanquette","Une choucroute"],1,1],
+  ["Gastronomie","Au comptoir à Nice, la socca arrive brûlante. Quelle farine sert à préparer cette galette ?",["De pois chiches","De lentilles","De maïs","De seigle"],0,3],
+  ["Gastronomie","Sur une pissaladière niçoise, quels petits poissons accompagnent les oignons et les olives ?",["Des sardines","Des harengs","Des éperlans","Des anchois"],3,3],
+  ["Gastronomie","On me propose de la cervelle de canut à l’apéro à Lyon. Quelle est la base de cette spécialité ?",["Du foie de volaille","De la cervelle de veau","Du fromage blanc","Du thon émietté"],2,3],
+  ["Gastronomie","Quel crustacé parfume le beurre de la sauce Nantua servie avec les quenelles de brochet ?",["La langouste","L’écrevisse","Le tourteau","La langoustine"],1,4],
+];
+for (const [category, question, choices, correct, level] of expansion35) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
