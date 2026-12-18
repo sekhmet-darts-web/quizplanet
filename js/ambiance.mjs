@@ -6,14 +6,15 @@ const games={
   'red-flag':'Red Flag'
 };
 
+const rules={
+  'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Tu as 2 min pour chaque étape. Dès que tout le monde a répondu, on passe à la suite. Chaque voix reçue vaut un point.',
+  'grand-bluff':'Deux minutes pour raconter une anecdote, puis 45 secondes pour voter. Un point par personne piégée ou par bonne réponse. Si un vote manque, la manche est annulée.',
+  'qui-de-nous':'Désigne une autre personne à chaque question. La personne qui reçoit le plus de voix en cinq manches gagne.',
+  dilemme:'Choisis ton camp, puis devine celui de la majorité. Un bon pronostic rapporte un point.',
+  'red-flag':'Cinq portraits à juger ensemble. Les votes sont secrets et le verdict est collectif.'
+};
+
 export function renderGame(v,add,button,send,renderNew,draft={}){
-  const rules={
-    'a-cote':'Complète la phrase avec une carte, puis vote pour une autre phrase. Tu as 2 min pour chaque étape. Dès que tout le monde a répondu, on passe à la suite. Chaque voix reçue vaut un point.',
-    'grand-bluff':'Deux minutes pour raconter une anecdote, puis 45 secondes pour voter. Un point par personne piégée ou par bonne réponse. Si un vote manque, la manche est annulée.',
-    'qui-de-nous':'Désigne une autre personne à chaque question. La personne qui reçoit le plus de voix en cinq manches gagne.',
-    dilemme:'Choisis ton camp, puis devine celui de la majorité. Un bon pronostic rapporte un point.',
-    'red-flag':'Cinq portraits à juger ensemble. Les votes sont secrets et le verdict est collectif.'
-  };
   const {round,phase}=v;
   if(phase==='lobby'){
     add('h2',v.names.length+' / 10 à table');
@@ -250,10 +251,20 @@ export function mount(getToken,renderNew,copyControl){
     name.maxLength=30;
     const select=add('select','',add('label','Choisis un jeu'));
     for(const [kind,label] of Object.entries(games))select.add(new Option(label,kind));
-    if(Object.hasOwn(games,requested)){
-      select.value=requested;
-      title.textContent=games[requested];
-      select.onchange=()=>{title.textContent=games[select.value];};
+    if(!invited){
+      if(Object.hasOwn(games,requested))select.value=requested;
+      const preview=add('details','');
+      const summary=add('summary','',preview);
+      add('small','3 à 10 joueurs · Un téléphone par personne · TV facultative',preview);
+      const description=add('p','',preview);
+      function describe(){
+        const label=games[select.value];
+        title.textContent=label;
+        summary.textContent='Règles du jeu · '+label;
+        description.textContent=rules[select.value];
+      }
+      select.onchange=describe;
+      describe();
     }
     function submit(create){
       name.value=name.value.trim();
