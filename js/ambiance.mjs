@@ -206,6 +206,14 @@ export function roomKey(game){
   return Object.hasOwn(games,game)?'qp-ambiance-'+game:'qp-ambiance';
 }
 
+export function remainingTime(ms){
+  const seconds=Math.max(0,Math.ceil(ms/1000));
+  const minutes=Math.floor(seconds/60);
+  const rest=seconds%60;
+  const label=minutes+' min '+String(rest).padStart(2,'0')+' s';
+  return seconds===0?'Temps écoulé':seconds<=10?'⏳ '+rest+' s':label;
+}
+
 export function mount(getToken,renderNew,copyControl){
   const area=document.querySelector('#play'),title=document.querySelector('#title');
   const notice=document.querySelector('#notice'),room=document.querySelector('#room');
@@ -320,7 +328,9 @@ export function mount(getToken,renderNew,copyControl){
     add('p','Partage ce lien uniquement avec tes invités.',box);
   }
   function countdown(){
-    if(clock)clock.textContent=Math.max(0,Math.ceil((deadline-Date.now()-offset)/1000))+' s';
+    if(!clock)return;
+    const label=remainingTime(deadline-Date.now()-offset);
+    if(clock.textContent!==label)clock.textContent=label;
   }
   function render(v){
     const signature=JSON.stringify(v);
@@ -336,6 +346,7 @@ export function mount(getToken,renderNew,copyControl){
     if(deadline!=null){
       if(v.phase==='lobby')add('small',v.locked?'Fermeture du salon dans':'Invitation valable encore');
       clock=add('time','');
+      clock.setAttribute?.('role','timer');
       countdown();
     }
     if(eligible){
