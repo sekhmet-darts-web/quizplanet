@@ -97,7 +97,18 @@ export const situations = Object.freeze([
   'Mon pote ne se rappelle plus son discours de mariage. Il a quand même remercié ___ trois fois.',
   'En terrasse, le serveur a crié « Ne bougez plus ! » avant de retirer ___ de mon dos.',
   'Le guitariste a cassé un médiator. Au premier rang, quelqu’un lui a tendu ___.',
-  'Le GPS indique que je suis arrivé au bar. Pour entrer, je dois encore enjamber ___.'
+  'Le GPS indique que je suis arrivé au bar. Pour entrer, je dois encore enjamber ___.',
+
+  'Le patron a enfin traduit le gribouillis sur mon ardoise. Apparemment, je lui dois ___.',
+  'Au concours de mime du bar, j’ai quatre secondes pour faire deviner ___.',
+  'Dans le silence du premier slow, on a tous entendu mon père réclamer ___.',
+  'Le serveur a promis de garder le secret. Sur le ticket, il a juste marqué « ___ ».',
+  'Pour la photo du calendrier des habitués, j’ai posé nu derrière ___.',
+  'La nouvelle tireuse a trois positions. Blonde, ambrée et ___.',
+  'Au fond de mon café, ma tante a vu mon avenir. Je finis mes jours avec ___.',
+  'Au comptoir, on a parié que je pouvais faire tenir ___ en équilibre sur mon menton.',
+  'À la sortie du bar, le chauffeur du taxi a refusé de prendre ___ sur ses genoux.',
+  'Pour le dernier rappel, le public a allumé les lampes des téléphones. Mamie a brandi ___.'
 ]);
 
 export const repliques = Object.freeze([
