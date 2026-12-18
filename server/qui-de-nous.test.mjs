@@ -138,3 +138,41 @@ test('Qui de nous — bilan personnel des premières places sans bulletins ni ma
   first.personalResult.leads.pop();
   assert.deepEqual(game.phone('private0').personalResult,{leads});
 });
+
+test('Qui de nous — deux tables avec les mêmes identifiants, reprise et palmarès séparés sur cinq manches',()=>{
+  const a=fixture(),b=fixture();
+  for(let round=1;round<=5;round++){
+    a.vote(0,1,round);
+    b.vote(1,2,round);
+    for(const [table,seat] of [[a,0],[b,1]]){
+      const tv=table.display();
+      assert.equal(tv.round,round);
+      assert.equal(tv.received,1);
+      assert.doesNotMatch(JSON.stringify(tv),/private|"(?:ballots|totals|target|seat|sent|personalResult)":/);
+      const resumed=table.phone(players[seat].uid);
+      assert.deepEqual(resumed,{...tv,seat,sent:true,canAdvance:false});
+      assert.equal(table.phone(players[1-seat].uid).sent,false);
+      assert.throws(()=>table.vote(seat,3,round),/Vote refusé/);
+    }
+    const waiting=b.phone('private1');
+    for(const i of [1,2,3])a.vote(i,0,round);
+    assert.deepEqual(a.display().totals,[3,1,0,0]);
+    if(round<5)a.act('private0',{type:'suite',round});
+    assert.deepEqual(b.phone('private1'),waiting);
+    const advanced=a.display();
+    for(const i of [0,2,3])b.vote(i,1,round);
+    assert.deepEqual(b.display().totals,[0,3,1,0]);
+    if(round<5)b.pass(8000);
+    assert.deepEqual(a.display(),advanced);
+  }
+  for(const [table,winner,scores] of [[a,'Anna',[15,5,0,0]],[b,'Bob',[0,15,5,0]]]){
+    const tv=table.display();
+    assert.equal(tv.phase,'fin');
+    assert.deepEqual(tv.scores,scores);
+    assert.deepEqual(tv.winners,[winner]);
+    assert.deepEqual(tv.highlights.map(h=>h.leaders),Array.from({length:5},()=>[winner]));
+    assert.doesNotMatch(JSON.stringify(tv),/private|"(?:ballots|personalResult|seat|sent)":/);
+    for(const {uid,name} of players)
+      assert.equal(table.phone(uid).personalResult.leads.length,name===winner?5:0);
+  }
+});
