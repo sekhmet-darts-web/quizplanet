@@ -3,21 +3,24 @@ import assert from 'node:assert/strict';
 import {aCote} from './a-cote.mjs';
 import {situations,repliques} from './a-cote-cartes.mjs';
 const players=Array.from({length:10},(_,i)=>({uid:'private-'+i,name:'Joueur '+i}));
-test('100 situations et 210 répliques distinctes',()=>{
-  for(const [list,count] of [[situations,100],[repliques,210]]){
+test('100 situations et 230 répliques distinctes',()=>{
+  for(const [list,count] of [[situations,100],[repliques,230]]){
     assert.equal(list.length,count);
     assert.equal(new Set(list.map(s=>s.normalize('NFKC').trim().toLowerCase().replace(/[\p{P}\s]+/gu,' '))).size,count);
     assert.ok(list.every(s=>s.trim()&&s.split('___').length===(list===situations?2:1)));
   }
 });
 test('les phrases complètes restent courtes et sans saut de ligne sur téléphone',()=>{
+  const phrases=new Set();
   for(const prompt of situations){
     for(const card of repliques){
       const line=prompt.replace('___',card);
+      phrases.add(line.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]+/gu,' '));
       assert.ok(line.length<=180,line);
       assert.doesNotMatch(line,/[\r\n]|___/);
     }
   }
+  assert.equal(phrases.size,situations.length*repliques.length);
 });
 test('chaque réplique peut remplir un blanc sans accord ni ponctuation finale',()=>{
   for(const line of repliques){
