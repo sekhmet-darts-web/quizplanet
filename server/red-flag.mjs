@@ -86,7 +86,22 @@ export const talents = Object.freeze([
   'gagne au jeu des sept erreurs avant même que le café arrive',
   'fait rentrer le parasol dans sa housse du premier coup',
   'sait écrire ton prénom à l’envers sur la vitre embuée du café',
-  'te retrouve le code du dernier niveau de ton jeu vidéo de 1994'
+  'te retrouve le code du dernier niveau de ton jeu vidéo de 1994',
+  'remet ton vieux flipper à niveau avec deux pièces de dix centimes',
+  'fait une boule à facettes avec les CD rayés de ta première voiture',
+  'sait faire tourner un plateau de bar sur un doigt en dansant le twist',
+  'te recoud un bouton de chemise avec le fil d’un sachet de thé',
+  'gagne des parties gratuites au juke-box en réparant le monnayeur pour le patron',
+  'sait faire passer un canapé dans la cage d’escalier sans retirer les pieds',
+  'te fabrique une broche de festival avec une capsule et une épingle',
+  'reconnaît le marchand de glaces à la mélodie bien avant le reste du camping',
+  'retrouve le chemin du gîte en suivant les clochers sur une vieille carte routière',
+  'peut accorder une guitare en se fiant à la tonalité du téléphone fixe',
+  'te refait la piste de danse du bal de promo en miniature avec des sucres',
+  'fait sauter les bouchons de fête pile sur le dernier coup de minuit',
+  'sait lire le menu à la craie même après une averse sur la terrasse',
+  'récupère le médiator tombé dans la guitare en une seule secousse',
+  'fait repartir ton baladeur en nettoyant les contacts avec une gomme'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -173,7 +188,22 @@ export const quirks = Object.freeze([
   'garde la dernière part de quiche sous clé dans le coffre de l’hôtel',
   'te fait écouter toutes les sonneries de son premier portable à chaque réveillon',
   'demande au DJ de dédicacer la prochaine chanson à son contrôle technique',
-  'note les heures supplémentaires de son poisson rouge quand il nage après minuit'
+  'note les heures supplémentaires de son poisson rouge quand il nage après minuit',
+  'garde son casque de scooter pour avoir de l’écho au karaoké',
+  'demande au serveur de dessiner la frontière entre vos deux moitiés de planche',
+  'prend un ticket au rayon charcuterie juste pour entendre son numéro',
+  'range sa petite monnaie dans un classeur de cartes à collectionner',
+  'exige de rejouer le premier rendez-vous pour améliorer son entrée',
+  'apporte sa propre piste de rire pour les repas de famille',
+  'te donne rendez-vous en indiquant le numéro de page de son agenda de 1998',
+  'essaie de tourner la carte des desserts en mode paysage avec deux doigts',
+  'arrête la musique à chaque refrain pour traduire les paroles en latin',
+  'fait semblant de changer les vitesses sur le tapis roulant du supermarché',
+  'demande un reçu pour chaque pièce lancée dans une fontaine',
+  'signe les cartes postales avec la date de péremption de son yaourt',
+  'attend le dernier slow de la soirée pour te présenter son conseiller bancaire',
+  'remplace toutes les photos de famille par des captures de son meilleur score au démineur',
+  'réclame un supplément de mousse sur son jus de tomate'
 ]);
 
 function sample(items){
