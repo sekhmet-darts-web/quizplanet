@@ -77,7 +77,23 @@ const pairs=[
 
   ['Toupie','Yo-yo'], ['Pâte à modeler','Pâte à sel'],
   ['Stylo plume','Stylo à bille'], ['Diapositive','Négatif photo'],
-  ['Carnet de correspondance','Cahier de textes']
+  ['Carnet de correspondance','Cahier de textes'],
+
+  ['Mojito','Margarita'], ['Cidre','Vin chaud'],
+  ['Bière blonde','Bière brune'], ['Lait frappé','Chocolat chaud'],
+  ['Théière','Cafetière'],
+
+  ['Ketchup','Mayonnaise'], ['Nachos','Tacos'],
+  ['Camembert','Roquefort'], ['Caramel au beurre salé','Pâte à tartiner'],
+  ['Crème brûlée','Flan au caramel'],
+
+  ['Carton jaune','Carton rouge'], ['Penalty','Coup franc'],
+  ['Maillot de foot','Écharpe de supporter'], ['Tribunes','Loge VIP'],
+  ['Coup d’envoi','Coup de sifflet final'],
+
+  ['Perruque','Fausse moustache'], ['Confettis','Serpentins'],
+  ['Soirée pyjama','Bal masqué'], ['Canon à mousse','Machine à fumée'],
+  ['Feu d’artifice','Spectacle de drones']
 ];
 
 // One cycle per service instance, shared across tables. Commit only after
