@@ -2,6 +2,9 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+479:{"status":"verified","source":"https://www.gaumont.com/fr/film/les-tontons-flingueurs","explanation":"Georges Lautner adapte le roman Grisbi or not grisbi d’Albert Simonin. Les répliques du film sont signées Michel Audiard.","checkedAt":"2026-12-18"},
+500:{"status":"verified","source":"https://www.gaumont.com/fr/film/le-diner-de-cons","explanation":"Francis Veber réalise Le Dîner de cons. Pierre Brochant invite le passionné de maquettes François Pignon pour se moquer de lui.","checkedAt":"2026-12-18"},
+509:{"status":"verified","source":"https://www.cinematheque.fr/film/la-grande-vadrouille-50401","explanation":"Dans La Grande Vadrouille de Gérard Oury, Louis de Funès joue Lefort et Bourvil joue Bouvet. Le film sort en 1966.","checkedAt":"2026-12-18"},
 91:{"status":"verified","source":"https://www.spain.info/export/sites/segtur/.content/Folletos/folletos/Gastronomia_Frances_A4_Final_Web.pdf#page=11","explanation":"La paella valencienne est une spécialité espagnole à base de riz et de produits du terroir de Valence.","checkedAt":"2026-12-17"},
 334:{"status":"verified","source":"https://www.visitportugal.com/pt-pt/NR/exeres/46D7AB44-1F59-4FAA-8340-EEEE969438B2","explanation":"Les pastéis de Belém sont une version portugaise des pastéis de nata. Leur pâte feuilletée renferme une crème dont la recette reste secrète.","checkedAt":"2026-12-17"},
 356:{"status":"verified","source":"https://www.vie-publique.fr/files/rapport/pdf/054000665.pdf#page=73","explanation":"Le soulèvement militaire du 25 avril 1974 ouvre au Portugal une période de transition et de décolonisation.","checkedAt":"2026-12-17"},

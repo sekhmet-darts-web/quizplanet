@@ -236,3 +236,7 @@ Les 885 premières entrées et difficultés sont conservées. Le plan passe de 2
 ## 17 décembre 2026 — trois questions ibériques
 
 Les questions 91, 334 et 356, repérées dans les groupes de choix communs, portent sur des faits distincts. Les formulations précisent la région de Valence, la spécialité de Belém et le 25 avril. Les fiches citent les extraits indexés consultés sur Spain.info, Visit Portugal et Vie publique. Aucune modification des choix, réponses, niveaux ou identifiants. Le total reste de 806 actives et 89 archives, avec 429 vérifiées et 377 en attente.
+
+## 18 décembre 2026 — trois comédies françaises
+
+Les fiches de Gaumont permettent de distinguer la réalisation des dialogues pour Les Tontons flingueurs (479) et de replacer les maquettes de François Pignon dans Le Dîner de cons (500). Le générique de La Grande Vadrouille (509) a été contrôlé auprès de la Cinémathèque française. Les trois questions conservent leurs identifiants, choix, solutions et niveaux. Chaque fiche porte sa source et sa date de consultation. Le catalogue garde 806 actives et 89 archives. Parmi les actives, 432 sont vérifiées et 374 restent en attente.
