@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {renderGame} from '../js/ambiance.mjs';
+import {renderGame,remainingTime} from '../js/ambiance.mjs';
 
 function screen(v){
   const commands=[],nodes=[];
@@ -209,4 +209,15 @@ test('Le téléphone confirme sa disponibilité et peut se raviser avant le dép
   assert.ok(after.find('Tout le monde est prêt !'));
   after.find('Je ne suis plus prêt').click();
   assert.deepEqual(after.commands,[{type:'unready',kind:v.kind}]);
+});
+
+test('Chrono mobile · minutes, dix dernières secondes et attente du serveur',()=>{
+  assert.equal(remainingTime(120000),'2 min 00 s');
+  assert.equal(remainingTime(61000),'1 min 01 s');
+  assert.equal(remainingTime(59999),'1 min 00 s');
+  assert.equal(remainingTime(10001),'0 min 11 s');
+  assert.equal(remainingTime(10000),'⏳ 10 s');
+  assert.equal(remainingTime(1),'⏳ 1 s');
+  assert.equal(remainingTime(0),'Temps écoulé');
+  assert.equal(remainingTime(-2000),'Temps écoulé');
 });
