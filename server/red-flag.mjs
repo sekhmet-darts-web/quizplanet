@@ -71,7 +71,12 @@ export const talents = Object.freeze([
   'te donne confiance pour monter sur scène le soir du tremplin rock',
   'transforme une vieille palette en bar de jardin en une matinée',
   'sait faire passer le hoquet avant la fin du premier couplet',
-  'déniche ton parfum de glace préféré même en plein mois de janvier'
+  'déniche ton parfum de glace préféré même en plein mois de janvier',
+  'te refait le plan du labyrinthe de la fête foraine sur un sous-bock',
+  'réussit à décoller une vignette de foot sans arracher la page de ton album',
+  'fait sonner tout un orchestre avec huit bouteilles et une petite cuillère',
+  'rembobine une cassette au crayon jusqu’au début exact de ton slow préféré',
+  'te dessine un lion dans la mousse du café avec un cure-dent'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -143,7 +148,12 @@ export const quirks = Object.freeze([
   'organise les disputes en trois manches gagnantes',
   'essaie tous les stylos du magasin en écrivant ton numéro de téléphone',
   'ne mange les bonbons que par ordre alphabétique de parfum',
-  'met son réveil vingt minutes plus tôt pour te raconter sa nuit'
+  'met son réveil vingt minutes plus tôt pour te raconter sa nuit',
+  'gratte les étiquettes des bouteilles pour en faire des confettis dans ton sac',
+  'imite le bruit du modem des années 90 quand tu demandes le code du Wi-Fi',
+  'insiste pour compter les points du billard en francs puis en euros',
+  'fait circuler un livre d’or à la fin de chaque tournée',
+  'te laisse un message sur le répondeur pour te dire de ne pas écouter le précédent'
 ]);
 
 function sample(items){
