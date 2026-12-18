@@ -26,7 +26,7 @@ function phone(uid,url,storage=new Map(),hash='',transport=fetch){
   const document={querySelector:q=>nodes[q],createElement:t=>new Element(t),
     addEventListener(type,fn){this[type]=fn;}};
   let work;
-  const ctx={document,location:{hash},history:{replaceState(){}},window:{prompt:()=> 'Béatrice',confirm:()=>true,addEventListener(){}},
+  const ctx={document,location:{hash,origin:"https://quiz.example"},history:{replaceState(){}},window:{prompt:()=> 'Béatrice',confirm:()=>true,addEventListener(){}},
     Option:class{constructor(label,value,_,selected){Object.assign(this,{value,selected});}},
     sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},setTimeout(fn,ms){timers.set(fn,ms);return fn;},clearTimeout(fn){timers.delete(fn);},
@@ -253,4 +253,45 @@ test('Sur téléphone, départ et fermeture effacent le code et arrêtent le sui
     assert.ok(!client.text().includes(code));
     assert.equal(client.polling(),false);
   }
+});
+
+test('Le partage refuse un lien hors de la table ou une image externe',async()=>{
+  const link='https://quiz.example/comptoir.html#123456';
+  const image='data:image/svg+xml;base64,PHN2Zy8+';
+  for(const payload of [{link:link+'7',image},{link:link.replace('quiz','autre'),image},
+    {link,image:'https://quiz.example/qr.svg'}]){
+    const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async(_,opts)=>
+      Response.json(JSON.parse(opts.body).type==='invite'?payload:
+        {phase:'lobby',host:true,remote:true,canInvite:true,names:['A']}));
+    await p.ready();
+    p.button('Afficher mon QR code').onclick();
+    await p.ready();
+    assert.equal(p.inviteLink(),undefined);
+    assert.doesNotMatch(p.text(),/Masquer mon QR/);
+  }
+});
+
+test('Le retour au premier plan ne dévoile pas une invitation en attente',async()=>{
+  let release;
+  const waiting=new Promise(resolve=>{release=resolve;});
+  const p=phone('a','https://quiz.example',new Map([['qp-comptoir','123456']]),'',async(_,opts)=>{
+    if(JSON.parse(opts.body).type==='invite'){
+      await waiting;
+      return Response.json({link:'https://quiz.example/comptoir.html#123456',image:'data:image/svg+xml;base64,PHN2Zy8+'});
+    }
+    return Response.json({phase:'lobby',host:true,remote:true,canInvite:true,names:['A']});
+  });
+  await p.ready();
+  p.button('Afficher mon QR code').onclick();
+  const request=p.ready();
+  p.document.hidden=true;
+  p.document.visibilitychange();
+  p.document.hidden=false;
+  p.document.visibilitychange();
+  release();
+  await request;
+  assert.equal(p.inviteLink(),undefined);
+  await p.poll();
+  await p.click('Afficher mon QR code');
+  assert.equal(p.inviteLink(),'https://quiz.example/comptoir.html#123456');
 });
