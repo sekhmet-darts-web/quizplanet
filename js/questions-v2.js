@@ -552,4 +552,19 @@ for (const [category, question, choices, correct, level] of expansion36) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion37=[
+  ["Nature","Entre les tentacules de quel animal le poisson-clown trouve-t-il refuge ?",["Une méduse","Une anémone de mer","Un calmar","Une seiche"],1,1],
+  ["Nature","Sur la plage, une coquille d’escargot se met à courir sur des pattes. Quel crustacé a emménagé ?",["Une crevette","Une langoustine","Un homard","Un bernard-l’ermite"],3,1],
+  ["Nature","Si une pieuvre géante du Pacifique enfile un bracelet par bras, combien lui en faut-il ?",["Huit","Six","Dix","Douze"],0,1],
+  ["Nature","Dans un récif, le corail vivant appartient à quel règne ?",["Les végétaux","Les champignons","Les animaux","Les bactéries"],2,1],
+  ["Nature","Quel cétacé porte une robe noire et blanche avec une grande tache claire près de chaque œil ?",["Le cachalot","L’orque","Le rorqual bleu","Le narval"],1,1],
+  ["Nature","Gris à la naissance, de quelle couleur devient généralement le béluga adulte ?",["Noir","Rose","Brun","Blanc"],3,1],
+];
+for (const [category, question, choices, correct, level] of expansion37) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
