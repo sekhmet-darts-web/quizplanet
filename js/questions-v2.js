@@ -502,4 +502,19 @@ for (const [category, question, choices, correct, level] of expansion33) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion34=[
+  ["Culture","Soirée karaoké au village d’Astérix. Quel barde risque de monopoliser le micro ?",["Abraracourcix","Assurancetourix","Cétautomatix","Ordralfabétix"],1,1],
+  ["Culture","Dans Spirou et Fantasio, quel animal est Spip ?",["Un écureuil","Un furet","Un hamster","Un raton laveur"],0,1],
+  ["Culture","Dans Boule et Bill, de quelle race est le chien aux grandes oreilles ?",["Beagle","Caniche","Teckel","Cocker"],3,1],
+  ["Culture","Quel sorcier rêve de capturer les Schtroumpfs avec son chat Azraël ?",["Merlin","Jafar","Gargamel","Voldemort"],2,1],
+  ["Culture","Dans Objectif Lune, quelles couleurs forment le damier de la fusée expérimentale X-FLR 6 ?",["Rouge et blanc","Bleu et blanc","Noir et jaune","Rouge et noir"],0,3],
+  ["Culture","Dans Boule et Bill, quel prénom porte la tortue dont Bill raffole ?",["Joséphine","Caroline","Marceline","Clémentine"],1,3],
+];
+for (const [category, question, choices, correct, level] of expansion34) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
