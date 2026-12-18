@@ -48,6 +48,17 @@ export function mount(getToken,copyControl){
     const pin=input('Code de la table');
     pin.inputMode='numeric';
     pin.maxLength=6;
+    // Read the complete invitation before the six-character limit truncates it.
+    pin.onpaste=event=>{
+      if(!event.clipboardData)return;
+      event.preventDefault();
+      const raw=event.clipboardData.getData('text/plain').trim();
+      const prefix=location.origin+'/comptoir.html#';
+      const digits=raw.startsWith(prefix)?raw.slice(prefix.length):raw.replace(/^(\d{3})[\s-]+(\d{3})$/,'$1$2');
+      const valid=/^[0-9]{6}$/.test(digits);
+      pin.value=valid?digits:'';
+      notice.textContent=valid?'':'Colle les six chiffres ou le lien d’invitation de cette table.';
+    };
     pin.pattern='[0-9]{6}';
     if(invited)pin.value=invited;
     button('Rejoindre',()=>submit('join'),true);
