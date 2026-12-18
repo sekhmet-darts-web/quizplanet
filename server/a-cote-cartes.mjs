@@ -119,7 +119,18 @@ export const situations = Object.freeze([
   'En plein solo de batterie, le vigile a dû évacuer ___ sur une civière.',
   'Le jour du déménagement, on a descendu ___ par la fenêtre avec deux draps.',
   'La dernière fois que j’ai dit « surprise », les pompiers ont dû découper ___.',
-  'Sur le répondeur du bar, après le bip, on entend ___ pendant six minutes.'
+  'Sur le répondeur du bar, après le bip, on entend ___ pendant six minutes.',
+
+  'Au Sekhmet, le sphinx te laisse entrer si tu lui expliques ___.',
+  'Le sommelier a reniflé mon verre et annoncé des notes de pêche, de vanille et, en fin de bouche, ___.',
+  'Le chien du patron ne rapporte jamais la balle. Ce soir, il a rapporté ___.',
+  'À force de faire des signes au serveur, j’ai acheté ___ aux enchères.',
+  'Le mentaliste m’a demandé de faire le vide. Je n’arrivais pas à chasser ___ de ma tête.',
+  'J’ai demandé au DJ de passer un truc pour faire partir les gens. Il a fait défiler ___ sur écran géant.',
+  'Dans le photomaton du bar, le quatrième flash a immortalisé ___.',
+  'À la soirée déguisée, ma mère m’a reconnu malgré ___.',
+  'Quand j’ai annoncé que j’arrêtais de fumer, toute la terrasse m’a offert ___.',
+  'La serveuse a réussi à écrire mon prénom dans la mousse. Pour le tréma, elle a utilisé ___.'
 ]);
 
 export const repliques = Object.freeze([
@@ -395,5 +406,27 @@ export const repliques = Object.freeze([
   'un poisson pané carré élevé dans un bac à glaçons',
   'une autruche qui baisse la tête sur toutes les photos de groupe',
   'le diable qui a servi à monter le piano au huitième étage',
-  'une moule qui a demandé sa frite en mariage'
+  'une moule qui a demandé sa frite en mariage',
+
+  'un client qui fait livrer son courrier à la table six',
+  'un cendrier plein de numéros de téléphone écrits sur des filtres',
+  'la feuille de match signée par les deux capitaines et le chien',
+  'un habitué qui répond « présent » quand on appelle le numéro de sa table',
+  'une paire de lunettes pour lire les ingrédients écrits sous la canette',
+  'le bouchon de champagne qui a éteint le lustre',
+  'une bretelle de salopette qui a claqué en plein slow',
+  'une pyramide de Gizeh en portions de fromage fondu',
+  'le client qui vient de comprendre le jeu de mots du nom du bar',
+  'un tireur de fléchettes sponsorisé par le plaquiste du quartier',
+
+  'un bassiste qu’on a oublié de débrancher hier soir',
+  'la légende du gars qui a rendu le stylo du serveur',
+  'un décaféiné servi dans une tasse qui tremble',
+  'la télécommande du bar cachée dans une baguette de pain',
+  'un vieux ticket de vestiaire qui donne droit à un blouson en jean de 1987',
+  'le seul bouton de ma chemise qui tient encore après la raclette',
+  'une bouteille de sirop qui colle au plafond depuis la pendaison de crémaillère',
+  'un joueur de baby-foot qui a fait floquer son prénom sur sa veste',
+  'le sandwich de la route mangé avant de quitter le parking',
+  'une chorégraphie apprise en regardant le reflet du cours de zumba d’en face'
 ]);
