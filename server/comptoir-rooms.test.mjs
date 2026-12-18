@@ -239,3 +239,30 @@ test('Prêts au Comptoir · état individuel facultatif, isolé et restauré',()
   assert.equal('readyCount' in started,false);
   assert.throws(()=>restored.act(code,'b',{type:'ready'}));
 });
+
+test('Revanche · seul l’hôte, nouveau salon privé, réponse perdue et ancien résultat',()=>{
+  const {api,code,store,view,elapse,verdict}=fixture();
+  const replay={type:'rematch',name:'Intrus'};
+  assert.throws(()=>api.act(code,'a',replay));
+  verdict(null);
+  elapse(8000);
+  verdict(null);
+  const old=view();
+  assert.throws(()=>api.act(code,'b',replay));
+  assert.throws(()=>api.act(code,'a',replay),/rate limited/);
+  elapse(22000);
+  const next=api.act(code,'a',replay);
+  assert.notEqual(next.code,code);
+  assert.deepEqual(next.state.names,['Alice']);
+  assert.equal(next.state.remote,true);
+  assert.equal(next.state.readyCount,0);
+  assert.throws(()=>api.read(next.code,'b'));
+  assert.deepEqual(view(),old);
+  assert.equal(old.canRematch,undefined);
+  assert.equal(api.read(code,'b').canRematch,undefined);
+  const recovered=comptoirRooms({...config,store:new RoomStore(store.snapshot()),clock:()=>32000});
+  assert.deepEqual(recovered.act(code,'a',replay),next);
+  api.act(next.code,'a',{type:'cancel'});
+  assert.throws(()=>api.act(code,'a',replay));
+  assert.equal(store.codes().length,2);
+});
