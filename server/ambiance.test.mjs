@@ -178,3 +178,23 @@ test('Seul l’hôte voit la commande pour fermer et rouvrir les inscriptions',(
   assert.ok(!guest.find('Rouvrir les inscriptions'));
   assert.ok(guest.nodes.some(n=>n.text.startsWith('Inscriptions fermées')));
 });
+
+test('Les cinq salons indiquent les places manquantes et comment rouvrir une table bloquée',()=>{
+  for(const kind of ['a-cote','grand-bluff','qui-de-nous','dilemme','red-flag']){
+    const v={kind,phase:'lobby',names:['A'],host:true};
+    assert.ok(screen(v).find('Il manque deux personnes pour jouer.'));
+    v.names.push('B');
+    v.locked=true;
+    const host=screen(v);
+    assert.ok(host.find('Il manque une personne pour jouer.'));
+    assert.ok(host.find('Rouvre les inscriptions pour compléter la table.'));
+    host.find('Rouvrir les inscriptions').click();
+    assert.deepEqual(host.commands,[{type:'unlock'}]);
+    const guest=screen({...v,host:false});
+    assert.ok(guest.find('Demande à l’hôte de rouvrir les inscriptions.'));
+    assert.ok(!guest.find('Rouvrir les inscriptions'));
+    v.names.push('C');
+    assert.ok(!screen(v).find('Rouvre les inscriptions pour compléter la table.'));
+    assert.ok(screen({...v,names:Array.from('ABCDEFGHIJ')}).find('Table complète.'));
+  }
+});
