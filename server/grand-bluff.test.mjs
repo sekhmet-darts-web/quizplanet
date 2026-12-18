@@ -112,8 +112,8 @@ test('tables isolées, commandes périmées, récupération du téléphone et ex
   assert.equal(other.phone('private0').score,0);
 });
 
-test('au moins 95 amorces courtes et distinctes pour le téléphone',()=>{
-  assert.ok(inspirations.length>=95);
+test('au moins 100 amorces courtes et distinctes pour le téléphone',()=>{
+  assert.ok(inspirations.length>=100);
   const normalized=inspirations.map(line=>line.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,''));
   assert.equal(new Set(normalized).size,inspirations.length);
   for(const line of inspirations){
