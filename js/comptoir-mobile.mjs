@@ -93,6 +93,7 @@ export function mount(getToken,copyControl){
   function render(v){
     conceal();
     conceal=()=>{};
+    const priorInvite=invitation;
     invitation=null;
     area.replaceChildren();
     room.textContent='TABLE '+code;
@@ -103,6 +104,12 @@ export function mount(getToken,copyControl){
       add('strong',code);
       add('p',v.remote?'Sur invitation, même à distance.':'Accès sur place uniquement.');
       add('p',v.names.length+' à table · '+v.names.join(' · '));
+      if(Number.isInteger(v.readyCount)){
+        add('p',v.names.length>=4&&v.readyCount===v.names.length?'Tout le monde est prêt !':
+          'Prêts à jouer · '+v.readyCount+' / '+v.names.length);
+        button(v.myReady?'Je ne suis plus prêt':'Je suis prêt',
+          ()=>send({type:v.myReady?'unready':'ready'}),true);
+      }
       if(v.myName)button('Modifier mon pseudo',()=>{
         const name=window.prompt('Ton pseudo · 30 caractères maximum',v.myName)?.trim().normalize('NFC');
         if(!name||name===v.myName)return;
@@ -118,14 +125,22 @@ export function mount(getToken,copyControl){
       const missing=4-v.names.length;
       if(missing>0)add('p',missing===1?'Il manque une personne.':'Il manque '+missing+' personnes.').className='step';
       if(!v.locked&&v.canInvite&&v.host&&v.remote){
-        invitation=add('div','');
-        const show=button('Afficher mon QR code',()=>{
-          if(invitation.querySelector('img')){
-            invitation.replaceChildren();
-            show.textContent='Afficher mon QR code';
-          }else send({type:'invite'});
-        },true);
-        invitation.show=show;
+        // Keep the host's visible QR while players join or signal readiness.
+        if(priorInvite?.roomCode===code&&priorInvite.querySelector('img')){
+          invitation=priorInvite;
+          area.append(invitation);
+          area.append(invitation.show);
+        }else{
+          invitation=add('div','');
+          invitation.roomCode=code;
+          const show=button('Afficher mon QR code',()=>{
+            if(invitation.querySelector('img')){
+              invitation.replaceChildren();
+              show.textContent='Afficher mon QR code';
+            }else send({type:'invite'});
+          },true);
+          invitation.show=show;
+        }
       }
       if(v.host){
         const select=add('select','',add('label','Durée par indice'));
