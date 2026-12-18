@@ -200,7 +200,7 @@ export function mount(getToken,renderNew,copyControl){
   }
   let invitation=null,qr=null;
   let draft={};
-  let generation=0,ended=false,pending;
+  let generation=0,ended=false,pending,suspended=false;
   function add(tag,text,parent=area){
     const el=document.createElement(tag);
     el.textContent=text;
@@ -314,7 +314,7 @@ export function mount(getToken,renderNew,copyControl){
     previous=signature;
   }
   async function send(command){
-    if(document.hidden)return;
+    if(suspended||document.hidden)return;
     if(busy){
       if(busy==='liveState'&&command.type!=='liveState'&&!pending)pending=command;
       return;
@@ -357,7 +357,7 @@ export function mount(getToken,renderNew,copyControl){
           history.replaceState(null,'','?game='+state.kind);
       }
       sessionStorage.setItem(key,code);
-      if(document.hidden)return;
+      if(suspended||document.hidden)return;
       notice.textContent='';
       render(data.state??data);
     }catch(error){
@@ -378,14 +378,30 @@ export function mount(getToken,renderNew,copyControl){
       const next=pending;
       pending=null;
       if(next&&current===generation&&delay===1500&&!ended&&!document.hidden)return send(next);
-      if(code&&!ended&&!document.hidden&&delay&&current===generation)
+      if(code&&!ended&&!suspended&&!document.hidden&&delay&&current===generation)
         timer=setTimeout(()=>send({type:'liveState'}),delay);
     }
   }
   setInterval(countdown,250);
+  function hideTable(){
+    pending=null;
+    invitation=null;
+    draft={};
+    if(code)clear();
+  }
   document.addEventListener('visibilitychange',()=>{
-    if(document.hidden){pending=null;invitation=null;draft={};if(code)clear();}
+    if(document.hidden)hideTable();
     else if(code)send({type:'liveState'});
+  });
+  // A browser can cache the document without first reporting visibilitychange.
+  window.addEventListener('pagehide',()=>{
+    suspended=true;
+    hideTable();
+  });
+  window.addEventListener('pageshow',event=>{
+    if(!event.persisted)return;
+    suspended=false;
+    if(code&&!document.hidden)return send({type:'liveState'});
   });
   if(code)send({type:'liveState'});
   else enter();
