@@ -129,6 +129,17 @@ test('quatre clients mobiles simulés, reconnexion, spectateur et victoire sans 
     assert.match(p.text(),/Victoire · Pilier de bar/);
     assert.deepEqual([...p.storage.values()],store.codes());
   }
+  const old=store.codes()[0];
+  const replay='Nouvelle table pour la revanche';
+  assert.ok(!clients.b.button(replay));
+  now+=30000;
+  await clients.a.click(replay);
+  assert.equal(store.codes().length,2);
+  assert.notEqual(clients.a.storage.get('qp-comptoir'),old);
+  assert.equal(clients.b.storage.get('qp-comptoir'),old);
+  assert.ok(clients.a.button('Afficher mon QR code'));
+  assert.match(clients.a.text(),/1 à table/);
+  assert.doesNotMatch(clients.a.text(),/Guitare|Ukulélé/);
 });
 
 test('une nouvelle invitation préremplit le code sans rejoindre ni écraser la table précédente',()=>{
@@ -375,4 +386,27 @@ test('Autre invitation · retrouver la table précédente en lecture seule',asyn
   assert.deepEqual(calls,[{type:'liveState',code:'004321'}]);
   assert.equal(storage.get('qp-comptoir'),'004321');
   assert.doesNotMatch(p.text(),/123456/);
+});
+
+test('Revanche · conserver le résultat sur coupure et remplacer le code après confirmation',async()=>{
+  const storage=new Map([['qp-comptoir','123456']]);
+  let attempts=0;
+  const p=phone('a','https://quiz.example',storage,'',async(_,opts)=>{
+    const body=JSON.parse(opts.body);
+    assert.equal(body.code,'123456');
+    if(body.type==='liveState')return Response.json({phase:'finished',roundNumber:2,
+      result:{winner:null,reveal:[]},canRematch:true});
+    assert.equal(body.type,'rematch');
+    if(++attempts===1)throw Error('offline');
+    return Response.json({code:'654321',state:{phase:'lobby',host:true,names:['Alice']}});
+  });
+  await p.ready();
+  const label='Nouvelle table pour la revanche';
+  p.button(label).onclick();
+  await p.ready();
+  assert.equal(storage.get('qp-comptoir'),'123456');
+  assert.match(p.text(),/Match nul/);
+  await p.click(label);
+  assert.equal(storage.get('qp-comptoir'),'654321');
+  assert.equal(attempts,2);
 });
