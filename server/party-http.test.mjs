@@ -101,9 +101,18 @@ for(const kind of ['qui-de-nous','dilemme','red-flag']){
     assert.deepEqual(replay.state.names,['A']);
     assert.equal(replay.state.readyCount,0);
     await post('B',{type:'liveState',code:replay.code},403);
-    await post('a',rematch,403);
-    assert.equal((await post('B',{type:'liveState',code})).phase,'fin');
+    // A lost response must not strand the host or consume the creation quota.
+    for(let i=0;i<4;i++)assert.deepEqual(await post('a',rematch),replay);
+    await post('B',rematch,403);
+    const old=await post('B',{type:'liveState',code});
+    assert.equal(old.phase,'fin');
+    assert.ok(!JSON.stringify(old).includes(replay.code));
     assert.equal((await post('B',{type:'join',code:replay.code,name:'B'})).phase,'lobby');
+    await post('C',{type:'join',code:replay.code,name:'C'});
+    const resumed=await post('a',rematch);
+    assert.deepEqual(resumed.state.names,['A','B','C']);
+    await post('a',{type:'start',code:replay.code});
+    await post('a',rematch,403);
   });
 }
 
@@ -521,4 +530,26 @@ test('Revanche mobile · une nouvelle table remplace le code mémorisé après c
   assert.equal(client.storage.get('qp-ambiance-a-cote'),'654321');
   assert.ok(client.button('Lancer la partie').disabled);
   assert.ok(!client.button('Classement final'));
+});
+
+test('Revanche · perte de la première réponse puis récupération du salon sur téléphone',async()=>{
+  let attempts=0;
+  const client=phone(async(_,body)=>{
+    if(body.type==='create')return {code:'123456',state:{kind:'a-cote',host:true,phase:'fin',
+      round:5,names:['Alice','Bob','Chloé'],scores:[1,0,0],winners:['Alice'],results:[]}};
+    assert.deepEqual(body,{code:'123456',type:'rematch'});
+    if(++attempts===1)throw Error('Connexion interrompue');
+    return {code:'654321',state:{kind:'a-cote',host:true,phase:'lobby',names:['Alice']}};
+  },'a');
+  client.inputs()[0].value='Alice';
+  client.button('Créer une table').onclick();
+  await new Promise(resolve=>setImmediate(resolve));
+  const retry=()=>client.button('Nouvelle table pour la revanche').onclick();
+  await retry();
+  assert.match(client.notice.textContent,/Réessaie/);
+  assert.ok(client.button('Classement final'));
+  assert.equal(client.storage.get('qp-ambiance-a-cote'),'123456');
+  await retry();
+  assert.equal(client.storage.get('qp-ambiance-a-cote'),'654321');
+  assert.equal(client.notice.textContent,'');
 });
