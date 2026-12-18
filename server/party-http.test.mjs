@@ -159,12 +159,13 @@ function phone(post,uid,hash=''){
   const nodes={'#play':play,'#notice':notice,'#room':new Element(),'#title':new Element()};
   const storage=new Map(),calls=[];
   let poll,visibility;
+  const events={};
   const document={querySelector:id=>nodes[id],createElement:t=>new Element(t),
     addEventListener:(type,fn)=>{if(type==='visibilitychange')visibility=fn;}};
   const location={origin,hash,pathname:'/ambiance.html',search:''};
   const context={document,location,URLSearchParams,AbortSignal,
     history:{replaceState(){location.hash='';}},
-    window:{prompt:()=> 'Béatrice',confirm:()=>true},sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
+    window:{addEventListener:(type,fn)=>{events[type]=fn;},prompt:()=> 'Béatrice',confirm:()=>true},sessionStorage:{removeItem:k=>storage.delete(k),getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)},
     setInterval(){},clearTimeout(){},setTimeout(fn){poll=fn;},
     Option:class{constructor(label,value){this.value=value;}},
     getToken:async()=>uid,
@@ -175,7 +176,7 @@ function phone(post,uid,hash=''){
       return Response.json(data);
     }};
   runInNewContext(mobile+'\nmount(getToken);',context);
-  return {calls,storage,location,notice,poll:()=>poll(),hide(){document.hidden=true;visibility();},
+  return {calls,storage,location,notice,events,poll:()=>poll(),hide(){document.hidden=true;visibility();},
     inputs:()=>play.all().filter(n=>n.tag==='input'),
     button:label=>play.all().find(n=>n.textContent===label),
     image:()=>play.all().find(n=>n.tag==='img')};
@@ -307,5 +308,35 @@ for(const kind of ['grand-bluff','a-cote','red-flag','dilemme','qui-de-nous']){
     await post('a',{code,type:'lock'});
     await post('a',{code,type:'start'});
     await post('a',{code,type:'unlock'},403);
+  });
+}
+
+for(const kind of ['a-cote','grand-bluff','qui-de-nous','dilemme','red-flag']){
+  test('Retour du cache de navigation sans ancien QR · '+kind,async()=>{
+    const code='123456',url=origin+'/ambiance.html#'+code;
+    const host=phone(async(_,body)=>{
+      if(body.type==='invite')return {url,image:inviteImage(url)};
+      return {code,state:{kind,phase:'lobby',host:true,remote:true,canInvite:true,names:['Alice']}};
+    },'a');
+    host.inputs()[0].value='Alice';
+    host.button('Créer une table').onclick();
+    await new Promise(resolve=>setImmediate(resolve));
+    await host.button('Afficher mon QR code').onclick();
+    assert.ok(host.image());
+    host.events.pagehide?.({persisted:true});
+    assert.equal(host.image(),undefined);
+    assert.equal(host.inputs().length,0);
+    await host.events.pageshow({persisted:true});
+    assert.deepEqual(host.calls,['create','invite','liveState']);
+    assert.equal(host.image(),undefined);
+    assert.ok(host.button('Afficher mon QR code'));
+    const delayed=host.button('Afficher mon QR code').onclick();
+    host.events.pagehide({persisted:true});
+    await delayed;
+    assert.equal(host.image(),undefined);
+    await host.events.pageshow({persisted:true});
+    assert.equal(host.image(),undefined);
+    await host.button('Afficher mon QR code').onclick();
+    assert.ok(host.image());
   });
 }
