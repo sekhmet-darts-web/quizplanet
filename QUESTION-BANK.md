@@ -288,3 +288,9 @@ Le plan avant ajout laissait 178 places, dont quatre faciles et deux intermédia
 Le plan avant ajout laissait 172 places. Les neuf questions 917 à 925 occupent les cinq places faciles, trois intermédiaires et une difficile proposées en Gastronomie pour ce lot. Les trois pages de France.fr sur les terroirs, Lyon et la Côte d’Azur ont été consultées. Les liens, les explications et la date figurent dans le registre. La comparaison avec les questions existantes distingue notamment la farine de la socca du pois chiche utilisé dans le houmous et les falafels.
 
 926 entrées, 837 actives (419 faciles, 253 intermédiaires et 165 difficiles), dont 472 vérifiées et 365 en attente. Les 89 archives restent inchangées. Gastronomie atteint 86 actives (43/26/17). Il reste 163 places au total.
+
+## 18 décembre 2026 — huit escales géographiques
+
+Le plan avant ajout laissait 163 places. Les identifiants 926 à 933 suivent la proposition de quatre faciles, deux intermédiaires et deux difficiles en Géographie. Les fiches de l’UNESCO et de son programme sur les réserves de biosphère ont été consultées. La piste de Gizeh a été écartée pour éviter la proximité avec la question 354. La nouvelle question sur le Parthénon demande de situer le monument, la 325 porte sur ses bâtisseurs.
+
+934 entrées, 845 actives (423 faciles, 255 intermédiaires et 167 difficiles), dont 480 vérifiées et 365 en attente. Les 89 archives restent inchangées. Géographie atteint 89 actives (44/27/18). Il reste 155 places au total.
