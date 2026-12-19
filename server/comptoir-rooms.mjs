@@ -1,3 +1,4 @@
+import {playerName} from './player-name.mjs';
 import {randomInt,randomUUID} from 'node:crypto';
 import {wordDeck} from './comptoir-words.mjs';
 import {roomAccess} from './room-access.mjs';
@@ -17,9 +18,8 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
   function check(uid,action,game,onsite){
     if(!allows(uid,action,game,onsite))throw Error('Accès refusé');
   }
-  function participant(uid,name){
-    if(typeof name!=='string'||!name.trim()||name.trim().length>30)throw Error('Pseudo invalide');
-    return {uid,name:name.trim().normalize('NFC')};
+  function participant(uid,name,players=[]){
+    return {uid,name:playerName(name,uid,players)};
   }
   function summary(game){
     return {
@@ -156,9 +156,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     if(type==='rename'){
       check(uid,'liveState',game,onsite);
       if(game.phase!=='lobby')throw Error('Accès refusé');
-      const p=participant(uid,request.name);
-      if(Object.values(game.players).some(x=>x.uid!==uid&&x.name.normalize('NFC').toLowerCase()===p.name.toLowerCase()))
-        throw Error('Pseudo déjà pris');
+      const p=participant(uid,request.name,Object.values(game.players));
       p.ready=game.players[uid].ready===true;
       game.players[uid]=p;
       store.write(code,version,game);
@@ -176,9 +174,7 @@ export function comptoirRooms({store,access,choosePair,clock=Date.now}){
     if(type==='join'){
       if(Object.hasOwn(game.players,uid))return state(game,uid);
       if(game.locked)throw Error('Accès refusé');
-      const p=participant(uid,request.name);
-      if(Object.values(game.players).some(x=>x.name.toLowerCase()===p.name.toLowerCase()))
-        throw Error('Pseudo déjà pris');
+      const p=participant(uid,request.name,Object.values(game.players));
       game.players={...game.players,[uid]:p};
     }else if(type==='start'){
       game.round=startRound(Object.values(game.players),draw(),now,

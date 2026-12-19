@@ -207,12 +207,17 @@ for(const kind of ['comptoir','a-cote','grand-bluff','qui-de-nous','dilemme','re
       if(status===403)assert.deepEqual(data,{});
       return data;
     }
+    await post('owner',{type:'create',kind,name:'\u200B\uFE0F'},403);
     const {state,code}=await post('owner',{type:'create',kind,name:'Élo'},201);
+    await post('B',{type:'join',code,name:'É\u200Blo'},403);
+    await post('B',{type:'join',code,name:'\u2800'},403);
     for(const name of ['B','C','D'])await post(name,{type:'join',code,name});
     const rename={type:'rename',name:' Bob ',code,uid:'owner',host:true};
     await post('outsider',rename,403);
-    for(const name of ['  ','e\u0301LO','x'.repeat(31),null])
+    for(const name of ['  ','e\u0301LO','x'.repeat(31),null,'Él\u200Do','\u0301','\u202Eabc','Éｌo'])
       await post('B',{...rename,name},403);
+    const emoji='👩‍🎤';
+    assert.equal((await post('B',{...rename,name:emoji})).myName,emoji);
     const changed=await post('B',rename);
     assert.equal(changed.myName,'Bob');
     assert.equal(changed.host,false);
