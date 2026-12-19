@@ -161,7 +161,20 @@ export const inspirations=Object.freeze([
   'Le jour où tu as dû rapporter un rond-point en carton à la mairie.',
   'La fois où ton baladeur a capté la conversation des voisins au lieu de la radio.',
   'Pourquoi tu as demandé un deuxième casque pour ton tout premier cours de tricot.',
-  'Comment une erreur de pointure a transformé ta soirée patinoire en sortie cinéma.'
+  'Comment une erreur de pointure a transformé ta soirée patinoire en sortie cinéma.',
+
+  'La fois où tu as payé ta tournée grâce aux bons points de ton ancienne institutrice.',
+  'Ce que tu avais caché dans le compartiment à piles de ton premier poste radio.',
+  'Le jour où tu as dû présenter des excuses publiques à la mascotte de la fête foraine.',
+  'Pourquoi le serveur t’a confié un niveau à bulle en posant ton demi.',
+  'Le numéro de danse que tu as appris en attendant la fin du téléchargement.',
+  'Comment tu as fini par commenter une partie de baby-foot pour la table du fond.',
+  'Le soir où tu as découvert qui glissait des mots doux dans ta trousse au collège.',
+  'Pourquoi tu as demandé à voir la vidéo de surveillance après avoir réussi ton créneau.',
+  'La fois où tu as tenté de faire passer ton vieux cartable pour un sac de DJ.',
+  'Comment tu as fait tenir toute une équipe de rugby sous un seul store de terrasse.',
+  'Le jour où ton plus beau dessin de maternelle a servi de modèle à un tatoueur.',
+  'Pourquoi la moitié du bar s’est mise à débattre de la couleur de ton premier survêt.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
