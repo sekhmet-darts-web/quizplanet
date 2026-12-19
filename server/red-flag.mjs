@@ -138,7 +138,20 @@ export const talents = Object.freeze([
   'te refait la finale de 98 avec des pions de dames et un petit pois',
   'rattrape les trois olives qui roulent sur le comptoir avec le même cure-dent',
   'te tricote une écharpe aux couleurs du club pendant la première mi-temps',
-  'connaît le prénom du videur et surtout celui de sa grand-mère'
+  'connaît le prénom du videur et surtout celui de sa grand-mère',
+  'sait déchiffrer le prénom brodé sur un vieux maillot même sous une tache de moutarde',
+  'fait tenir une pyramide de gobelets sur le capot d’une deux-chevaux',
+  'te sauve la mise en faisant passer ta chute pour le début d’une chorégraphie',
+  'se rappelle les douze commandes de la table sans même sortir un stylo',
+  'gagne la partie de pétanque avec la main qui tient le sandwich',
+  'te confectionne une couronne de roi du bal avec les menus du midi',
+  'sait découper un gâteau glacé sans catapulter la première part chez les voisins',
+  'repère au toucher le bon bouton de la télécommande pour couper les pubs',
+  'connaît le couplet que même le chanteur du groupe a oublié',
+  'fait sortir le ketchup du flacon sans repeindre le plafond',
+  'sait reconnaître une carte truquée au bruit qu’elle fait sur le zinc',
+  'te change une ailette de fléchette avant que le compteur reparte',
+  'arrive à faire une entrée de star même par la porte des cuisines'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -277,7 +290,20 @@ export const quirks = Object.freeze([
   'remet un brassard de capitaine à la personne qui va commander au comptoir',
   'annonce les résultats du loto du village en chuchotant pour éviter les spoilers',
   'se couche sous le billard pour savoir où vont les boules',
-  't’offre un double des clés de son antivol de vélo pour officialiser la relation'
+  't’offre un double des clés de son antivol de vélo pour officialiser la relation',
+  'trempe ses chips dans la mousse de ton cappuccino quand tu regardes ailleurs',
+  'dépose un préavis de départ deux heures avant de quitter la soirée',
+  'appelle sa mère en visio pour lui demander si tu ressembles à ta photo',
+  'n’accepte de jouer aux cartes que si les rois portent une ceinture de sécurité',
+  'fait le bruit de la marche arrière pour reculer son tabouret',
+  'part en tournée d’adieux dans les autres bars à chaque changement de quartier',
+  'demande une loge individuelle pour son étui à fléchettes',
+  'compte les bulles de ton verre pour vérifier que vous avez eu la même dose',
+  'fouille le bol de cacahuètes à la recherche de celle qui ressemble à son oncle',
+  'te présente ses excuses sur un panneau publicitaire à l’entrée du village',
+  'donne le coup d’envoi du brunch en cassant un œuf sur ton front',
+  'te demande de faire le vent dans ses cheveux pour la photo de profil',
+  'insiste pour bénir le grille-pain avant chaque croque-monsieur'
 ]);
 
 function sample(items){
