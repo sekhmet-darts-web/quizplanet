@@ -6,13 +6,13 @@ import {barHttp} from './bar-http.mjs';
 import {barSettings} from './bar-start.mjs';
 
 const web={apiKey:'web-key',authDomain:'example.test',projectId:'quizplanet-6cc60',appId:'web-app'};
-async function fixture(t,firebaseConfig,wifiIPs=[],publicOrigin,venueId='alpha'){
+async function fixture(t,firebaseConfig,wifiIPs=[],publicOrigin,venueId='alpha',quizPlayerUrl){
   const adminAuth={async verifyIdToken(uid,revoked){
     if(!revoked)throw Error();
     return {uid,aud:web.projectId,iss:'https://securetoken.google.com/'+web.projectId};
   }};
   const access={venueId,ownerUid:'owner'};
-  const server=createServer(barHttp({adminAuth,access,firebaseConfig,wifiIPs,publicOrigin}));
+  const server=createServer(barHttp({adminAuth,access,firebaseConfig,wifiIPs,publicOrigin,quizPlayerUrl}));
   server.listen(0,'127.0.0.1');
   await once(server,'listening');
   t.after(()=>server.close());
@@ -78,6 +78,7 @@ test('Lancement HTTPS sans adresse implicite ni secrets dans la configuration we
   const env={BAR_OWNER_UID:'owner',BAR_VENUE_ID:'alpha',BAR_PUBLIC_ORIGIN:'https://example.test/',
     FIREBASE_WEB_API_KEY:web.apiKey,FIREBASE_WEB_APP_ID:web.appId,BAR_TLS_KEY:'/key',BAR_TLS_CERT:'/cert',
     GOOGLE_APPLICATION_CREDENTIALS:'/private'};
+  assert.equal(barSettings({...env,BAR_QUIZ_PLAYER_URL:' https://jeu.example/play.html '}).options.quizPlayerUrl,'https://jeu.example/play.html');
   const {port,options}=barSettings(env);
   assert.equal(port,8443);
   assert.deepEqual(options.wifiIPs,[]);
@@ -339,5 +340,26 @@ test('Invitation · copier uniquement les chiffres, zéro initial et sélection 
     assert.equal(field.selected,'012345');
     assert.match(status.textContent,/sélectionnés/);
     assert.equal(copy.disabled,false);
+  }
+});
+
+test('Quiz classique · entrée joueur facultative distincte des six jeux et des codes de salle',async t=>{
+  const address='https://quiz.example/quizplanet/play.html';
+  const get=await fixture(t,web,[],'https://bar.example','alpha',address);
+  for(const path of ['/','/bar/alpha','/bar.html?code=012345']){
+    const html=await (await get(path)).text();
+    assert.equal(html.match(/<details class="game"/g).length,7);
+    assert.equal(html.match(/data-game="/g).length,6);
+    assert.ok(html.includes('href="'+address+'" rel="noreferrer"'));
+    assert.doesNotMatch(html,/012345|host\.html|admin\.html/);
+  }
+  const plain=await fixture(t,web);
+  assert.doesNotMatch(await (await plain('/')).text(),/id="classic-quiz"/);
+  assert.equal((await get('/js/questions-v2.js')).status,404);
+  const access={venueId:'alpha'};
+  for(const quizPlayerUrl of ['http://quiz.example/play.html','https://user:pass@quiz.example/play.html',
+    'https://bar.example/play.html','https://quiz.example/admin.html',address+'?code=123456',
+    address+'#123456','https://bad"host.example/play.html','https://quiz.example/%22/play.html','https://quiz.example/../play.html']){
+    assert.throws(()=>barHttp({access,publicOrigin:'https://bar.example',quizPlayerUrl}),/BAR_QUIZ_PLAYER_URL/);
   }
 });
