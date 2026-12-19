@@ -107,12 +107,57 @@ export function suggestGame(root,random=Math.random){
 }
 
 // Invitations use two independent code spaces. Never probe both services.
-export function joinTable(panel,origin,navigate){
+export function joinTable(panel,origin,navigate,env=globalThis){
   if(!panel)return ()=>{};
   const field=panel.querySelector('input'),game=panel.querySelector('select');
   const status=panel.querySelector('[role=status]');
   const numeric=()=>/^\d{3}[\s-]*\d{3}$/.test(field.value.trim());
+  function invitePath(raw){
+    for(const path of ['/ambiance.html#','/comptoir.html#']){
+      const prefix=origin+path;
+      if(raw.startsWith(prefix)&&/^\d{6}$/.test(raw.slice(prefix.length)))
+        return path+raw.slice(prefix.length);
+    }
+  }
+  let revision=0;
+  const image=panel.querySelector('input[type=file]');
+  if(image&&env.BarcodeDetector&&env.createImageBitmap){
+    try{
+      const detector=new env.BarcodeDetector({formats:['qr_code']});
+      image.parentElement.hidden=false;
+      image.onchange=async()=>{
+        const file=image.files?.[0];
+        image.value='';
+        if(!file)return;
+        field.value='';
+        field.oninput();
+        const ticket=revision;
+        if(!/^image\/(png|jpeg|webp)$/.test(file.type)||file.size>8*1024*1024){
+          status.textContent='Choisis une image PNG, JPEG ou WebP de 8 Mo maximum.';
+          return;
+        }
+        status.textContent='Lecture du QR en cours…';
+        let bitmap;
+        try{
+          bitmap=await env.createImageBitmap(file);
+          if(ticket!==revision)return;
+          const codes=await detector.detect(bitmap);
+          if(ticket!==revision||!panel.open)return;
+          if(codes.length!==1||!invitePath(codes[0].rawValue)){
+            status.textContent='Choisis une capture avec un seul QR d’invitation de ce site.';
+            return;
+          }
+          field.value=codes[0].rawValue;
+          field.oninput();
+          status.textContent='QR reconnu. Appuie sur « Ouvrir l’invitation » pour continuer.';
+        }catch{
+          if(ticket===revision)status.textContent='Lecture impossible. Saisis le code ou colle le lien.';
+        }finally{bitmap?.close();}
+      };
+    }catch{image.parentElement.hidden=true;}
+  }
   field.oninput=()=>{
+    revision++;
     game.parentElement.hidden=!numeric();
     if(game.parentElement.hidden)game.value='';
     status.textContent='';
@@ -133,11 +178,7 @@ export function joinTable(panel,origin,navigate){
       }
       target='/'+game.value+'.html#'+raw.replace(/[\s-]/g,'');
     }else{
-      for(const path of ['/ambiance.html#','/comptoir.html#']){
-        const prefix=origin+path;
-        if(raw.startsWith(prefix)&&/^\d{6}$/.test(raw.slice(prefix.length)))
-          target=path+raw.slice(prefix.length);
-      }
+      target=invitePath(raw);
     }
     if(!target){
       status.textContent='Vérifie les six chiffres ou colle le lien complet de ce site.';
