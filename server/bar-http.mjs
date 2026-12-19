@@ -52,9 +52,25 @@ p{margin:3mm 6mm}a{color:inherit;font-size:.8rem}footer{margin:4mm}
 
 // One instance per venue, direct peer connection. The default room stores
 // are process-local and do not survive a restart.
-export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new RoomStore(),firebaseConfig,venueTheme}){
+export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new RoomStore(),firebaseConfig,venueTheme,quizPlayerUrl}){
   if(typeof access?.venueId!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(access.venueId))
     throw Error('Établissement invalide');
+  // The classic quiz uses a separate login and room namespace.
+  let quiz='';
+  if(quizPlayerUrl){
+    const url=new URL(quizPlayerUrl);
+    if(url.protocol!=='https:'||url.origin===publicOrigin||!/^[a-z0-9.-]+$/.test(url.hostname)||
+       quizPlayerUrl!==url.origin+url.pathname||
+       !/^\/(?:[A-Za-z0-9_-]+\/)*play\.html$/.test(url.pathname))
+      throw Error('BAR_QUIZ_PLAYER_URL invalide');
+    quiz=`<details class="game" name="games" id="classic-quiz">
+<summary><svg aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="M12 13a6 6 0 1 1 9 5q-3 1-3 5m0 3v2"/></svg>
+<span><b>QuizPlanet</b><small>Quiz classique · Avec animateur</small></span></summary>
+<div class="about"><strong>Code de l’animateur</strong>
+<p>Réponds aux questions sur ton téléphone. Ouvre la page du quiz et saisis le code à six chiffres donné par l’animateur.</p>
+<a href="${url.href}" rel="noreferrer" aria-label="Rejoindre le quiz classique">Rejoindre le quiz <span aria-hidden="true">→</span></a></div>
+</details>`;
+  }
   const menu='/bar/'+access.venueId;
   const config=webConfig(firebaseConfig);
   const render=themeRenderer(venueTheme);
@@ -90,6 +106,7 @@ export function barHttp({adminAuth,access,wifiIPs=[],publicOrigin,store=new Room
       }
       if(file==='/api/client-config')return send(config?200:503,config??'{}','application/json');
       const data=await readFile(new URL('..'+file,import.meta.url));
+      if(file==='/bar.html')return send(200,render(data.toString('utf8').replace('<!--classic-quiz-->',()=>quiz)),'text/html');
       if(file.endsWith('.html'))return send(200,render(data.toString('utf8')),'text/html');
       send(200,data,file.endsWith('.css')?'text/css':'text/javascript');
     }catch{
