@@ -231,3 +231,18 @@ export function copyControl(add,box,field,env=globalThis){
     }finally{copy.disabled=false;}
   };
 }
+
+// Cosmetic, local suggestions only. The server still checks uniqueness.
+export function nicknameControl(field,button,notice,random=Math.random){
+  const nouns=['Pharaon','Scarabée','Sphinx','Cobra','Faucon','Crocodile','Chat','Chacal','Ibis','Dromadaire'];
+  const styles=['Disco','du Nil','du comptoir','en tongs','Karaoké','en terrasse','du dimanche','sans filtre','à paillettes','en cavale'];
+  let last=-1;
+  button('Proposer un pseudo',()=>{
+    const size=nouns.length*styles.length;
+    let index=Math.floor(random()*(size-(last<0?0:1)));
+    if(last>=0&&index>=last)index++;
+    last=index;
+    field.value=nouns[Math.floor(index/styles.length)]+' '+styles[index%styles.length];
+    notice.textContent='Tu peux modifier ce pseudo avant de jouer.';
+  },true);
+}
