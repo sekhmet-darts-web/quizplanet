@@ -395,7 +395,7 @@ const expansion30 = [
   ["Sciences","Un réveil sonne dans une cloche de laboratoire. Quel milieu empêche le son de se propager jusqu’aux parois ?",["L’eau liquide","L’air froid","L’hélium","Le vide parfait"],3,2],
   ["Sciences","Après l’averse, tu admires un arc-en-ciel depuis la terrasse. Où se trouve le Soleil par rapport à toi ?",["Dans ton dos","En face de toi","Juste au-dessus de toi","Sous tes pieds"],0,2],
   ["Sciences","Quel appareil enregistre les mouvements du sol pendant un tremblement de terre ?",["Un hygromètre","Un sonomètre","Un sismographe","Un anémomètre"],2,1],
-  ["Nature","Chez quel poisson est-ce le papa qui porte les petits et leur donne naissance ?",["Le poisson-clown","L’hippocampe","Le thon rouge","Le brochet"],1,2],
+  ["Nature","Quel poisson s’accroche aux herbes marines en enroulant sa queue autour d’une feuille ?",["Le poisson-clown","L’hippocampe","Le thon rouge","Le brochet"],1,2],
   ["Nature","Pour une traversée du désert, quelle réserve un dromadaire transporte-t-il dans sa bosse ?",["De l’eau douce","Du sel","De l’amidon","De la graisse"],3,3],
   ["Nature","Les piquants qui hérissent le dos du porc-épic sont en fait des versions modifiées de quoi ?",["De poils","De dents","De côtes","D’écailles"],0,3],
   ["Nature","Chez quel cervidé les femelles portent-elles couramment des bois, comme les mâles ?",["Le chevreuil","Le cerf élaphe","Le renne","Le daim"],2,3],
