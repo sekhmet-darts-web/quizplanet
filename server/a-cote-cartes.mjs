@@ -141,7 +141,18 @@ export const situations = Object.freeze([
   'Le dépanneur a ouvert le lave-verres et demandé qui avait essayé de laver ___.',
   'Au concours de grimaces, le jury a hésité entre mon beau-frère et ___.',
   'On pensait que le bar était hanté. Sous le parquet, on a trouvé ___.',
-  'Si le groupe revient jouer ici, le contrat interdit formellement ___ dans la loge.'
+  'Si le groupe revient jouer ici, le contrat interdit formellement ___ dans la loge.',
+
+  'J’ai demandé à partager l’addition. Le serveur a coupé ___ en six.',
+  'Au dixième tampon sur la carte de fidélité, on peut libérer ___.',
+  'Le batteur marque le tempo en tapant sur ___. Ça coûte cher en réparations.',
+  'Ma mère a enfin trouvé comment me faire rentrer avant minuit. Elle vient au bar avec ___.',
+  'Au blind test, papa reconnaît ___ dès les deux premières notes.',
+  'Le serveur a crié « Chaud devant ! » en traversant la salle à cheval sur ___.',
+  'Pour ouvrir le bar à l’heure, il faut dégeler ___ dès la veille.',
+  'À la soirée mousse, j’ai pris ___ pour la main de ma copine.',
+  'On a rejoué la finale aux fléchettes. L’arbitre avait oublié de compter ___.',
+  'À la fermeture, on empile les chaises et on borde ___ en chantant doucement.'
 ]);
 
 export const repliques = Object.freeze([
