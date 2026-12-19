@@ -1,3 +1,4 @@
+import {playerName} from './player-name.mjs';
 import {randomInt} from 'node:crypto';
 import {roomAccess} from './room-access.mjs';
 import {rateLimiter} from './rate-limit.mjs';
@@ -30,10 +31,7 @@ export function partyRooms({access,clock=Date.now}){
     for(const [code,room] of rooms)if(now>=room.expiresAt)rooms.delete(code);
   }
   function checkedName(room,uid,name){
-    if(typeof name!=='string'||!name.trim()||name.trim().length>30)deny();
-    const clean=name.trim().normalize('NFC');
-    if(room.roster.some(p=>p.uid!==uid&&p.name.toLowerCase()===clean.toLowerCase()))deny();
-    return clean;
+    return playerName(name,uid,room.roster);
   }
   function add(room,uid,name){
     if(Object.hasOwn(room.players,uid))return;
