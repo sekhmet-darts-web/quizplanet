@@ -140,7 +140,17 @@ export const questions=Object.freeze([
   'Qui de nous ressortirait son vieux survêtement à pressions pour une entrée spectaculaire au karaoké ?',
   'Qui de nous serait capable de rater le dernier bus en racontant comment ça lui est arrivé la veille ?',
   'Qui de nous irait au photomaton avec toute la table et ne garderait que la photo du rideau ?',
-  'Qui de nous se rappellerait le prix exact du bonbon à la boulangerie mais jamais celui de sa tournée ?'
+  'Qui de nous se rappellerait le prix exact du bonbon à la boulangerie mais jamais celui de sa tournée ?',
+  'Qui de nous regarderait sous son verre pour connaître son âge comme à la cantine ?',
+  'Qui de nous ferait un appel en absence à toute la bande pour dire « je suis au bar » et économiser son forfait ?',
+  'Qui de nous écrirait le prénom de son flirt sur son bras et demanderait une éponge cinq minutes après ?',
+  'Qui de nous commencerait à danser le madison au beau milieu du passage des serveurs ?',
+  'Qui de nous apporterait sa propre craie au billard sans savoir de quel côté la mettre ?',
+  'Qui de nous lancerait le chronomètre de sa montre à calculatrice pour surveiller la cuisson du camembert ?',
+  'Qui de nous demanderait une deuxième paille pour faire de la plongée dans la mousse ?',
+  'Qui de nous raconterait son premier baiser en oubliant le prénom mais en précisant la marque du chewing-gum ?',
+  'Qui de nous transformerait la corbeille à pain en panier de basket pour ses boulettes de serviette ?',
+  'Qui de nous irait chercher un tabouret pour chanter au micro resté à la hauteur du chanteur précédent ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
