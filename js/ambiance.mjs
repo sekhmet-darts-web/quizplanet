@@ -214,7 +214,7 @@ export function remainingTime(ms){
   return seconds===0?'Temps écoulé':seconds<=10?'⏳ '+rest+' s':label;
 }
 
-export function mount(getToken,renderNew,copyControl){
+export function mount(getToken,renderNew,copyControl,nicknameControl){
   const area=document.querySelector('#play'),title=document.querySelector('#title');
   const notice=document.querySelector('#notice'),room=document.querySelector('#room');
   let requested=new URLSearchParams(location.search).get('game');
@@ -264,6 +264,7 @@ export function mount(getToken,renderNew,copyControl){
     const name=add('input','',add('label','Ton pseudo'));
     name.required=true;
     name.maxLength=30;
+    nicknameControl?.(name,button,notice);
     const select=add('select','',add('label','Choisis un jeu'));
     for(const [kind,label] of Object.entries(games))select.add(new Option(label,kind));
     if(!invited){
@@ -443,6 +444,7 @@ export function mount(getToken,renderNew,copyControl){
       const manual=poll&&[401,403].includes(error.status);
       delay=manual?0:error.status===429?60000:4000;
       notice.textContent=error.status===429?'Trop de tentatives. Patiente une minute.':
+        error.status===403&&command.type==='join'?'Vérifie le code et ton accès. Si ton pseudo est déjà pris, essaie « Proposer un pseudo ».':
         error.status===403?'Action refusée. Vérifie le code, ton pseudo et ta connexion au bar.':'Connexion indisponible.';
       if(command.type==='rematch'){
         if(error.status!==429)notice.textContent='Revanche non confirmée. Réessaie pour retrouver la table si elle a déjà été créée.';
