@@ -342,3 +342,9 @@ Le plan avant ajout laissait 2 places faciles, 9 intermédiaires et 8 difficiles
 Le plan avant ajout proposait cinq faciles, trois intermédiaires et une difficile en Culture. Les ID 991 à 999 exploitent les extraits consultés des fiches du Parc Astérix, de Glénat, de Dupuis, de Kana et de Tintin. Le métier d’Obélix est distinct de son amitié avec Astérix et du nom de son chien. Les sujets sur le modèle de Moulinsart et le damier de la fusée ont été écartés car déjà présents.
 
 1 000 entrées, 911 actives (455 faciles, 275 intermédiaires et 181 difficiles), dont 546 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture atteint 96 actives (48/29/19). Il reste 89 places.
+
+## 19 décembre 2026 — souvenirs du goûter
+
+Les ID 1000 à 1008 ajoutent cinq faciles, deux intermédiaires et deux difficiles en Gastronomie selon le plan préalable. Les extraits officiels des fabricants documentent les recettes, les formes et l’histoire de ces confiseries. La question 246 porte sur le beurre de cacao du chocolat blanc, celle sur Lindt sur le conchage. La saveur de la Tagada et la ville qui donne son nom à Haribo constituent deux faits différents.
+
+1 009 entrées, 920 actives (460 faciles, 277 intermédiaires et 183 difficiles), dont 555 vérifiées et 365 en attente. Les 89 archives restent inchangées. Gastronomie atteint 95 actives (48/28/19). Il reste 80 places.
