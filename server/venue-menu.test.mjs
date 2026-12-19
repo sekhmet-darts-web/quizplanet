@@ -145,3 +145,48 @@ test('Menu · invitations locales sans requête automatique ni redirection exter
   assert.equal(field.value,'');
   assert.equal(panel.open,false);
 });
+
+test('QR en capture · un seul lien local, validation volontaire et lectures périmées',async()=>{
+  const field={},game={parentElement:{}},button={},status={},paths=[];
+  const image={parentElement:{hidden:true},files:[{type:'image/png',size:500}]};
+  const panel={querySelector:s=>({input:field,select:game,button,'[role=status]':status,'input[type=file]':image})[s]};
+  const origin='https://quiz.example',link=origin+'/ambiance.html#000123';
+  let codes,closed=0;
+  const env={BarcodeDetector:class{detect(){return codes;}},
+    createImageBitmap:async()=>({close(){closed++;}})};
+  const reset=joinTable(panel,origin,path=>paths.push(path),env);
+  assert.equal(image.parentElement.hidden,false);
+  panel.open=true;
+  for(const values of [[],[link,link],['https://evil.example/ambiance.html#000123'],[link+'?extra'],['000123']]){
+    codes=values.map(rawValue=>({rawValue}));
+    await image.onchange();
+    assert.equal(field.value,'');
+    assert.match(status.textContent,/seul QR/);
+  }
+  for(const path of ['/ambiance.html#000123','/comptoir.html#123456']){
+    panel.open=true;
+    codes=[{rawValue:origin+path}];
+    const before=paths.length;
+    await image.onchange();
+    assert.equal(paths.length,before);
+    assert.equal(field.value,origin+path);
+    button.onclick();
+    assert.equal(paths.at(-1),path);
+  }
+  panel.open=true;
+  const pending=image.onchange();
+  field.value='123456';
+  field.oninput();
+  await pending;
+  assert.equal(field.value,'123456');
+  const stale=image.onchange();
+  reset();
+  await stale;
+  assert.equal(field.value,'');
+  assert.equal(closed,9);
+  panel.open=true;
+  image.files[0].size=9000000;
+  await image.onchange();
+  assert.match(status.textContent,/8 Mo/);
+  assert.equal(closed,9);
+});
