@@ -152,7 +152,18 @@ export const situations = Object.freeze([
   'Pour ouvrir le bar à l’heure, il faut dégeler ___ dès la veille.',
   'À la soirée mousse, j’ai pris ___ pour la main de ma copine.',
   'On a rejoué la finale aux fléchettes. L’arbitre avait oublié de compter ___.',
-  'À la fermeture, on empile les chaises et on borde ___ en chantant doucement.'
+  'À la fermeture, on empile les chaises et on borde ___ en chantant doucement.',
+
+  'Pour son départ en retraite, le patron a demandé ___ plutôt qu’une montre.',
+  'La météo annonce des rafales à 90 sur la terrasse. Pensez à rentrer ___.',
+  'Le nouveau a mal lu la recette. Il fallait secouer le shaker, pas ___.',
+  'Le pianiste joue sans les mains depuis qu’il a posé ___ sur les touches.',
+  'Au péage, mon père a tendu ___ en disant « Ça passe partout, ce truc ».',
+  'Le videur a ouvert mon sac. Il a salué ___ et m’a laissé dehors.',
+  'Le guitariste a lancé son médiator dans la foule. La foule a riposté avec ___.',
+  'Sur le ticket, sous « Arrondi solidaire », j’ai coché « Sauvons ___ ».',
+  'Avec la buée sur la vitre du bar, le petit a dessiné ___. On a dû fermer les rideaux.',
+  'Au feu rouge, j’ai entendu « Poussez-vous ! » et vu ___ doubler le bus.'
 ]);
 
 export const repliques = Object.freeze([
@@ -471,5 +482,16 @@ export const repliques = Object.freeze([
   'la chenille qui a raté la sortie du rond-point',
   'un dictionnaire des prénoms pour le serveur qui appelle tout le monde chef',
   'une carte postale envoyée depuis la table du fond',
-  'la colle du timbre sur la langue du facteur'
+  'la colle du timbre sur la langue du facteur',
+
+  'un portefeuille en scratch qui réveille toute la terrasse',
+  'la dent en or du chanteur retrouvée dans le filtre du micro',
+  'un château gonflable réservé aux gens qui ont mal au dos',
+  'une carte de fidélité au nom du chien qui finit les assiettes',
+  'le sosie officiel du type qui ressemble vaguement à Johnny',
+  'un sèche-mains qui applaudit quand on trouve le savon',
+  'la médaille en chocolat du champion de plonge en cuisine',
+  'un piano à bretelles pour pantalon de soirée',
+  'une barquette de frites avec une place de parking pour la mayo',
+  'le pigeon qui attend le feu vert pour traverser à pied'
 ]);
