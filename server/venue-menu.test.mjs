@@ -190,3 +190,42 @@ test('QR en capture · un seul lien local, validation volontaire et lectures pé
   assert.match(status.textContent,/8 Mo/);
   assert.equal(closed,9);
 });
+
+test('Grand groupe · répartir sans ouvrir de salle et conserver le choix d’une table unique',()=>{
+  const size={value:'large'},count={parentElement:{}},draw={},status={};
+  const panel={querySelector:s=>({select:size,'input[type=number]':count,button:draw,'[role=status]':status})[s]};
+  const cards=['comptoir','a-cote','grand-bluff','qui-de-nous','dilemme','red-flag'].map(game=>({
+    dataset:{game},querySelector:()=>({textContent:game,focus(){}})
+  }));
+  suggestGame({querySelector:()=>panel,querySelectorAll:()=>cards},()=>0);
+  assert.equal(count.parentElement.hidden,false);
+  for(let n=11;n<=99;n++){
+    count.value=String(n);
+    count.oninput();
+    const sizes=status.textContent.match(/tables de (.+) joueurs/)[1].split(' + ').map(Number);
+    assert.equal(sizes.reduce((a,b)=>a+b),n);
+    assert.equal(sizes.length,Math.ceil(n/10));
+    assert.ok(Math.max(...sizes)<=10&&Math.min(...sizes)>=3);
+    assert.ok(Math.max(...sizes)-Math.min(...sizes)<=1);
+  }
+  count.value='17';
+  count.oninput();
+  for(let i=0;i<5;i++){
+    draw.onclick();
+    assert.match(status.textContent,/9 \+ 8 joueurs/);
+    assert.ok(cards[i+1].open);
+  }
+  for(const value of ['10','11.5','100','1e1']){
+    count.value=value;
+    count.oninput();
+    assert.ok(draw.disabled);
+  }
+  count.value='';
+  count.oninput();
+  draw.onclick();
+  assert.ok(cards[0].open);
+  size.value='three';
+  size.onchange();
+  assert.ok(count.parentElement.hidden);
+  assert.equal(count.value,'');
+});
