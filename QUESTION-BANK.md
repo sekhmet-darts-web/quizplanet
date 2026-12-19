@@ -336,3 +336,9 @@ Le plan avant ajout proposait six faciles et une intermédiaire en Musique. Les 
 Le plan avant ajout laissait 2 places faciles, 9 intermédiaires et 8 difficiles en Culture générale. Les ID 981 à 990 utilisent cinq places intermédiaires et cinq difficiles. Dix notices du National Toy Hall of Fame du Strong National Museum of Play ont été consultées, en page ou par extrait. La première profession de Barbie est distincte des questions musicales 449 et 873. Le lot écarte LEGO et le Rubik’s Cube, déjà abordés plusieurs fois.
 
 991 entrées, 902 actives (450 faciles, 272 intermédiaires et 180 difficiles), dont 537 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture générale atteint 91 actives (48/26/17). Il reste 98 places.
+
+## 19 décembre 2026 — culture, bandes dessinées et mangas
+
+Le plan avant ajout proposait cinq faciles, trois intermédiaires et une difficile en Culture. Les ID 991 à 999 exploitent les extraits consultés des fiches du Parc Astérix, de Glénat, de Dupuis, de Kana et de Tintin. Le métier d’Obélix est distinct de son amitié avec Astérix et du nom de son chien. Les sujets sur le modèle de Moulinsart et le damier de la fusée ont été écartés car déjà présents.
+
+1 000 entrées, 911 actives (455 faciles, 275 intermédiaires et 181 difficiles), dont 546 vérifiées et 365 en attente. Les 89 archives restent inchangées. Culture atteint 96 actives (48/29/19). Il reste 89 places.
