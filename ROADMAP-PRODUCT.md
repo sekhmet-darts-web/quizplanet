@@ -124,7 +124,7 @@ Ces trois propositions se jouent en cinq manches avec 30 secondes pour voter et 
 
 ### Menu dédié des six jeux — 15 décembre 2026
 
-Le serveur HTTPS autonome sert le menu à la racine et sous /bar/{identifiant}. Le quiz classique garde son accueil et son hébergement existants. La page bar.html seule sur un hébergement statique ne suffit pas. Le menu dirige vers le Comptoir (62 paires) ou présélectionne un des cinq autres jeux. Le Grand Bluff propose 15 inspirations privées au narrateur. Une seule table active créée par hôte pour les cinq jeux. Des groupes différents peuvent jouer simultanément. Salles en mémoire, perdues au redémarrage.
+Le serveur HTTPS autonome sert le menu à la racine et sous /bar/{identifiant}. Le quiz classique garde son accueil et son hébergement existants. La page bar.html seule sur un hébergement statique ne suffit pas. Le menu dirige vers le Comptoir ou présélectionne un des cinq autres jeux d’ambiance. Une seule table active créée par hôte pour les cinq jeux. Des groupes différents peuvent jouer simultanément. Salles en mémoire, perdues au redémarrage.
 
 La connexion Firebase anonyme commence à l’ouverture du jeu. Le propriétaire doit se connecter par e-mail depuis le menu avant de créer sa table. La session reste dans l’onglet. Revenir au menu dans le même onglet pour se déconnecter. Le serveur vérifie le jeton et le droit d’accès à chaque action. La présence utilise uniquement le réseau reconnu. Une invitation du propriétaire permet de rejoindre sa table par code à distance. Le QR de partie est disponible pour les six jeux d’ambiance.
 
@@ -222,3 +222,11 @@ node --input-type=module -e "import {tablePage} from './tools/table.mjs'; proces
 Ouvrir cette copie localement et faire tourner l’appareil. Ne pas publier le fichier ni le transmettre aux clients. Les contenus et corrigés sont inclus. La confidentialité repose sur le passage du téléphone. Aucun compte, stockage des scores, accès aux salles ou relevé de fréquentation. Aucun changement des contrôles d’accès du service connecté.
 
 Le quiz se joue en équipe avec dix tirages sur un extrait vérifié. Au Comptoir, une seule manche avec une liste spécifique à la démo, 30 secondes par indice et un vote final. Complètement à côté distribue trois choix par tour. Les commandes ont été simulées sur quatre et dix places. Les essais physiques restent à faire.
+
+## 19 décembre 2026 — entrée du quiz classique depuis le menu
+
+La variable facultative `BAR_QUIZ_PLAYER_URL` du serveur du bar reçoit l’adresse HTTPS publique et vérifiée de la page joueur `play.html` du quiz classique du Sekhmet, hébergée séparément. Utiliser uniquement ce réglage pour le lieu correspondant à cette instance du quiz. Sans adresse, le menu conserve ses six jeux d’ambiance. Une adresse configurée incorrectement bloque le démarrage.
+
+La septième fiche propose de rejoindre le quiz animé. Le joueur saisit le code sur la page du quiz. Aucun code de table, identifiant ni jeton du menu n’est ajouté au lien. Les suggestions et la reprise de tables restent propres aux jeux d’ambiance. Le lien ne fournit ni création autonome de quiz ni contrôle de présence supplémentaire sur le site classique.
+
+Essai local avec une adresse fictive sur les trois routes du menu. Avant mise en service, vérifier la destination et ses contrôles d’accès, puis rejoindre une partie depuis deux téléphones pendant qu’une table d’ambiance joue en parallèle.
