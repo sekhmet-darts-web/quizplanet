@@ -366,3 +366,7 @@ Les ID 1019 à 1026 complètent Nature selon le plan préalable de 50 questions 
 Le plan de 50 laissait cinq places faciles, trois intermédiaires et deux difficiles en Sport. Les ID 1027 à 1036 complètent la catégorie à 100 (50/30/20). Les fiches s’appuient sur les extraits officiels de World Athletics, Formula 1, Roland-Garros, World Rugby, des Lakers, de l’UEFA et du Tour de France. La finale de 1983 porte sur le vainqueur et non sur la surface de jeu. Le Tour de 1903 concerne le premier lauréat, distinct du palmarès de 1991 à 1995.
 
 1 037 entrées dont 948 actives (475 faciles, 284 intermédiaires et 189 difficiles), 583 vérifiées parmi les actives et 365 en attente. Les 89 archives restent inchangées. Il reste 52 places.
+
+## 19 décembre 2026 — correction du doublon 839 et 886
+
+Après l’audit des ID 848 à 947, la question 839 porte désormais sur la queue préhensile de l’hippocampe, d’après [le Monterey Bay Aquarium](https://www.montereybayaquarium.org/visit/exhibits/ocean-in-motion/hold-on-like-a-seahorse), consulté le 19 décembre 2026. Ses quatre choix, leur ordre, la réponse correcte et le niveau restent identiques. La question 886 conserve le fait sur la gestation. Une fiche déjà vérifiée a été mise à jour, sans ajout ni retrait.
