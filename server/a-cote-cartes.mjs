@@ -130,7 +130,18 @@ export const situations = Object.freeze([
   'Dans le photomaton du bar, le quatrième flash a immortalisé ___.',
   'À la soirée déguisée, ma mère m’a reconnu malgré ___.',
   'Quand j’ai annoncé que j’arrêtais de fumer, toute la terrasse m’a offert ___.',
-  'La serveuse a réussi à écrire mon prénom dans la mousse. Pour le tréma, elle a utilisé ___.'
+  'La serveuse a réussi à écrire mon prénom dans la mousse. Pour le tréma, elle a utilisé ___.',
+
+  'Le patron offre la tournée à la première personne qui arrive à imiter ___.',
+  'Le menu enfant précise que, pour deux euros de plus, les parents peuvent essayer ___.',
+  'Au tournoi de belote, tonton s’est fait prendre avec ___ dans la manche.',
+  'En retournant la crêpe devant toute la terrasse, le chef a assommé ___.',
+  'Mon rencard a coché « autre » et précisé « ___ » comme motif de départ.',
+  'Le dernier à quitter la piste de danse doit ramener ___ à la maison.',
+  'Le dépanneur a ouvert le lave-verres et demandé qui avait essayé de laver ___.',
+  'Au concours de grimaces, le jury a hésité entre mon beau-frère et ___.',
+  'On pensait que le bar était hanté. Sous le parquet, on a trouvé ___.',
+  'Si le groupe revient jouer ici, le contrat interdit formellement ___ dans la loge.'
 ]);
 
 export const repliques = Object.freeze([
@@ -428,5 +439,26 @@ export const repliques = Object.freeze([
   'une bouteille de sirop qui colle au plafond depuis la pendaison de crémaillère',
   'un joueur de baby-foot qui a fait floquer son prénom sur sa veste',
   'le sandwich de la route mangé avant de quitter le parking',
-  'une chorégraphie apprise en regardant le reflet du cours de zumba d’en face'
+  'une chorégraphie apprise en regardant le reflet du cours de zumba d’en face',
+
+  'une sonnette de vélo pour doubler dans la file des toilettes',
+  'un bol de chips servi avec un niveau à bulle',
+  'un plateau de fruits de mer livré à la nage depuis Fouras',
+  'la tranche de citron qui a passé la soirée à faire la planche',
+  'un accordéoniste coincé dans une porte tournante',
+  'la serviette en papier qui sert de contrat à notre groupe de rock',
+  'un pâté de campagne avec vue sur mer',
+  'le gars qui fait le tour du bar en attendant que sa blague arrive au fond',
+  'une raclette pour dégivrer la moustache du motard',
+  'le dernier slow du bal des célibataires joué en accéléré',
+  'un bouchon de champagne recherché pour délit de fuite',
+  'une paire de castagnettes façonnées dans des pinces de crabe',
+  'le bout du saucisson avec la ficelle et le prix',
+  'une frange coupée au décapsuleur',
+  'un plongeur qui remonte avec le fond de la piscine',
+  'un sarcophage à ouverture facile pour les pharaons pressés',
+  'la chenille qui a raté la sortie du rond-point',
+  'un dictionnaire des prénoms pour le serveur qui appelle tout le monde chef',
+  'une carte postale envoyée depuis la table du fond',
+  'la colle du timbre sur la langue du facteur'
 ]);
