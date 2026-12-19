@@ -708,4 +708,23 @@ for (const [category, question, choices, correct, level] of expansion45) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion46=[
+  ["Géographie","Tu enfiles tes rollers sur la promenade des Anglais, face à la baie des Anges. Dans quelle ville es-tu ?",["Sète","Nice","Toulon","Menton"],1,1],
+  ["Géographie","Quelle « Ville rose » du Sud-Ouest te propose de croquer des violettes en sucre au bord de la Garonne ?",["Toulouse","Bordeaux","Bayonne","Pau"],0,1],
+  ["Géographie","Dans quelle ville les stars montent-elles les marches du Palais des Festivals à deux pas de la Croisette ?",["Deauville","Biarritz","Saint-Tropez","Cannes"],3,1],
+  ["Géographie","Dans la série Lupin, Assane emmène sa famille à Étretat. Dans quelle région se dressent ses fameuses falaises ?",["Bretagne","Hauts-de-France","Normandie","Pays de la Loire"],2,2],
+  ["Géographie","Après avoir vidé tes chaussures de leur sable au sommet de la dune du Pilat, quel bassin peux-tu admirer ?",["Le bassin de Thau","Le bassin d’Arcachon","Le bassin de la Villette","Le bassin d’Austerlitz"],1,2],
+  ["Géographie","En Vendée, quelle île rejoint-on par le passage du Gois quand la marée le permet ?",["Yeu","Ré","Oléron","Noirmoutier"],3,3],
+  ["Géographie","Quel fleuve se divise en plusieurs bras pour former le delta de Camargue ?",["Le Rhône","La Durance","L’Hérault","Le Var"],0,3],
+  ["Géographie","Dans quelle cité corsaire bretonne peut-on zigzaguer entre les brise-lames en bois de la plage du Sillon ?",["Concarneau","Roscoff","Saint-Malo","Lorient"],2,3],
+  ["Géographie","Sur quel causse du Lot s’ouvre le gouffre de Padirac ?",["Le causse de Limogne","Le causse de Gramat","Le causse de Martel","Le causse de Saint-Chels"],1,4],
+  ["Géographie","En Bretagne, sur quel cours d’eau a-t-on construit le barrage qui a donné naissance au lac de Guerlédan ?",["L’Aulne","La Vilaine","L’Odet","Le Blavet"],3,4],
+];
+for (const [category, question, choices, correct, level] of expansion46) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
