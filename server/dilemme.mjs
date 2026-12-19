@@ -141,7 +141,17 @@ export const dilemmes=Object.freeze([
   ['Accueillir tes beaux-parents avec un tatouage temporaire raté','Accueillir ton patron avec un masque au concombre'],
   ['Te faire livrer une pizza au milieu d’un cours de sport','Te faire livrer un tapis de course au milieu d’une soirée pizza'],
   ['Avoir une télé qui coupe le son dès que tu parles','Avoir un canapé qui te déplie un lit dès que tu bâilles'],
-  ['Retourner au camping avec la tente de tes quinze ans','Retourner en colo avec tes collègues de bureau']
+  ['Retourner au camping avec la tente de tes quinze ans','Retourner en colo avec tes collègues de bureau'],
+  ['Retrouver le goût du sirop de ton enfance','Retrouver la recette des crêpes de la fête de ton école'],
+  ['Laisser ta grand-mère rédiger ta bio de rencontre','Laisser ton premier amour rédiger ton CV'],
+  ['Servir le café dans des bols de soupe','Servir la soupe dans des dés à coudre'],
+  ['Devoir faire la courte échelle au chanteur pour monter sur scène','Le voir plonger dans la foule alors que tu es tout seul devant'],
+  ['Voir les sous-titres de toutes les conversations en boîte','Pouvoir baisser le volume des gens qui parlent au cinéma'],
+  ['Gagner une partie de pétanque avec une orange','Perdre aux fléchettes contre un pirate qui vise avec le mauvais œil'],
+  ['Passer une soirée à la table des magiciens qui débutent','Passer un repas entre deux ventriloques qui se disputent'],
+  ['Avoir une photo de classe avec toute ta bande actuelle','Réunir ta classe de CM2 pour refaire la photo à taille adulte'],
+  ['Faire cent mètres en marche arrière pour saluer un pote','Faire le tour du quartier pour éviter une connaissance bavarde'],
+  ['Te faire tatouer le plan du métro de Paris','Garder le tampon de la boîte de nuit sur le front pendant cinq ans']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
