@@ -672,4 +672,22 @@ for (const [category, question, choices, correct, level] of expansion43) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion44=[
+  ["Culture","Quelle grosse pierre Obélix taille-t-il pour gagner sa vie ?",["Un dolmen","Un menhir","Un obélisque","Une meule"],1,1],
+  ["Culture","Sur quoi les porteurs du chef Abraracourcix le promènent-ils dans le village ?",["Un tonneau","Une porte","Une table","Un bouclier"],3,1],
+  ["Culture","Dans le manga One Piece, quel titre Luffy rêve-t-il de décrocher ?",["Roi des pirates","Prince des voleurs","Empereur des ninjas","Maître des dragons"],0,1],
+  ["Culture","Dans Dragon Ball, combien de boules de cristal Pilaf réunit-il pour invoquer le dragon sacré ?",["Trois","Cinq","Sept","Neuf"],2,2],
+  ["Culture","Dans les bureaux de Gaston Lagaffe, quel oiseau tient compagnie à son chat ?",["Un perroquet","Une mouette","Un pigeon","Un corbeau"],1,2],
+  ["Culture","Au château de Moulinsart, comment s’appelle le majordome du capitaine Haddock ?",["Alfred","Firmin","Nestor","Baptiste"],2,3],
+  ["Culture","Dans Le Lotus bleu, dans quelle ville Tintin enquête-t-il sur un réseau de trafiquants d’opium ?",["Shanghai","Séoul","Tokyo","Bangkok"],0,3],
+  ["Culture","Dans quel village Naruto fréquente-t-il l’école des ninjas au début du manga ?",["Suna","Kiri","Iwa","Konoha"],3,3],
+  ["Culture","Dans la jungle de quel pays imaginaire le Marsupilami vit-il avec sa famille ?",["La Syldavie","La Palombie","La Bordurie","Le San Theodoros"],1,4],
+];
+for (const [category, question, choices, correct, level] of expansion44) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
