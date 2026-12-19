@@ -26,7 +26,7 @@ export function barSettings(env){
   const firebaseConfig={projectId:'quizplanet-6cc60',authDomain:'quizplanet-6cc60.firebaseapp.com',
     apiKey:required('FIREBASE_WEB_API_KEY'),appId:required('FIREBASE_WEB_APP_ID')};
   return {port,keyPath:required('BAR_TLS_KEY'),certPath:required('BAR_TLS_CERT'),
-    options:{access,wifiIPs,publicOrigin:url.origin,firebaseConfig,venueTheme:parseBarTheme(env.BAR_THEME_JSON)}};
+    options:{access,wifiIPs,quizPlayerUrl:env.BAR_QUIZ_PLAYER_URL?.trim(),publicOrigin:url.origin,firebaseConfig,venueTheme:parseBarTheme(env.BAR_THEME_JSON)}};
 }
 
 // Run directly with node server/bar-start.mjs. Use direct IPv4 connections
