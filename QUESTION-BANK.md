@@ -354,3 +354,9 @@ Les ID 1000 à 1008 ajoutent cinq faciles, deux intermédiaires et deux difficil
 Les ID 1009 à 1018 couvrent cinq faciles, trois intermédiaires et deux difficiles, comme proposé par le plan de 50. Les sources consultées sont France.fr, Cannes Tourisme, le Parc naturel régional de Camargue, le Gouffre de Padirac et Tourisme Bretagne. Le passage du Gois vers Noirmoutier est distinct de la passe aux Bœufs vers l’île Madame (901). L’escale à Nice concerne le front de mer et non la recette de la socca (922).
 
 1 019 entrées, 930 actives (465 faciles, 280 intermédiaires et 185 difficiles), dont 565 vérifiées et 365 en attente. Les 89 archives restent inchangées. Géographie atteint 99 actives (49/30/20). Il reste 70 places au total.
+
+## 19 décembre 2026 — le bal des animaux
+
+Les ID 1019 à 1026 complètent Nature selon le plan préalable de 50 questions (5 faciles, 1 intermédiaire et 2 difficiles). Sources consultées le 19 décembre, sept fiches du zoo de San Diego et un article de Washington State University. La question sur les doigts de l’autruche traite de ses pieds, celle déjà présente de son incapacité à voler.
+
+1 027 entrées, 938 actives (470 faciles, 281 intermédiaires et 187 difficiles), dont 573 vérifiées et 365 en attente. Les 89 archives restent inchangées. Nature atteint 97 actives (49/29/19). Il reste 62 places au total.
