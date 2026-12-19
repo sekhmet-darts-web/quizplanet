@@ -1,6 +1,6 @@
 // The host supplies a fresh token for the current authenticated player.
 // Store only the room code in this tab, never a card, ballot or credential.
-export function mount(getToken,copyControl){
+export function mount(getToken,copyControl,nicknameControl){
   const area=document.querySelector('#play'), notice=document.querySelector('#notice');
   const room=document.querySelector('#room');
   const key='qp-comptoir';
@@ -42,6 +42,7 @@ export function mount(getToken,copyControl){
     add('p','Donne un indice à voix haute, puis vote en secret pour démasquer les intrus.');
     const name=input('Ton pseudo');
     name.maxLength=30;
+    nicknameControl?.(name,button,notice);
     function submit(type){
       name.value=name.value.trim();
       if(!name.reportValidity())return;
@@ -274,6 +275,7 @@ export function mount(getToken,copyControl){
         else if(code&&!denied)delay=4000;
         notice.textContent=delay===60000?'Trop de tentatives. Patiente une minute.':
           delay===4000?'Action non confirmée. Actualisation automatique de la table.':
+          response.status===403&&command.type==='join'?'Vérifie le code et ton accès. Si ton pseudo est déjà pris, essaie « Proposer un pseudo ».':
           'Accès ou action refusée. Vérifie la table, ton pseudo et ta connexion au bar.';
         return;
       }
