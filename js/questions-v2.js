@@ -744,4 +744,23 @@ for (const [category, question, choices, correct, level] of expansion47) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion48=[
+  ["Sport","Après sa course d’élan, quel accessoire souple un sauteur plante-t-il dans un butoir pour franchir une barre ?",["Un trampoline","Une perche","Un élastique","Un cerceau"],1,1],
+  ["Sport","Aux Jeux, quel engin lancé en athlétisme ressemble à une lance munie d’une pointe métallique ?",["Le marteau","Le disque","Le poids","Le javelot"],3,1],
+  ["Sport","En Formule 1, quel drapeau annonce la fin de la course au pilote qui franchit la ligne en tête ?",["Le drapeau à damier","Le drapeau jaune","Le drapeau bleu","Le drapeau vert"],0,1],
+  ["Sport","Quel Français a soulevé la Coupe des Mousquetaires à Roland-Garros en 1983 face à Mats Wilander ?",["Henri Leconte","Guy Forget","Yannick Noah","Cédric Pioline"],2,2],
+  ["Sport","Quel rugbyman français a inscrit deux essais contre les Fidji en finale olympique du rugby à sept à Paris en 2024 ?",["Antoine Dupont","Romain Ntamack","Grégory Alldritt","Matthieu Jalibert"],0,2],
+  ["Sport","Quel pivot a fait équipe avec Kobe Bryant pour remporter trois titres NBA consécutifs de 2000 à 2002 aux Lakers ?",["Tim Duncan","Shaquille O’Neal","Patrick Ewing","Hakeem Olajuwon"],1,3],
+  ["Sport","Finale de l’Euro 2000 contre l’Italie. Qui fait bondir les supporters français du canapé en marquant le but en or ?",["Robert Pirès","Thierry Henry","Sylvain Wiltord","David Trezeguet"],3,3],
+  ["Sport","Quel champion olympique de 1968 a donné son nom à la technique du saut en hauteur où l’on franchit la barre sur le dos ?",["Bob Beamon","Carl Lewis","Dick Fosbury","Javier Sotomayor"],2,3],
+  ["Sport","Qui a remporté le tout premier Tour de France cycliste en 1903 ?",["Maurice Garin","Henri Cornet","Lucien Petit-Breton","Louis Trousselier"],0,4],
+  ["Sport","Au lancer du poids masculin senior, quelle masse réglementaire doit-on expédier d’une seule main ?",["5 kg","6,50 kg","7,26 kg","8 kg"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion48) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};

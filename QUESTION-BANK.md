@@ -360,3 +360,9 @@ Les ID 1009 à 1018 couvrent cinq faciles, trois intermédiaires et deux diffici
 Les ID 1019 à 1026 complètent Nature selon le plan préalable de 50 questions (5 faciles, 1 intermédiaire et 2 difficiles). Sources consultées le 19 décembre, sept fiches du zoo de San Diego et un article de Washington State University. La question sur les doigts de l’autruche traite de ses pieds, celle déjà présente de son incapacité à voler.
 
 1 027 entrées, 938 actives (470 faciles, 281 intermédiaires et 187 difficiles), dont 573 vérifiées et 365 en attente. Les 89 archives restent inchangées. Nature atteint 97 actives (49/29/19). Il reste 62 places au total.
+
+## 19 décembre 2026 — Sport au complet
+
+Le plan de 50 laissait cinq places faciles, trois intermédiaires et deux difficiles en Sport. Les ID 1027 à 1036 complètent la catégorie à 100 (50/30/20). Les fiches s’appuient sur les extraits officiels de World Athletics, Formula 1, Roland-Garros, World Rugby, des Lakers, de l’UEFA et du Tour de France. La finale de 1983 porte sur le vainqueur et non sur la surface de jeu. Le Tour de 1903 concerne le premier lauréat, distinct du palmarès de 1991 à 1995.
+
+1 037 entrées dont 948 actives (475 faciles, 284 intermédiaires et 189 difficiles), 583 vérifiées parmi les actives et 365 en attente. Les 89 archives restent inchangées. Il reste 52 places.
