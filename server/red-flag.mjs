@@ -126,7 +126,19 @@ export const talents = Object.freeze([
   'te déniche le seul banc sec du port après une journée de pluie',
   'peut enlever le bracelet du festival sans couper le tissu ni te déboîter le pouce',
   'connaît une recette de cocktail sans alcool qui fait applaudir les citrons',
-  'te fait gagner au concours de grimaces en restant derrière le jury'
+  'te fait gagner au concours de grimaces en restant derrière le jury',
+  'sait éplucher une orange en une seule spirale de la longueur du comptoir',
+  'reconnaît le parfum d’un sirop au bruit de la pompe derrière le comptoir',
+  'sait faire taire le micro qui siffle avant que les chiens du quartier répondent',
+  'retrouve le propriétaire d’un parapluie noir au motif de ses chaussettes',
+  'fait apparaître deux places en loge en aidant le batteur à décharger son fourgon',
+  'prédit le score du match en lisant les miettes au fond du panier à pain',
+  'te fabrique des boucles d’oreilles de gala avec les petits parasols du cocktail',
+  'sait faire le moonwalk sur les pavés de la terrasse en tongs',
+  'te refait la finale de 98 avec des pions de dames et un petit pois',
+  'rattrape les trois olives qui roulent sur le comptoir avec le même cure-dent',
+  'te tricote une écharpe aux couleurs du club pendant la première mi-temps',
+  'connaît le prénom du videur et surtout celui de sa grand-mère'
 ]);
 export const quirks = Object.freeze([
   'coupe les spaghettis avec les ciseaux du bureau',
@@ -253,7 +265,19 @@ export const quirks = Object.freeze([
   'te fait lever la main pour avoir la parole même quand vous êtes deux',
   'salue les gens de la terrasse depuis la fenêtre du bus en simulant un couronnement',
   'réclame une paille de secours pour le jour où la première partira à la retraite',
-  'se fait livrer des fleurs au comptoir et feint la surprise tous les vendredis'
+  'se fait livrer des fleurs au comptoir et feint la surprise tous les vendredis',
+  'fait baptiser chaque nouveau verre en cassant une biscotte dessus',
+  'vient au rendez-vous avec une ardoise où figure le prénom des finalistes',
+  'déclare ses victoires au baby-foot comme expérience professionnelle',
+  'répond « à vos souhaits » chaque fois que la machine à café crache de la vapeur',
+  'demande le numéro de suivi quand la planche de charcuterie quitte la cuisine',
+  'tient à rencontrer les parents du citron pour savoir s’il est bio',
+  'allume sa lampe frontale pour lire les blagues sur les emballages de bonbons',
+  'fait jouer sa messagerie vocale au blind test pour voir qui reconnaît sa voix',
+  'remet un brassard de capitaine à la personne qui va commander au comptoir',
+  'annonce les résultats du loto du village en chuchotant pour éviter les spoilers',
+  'se couche sous le billard pour savoir où vont les boules',
+  't’offre un double des clés de son antivol de vélo pour officialiser la relation'
 ]);
 
 function sample(items){
