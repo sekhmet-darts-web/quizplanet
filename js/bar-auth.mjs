@@ -76,20 +76,39 @@ export function suggestGame(root,random=Math.random){
   const draw=panel.querySelector('button');
   const message=panel.querySelector('[role=status]');
   const cards=[...root.querySelectorAll('.game[data-game]')];
-  let remaining=[],last;
+  const count=panel.querySelector('input[type=number]');
+  let remaining=[],last,plan='';
+  function groupPlan(){
+    if(size.value!=='large'||!count?.value)return '';
+    if(!/^[1-9]\d$/.test(count.value)||Number(count.value)<11)return null;
+    const total=Number(count.value),tables=Math.ceil(total/10);
+    const base=Math.floor(total/tables),extra=total%tables;
+    const sizes=Array.from({length:tables},(_,i)=>base+(i<extra?1:0));
+    return tables+' tables de '+sizes.join(' + ')+' joueurs. Une personne par table crée la partie et partage son propre code.';
+  }
   function eligible(){
+    if(plan===null)return [];
+    if(plan)return cards.filter(card=>card.dataset.game!=='comptoir');
     return cards.filter(card=>size.value==='regular'||
       (card.dataset.game==='comptoir'?size.value==='large':size.value==='three'));
   }
   function reset(){
+    plan=groupPlan();
     remaining=eligible();
     last=null;
     draw.disabled=!remaining.length;
     draw.textContent='Proposer un jeu';
-    message.textContent=size.value==='small'?'Il faut au moins trois joueurs pour ces jeux.':
+    message.textContent=plan===null?'Saisis un nombre entier de 11 à 99 ou laisse le champ vide pour une seule table.':plan?plan:size.value==='small'?'Il faut au moins trois joueurs pour ces jeux.':
       size.value==='large'?'Une seule grande table au Comptoir ou plusieurs petits groupes.':'';
   }
-  size.onchange=reset;
+  size.onchange=()=>{
+    if(count){
+      count.parentElement.hidden=size.value!=='large';
+      count.value='';
+    }
+    reset();
+  };
+  if(count)count.oninput=reset;
   draw.onclick=()=>{
     if(!remaining.length)remaining=eligible();
     if(!remaining.length)return;
@@ -97,12 +116,12 @@ export function suggestGame(root,random=Math.random){
     last=pool[Math.floor(random()*pool.length)];
     remaining=remaining.filter(card=>card!==last);
     for(const card of cards)card.open=card===last;
-    message.textContent='Suggestion · '+last.querySelector('summary b').textContent;
-    draw.textContent=size.value==='large'?'Voir la fiche':'Autre idée';
+    message.textContent=(plan?plan+' ':'')+'Suggestion · '+last.querySelector('summary b').textContent;
+    draw.textContent=size.value==='large'&&!plan?'Voir la fiche':'Autre idée';
     last.querySelector('summary').focus();
     last.scrollIntoView?.({block:'nearest'});
   };
-  reset();
+  size.onchange();
   panel.hidden=false;
 }
 
