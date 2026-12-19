@@ -2,6 +2,15 @@
 import {bank} from "./questions-v2.js";
 import {activeIds} from "./question-catalog.js";
 export const reviews=Object.freeze({
+991:{"status":"verified","source":"https://www.parcasterix.fr/a-faire-au-parc/obelix","explanation":"Le tailleur de menhirs du village collectionne aussi les casques des légionnaires romains.","checkedAt":"2026-12-19"},
+992:{"status":"verified","source":"https://www.parcasterix.fr/a-faire-au-parc/rencontre-avec-abraracourcix-au-parc-asterix","explanation":"Ce moyen de transport dépend de la bonne volonté de ses porteurs. Le chef apparaît dès le premier album, en 1961.","checkedAt":"2026-12-19"},
+993:{"status":"verified","source":"https://www.glenat.com/glenat-manga/one-piece-edition-originale-tome-01-9782723488525/","explanation":"Luffy part à la recherche du trésor appelé One Piece pour réaliser son rêve de devenir roi des pirates.","checkedAt":"2026-12-19"},
+994:{"status":"verified","source":"https://www.glenat.com/glenat-manga/dragon-ball-perfect-edition-tome-02-9782723467698/","explanation":"Dans le deuxième tome de l’édition Perfect, Pilaf rassemble les sept boules et appelle le dragon une nuit de pleine lune.","checkedAt":"2026-12-19"},
+995:{"status":"verified","source":"https://www.dupuis.com/series/gaston/","explanation":"Le chat et la mouette font partie de la ménagerie de Gaston, déjà bien occupé à bricoler sa voiture et ses instruments.","checkedAt":"2026-12-19"},
+996:{"status":"verified","source":"https://www.tintin.com/fr/characters/other/nestor","explanation":"Nestor veille sur Moulinsart et assure le service auprès du capitaine Haddock.","checkedAt":"2026-12-19"},
+997:{"status":"verified","source":"https://boutique.tintin.com/fr/10051-albums-05-le-lotus-bleu-70401-p","explanation":"L’enquête du reporter commence en Inde. La piste d’un poison qui rend fou le conduit ensuite à Shanghai.","checkedAt":"2026-12-19"},
+998:{"status":"verified","source":"https://www.kana.fr/produit/naruto-edition-hokage-t1/","explanation":"À Konoha, le jeune farceur de l’école ambitionne de devenir Hokage, le chef de son village.","checkedAt":"2026-12-19"},
+999:{"status":"verified","source":"https://www.dupuis.com/univers/marsu/","explanation":"La jungle de Palombie abrite aussi la Marsupilamie et leurs trois petits, Bibi, Bobo et Bibu.","checkedAt":"2026-12-19"},
 981:{"status":"verified","source":"https://www.museumofplay.org/toys/barbie/","explanation":"Ruth Handler s’est inspirée des poupées de papier de sa fille Barbara pour proposer une adolescente mannequin avec sa propre garde-robe.","checkedAt":"2026-12-19"},
 982:{"status":"verified","source":"https://www.museumofplay.org/toys/hula-hoop/","explanation":"Les mouvements de bassin des joueurs ont rappelé aux fabricants une danse hawaïenne, le hula.","checkedAt":"2026-12-19"},
 983:{"status":"verified","source":"https://www.museumofplay.org/toys/teddy-bear/","explanation":"En 1902, Roosevelt refuse de tirer sur un ours attaché à un arbre. L’histoire inspire un ours en peluche baptisé en son honneur.","checkedAt":"2026-12-19"},
