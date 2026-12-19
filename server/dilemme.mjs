@@ -151,7 +151,19 @@ export const dilemmes=Object.freeze([
   ['Passer une soirée à la table des magiciens qui débutent','Passer un repas entre deux ventriloques qui se disputent'],
   ['Avoir une photo de classe avec toute ta bande actuelle','Réunir ta classe de CM2 pour refaire la photo à taille adulte'],
   ['Faire cent mètres en marche arrière pour saluer un pote','Faire le tour du quartier pour éviter une connaissance bavarde'],
-  ['Te faire tatouer le plan du métro de Paris','Garder le tampon de la boîte de nuit sur le front pendant cinq ans']
+  ['Te faire tatouer le plan du métro de Paris','Garder le tampon de la boîte de nuit sur le front pendant cinq ans'],
+  ['Repasser ton brevet avec les connaissances de ce soir','Refaire ton premier rencard avec les conseils de cette table'],
+  ['Ouvrir le bal en rollers sur de la moquette','Finir le slow en chaussettes sur du parquet ciré'],
+  ['Jouer ta tournée à pile ou face avec une pièce en chocolat','La jouer au bras de fer contre le batteur'],
+  ['Récupérer le dernier autocollant de ton album de foot','Savoir enfin qui t’a piqué ta plus belle bille'],
+  ['Revivre la soirée de tes dix-huit ans avec un appareil photo jetable','Revivre celle de tes parents avec un droit de veto sur les photos'],
+  ['Avoir un videur qui réclame ton carnet de correspondance','Avoir un serveur qui fait signer ta note par tes parents'],
+  ['Faire passer un mot doux par toute la terrasse','Le dicter à ton téléphone à côté de la sono'],
+  ['Choisir le parfum des bonbons qui piquent','Décider des blagues imprimées sur les papillotes'],
+  ['Passer le réveillon avec un coucou suisse qui avance','Faire le décompte de minuit avec un sablier de jeu de société'],
+  ['Devoir ranger la salle après un concours de confettis','Devoir trier les chaussettes après une soirée trampoline'],
+  ['Remplacer le cri du coq par le solo de ton choix','Remplacer la musique d’attente de ta banque par ta voix'],
+  ['Être le seul de la bande à savoir lire une carte routière','Être le seul à savoir replier la tente deux secondes']
 ].map(pair=>Object.freeze(pair)));
 
 function draw(){
