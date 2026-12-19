@@ -150,7 +150,19 @@ export const questions=Object.freeze([
   'Qui de nous demanderait une deuxième paille pour faire de la plongée dans la mousse ?',
   'Qui de nous raconterait son premier baiser en oubliant le prénom mais en précisant la marque du chewing-gum ?',
   'Qui de nous transformerait la corbeille à pain en panier de basket pour ses boulettes de serviette ?',
-  'Qui de nous irait chercher un tabouret pour chanter au micro resté à la hauteur du chanteur précédent ?'
+  'Qui de nous irait chercher un tabouret pour chanter au micro resté à la hauteur du chanteur précédent ?',
+  'Qui de nous sortirait son vieux compas pour partager une pizza en sept parts égales ?',
+  'Qui de nous aurait encore le réflexe de lever le doigt pour aller aux toilettes ?',
+  'Qui de nous reconnaîtrait son prof de sport à sa façon de siffler un taxi ?',
+  'Qui de nous attendrait la fin de la pub au bar pour aller chercher un truc dans le frigo du patron ?',
+  'Qui de nous dessinerait un cœur en ketchup avant de se faire larguer par texto ?',
+  'Qui de nous serait capable de vendre une place au premier rang pour regarder deux potes monter une tente ?',
+  'Qui de nous essaierait de faire passer sa vieille carte de cantine pour un pass VIP ?',
+  'Qui de nous aurait déjà préparé son discours de victoire avant de gratter son ticket ?',
+  'Qui de nous ferait des confettis avec les photos de son ex pour fêter son célibat ?',
+  'Qui de nous glisserait un mot d’excuse sous le baby-foot après avoir marqué contre son camp ?',
+  'Qui de nous ressortirait ses baskets à roulettes pour doubler tout le monde à la dernière tournée ?',
+  'Qui de nous entendrait « on partage une planche » et reviendrait de la plage avec un surf ?'
 ]);
 
 // One server instance per table. Only an authenticated caller supplies uid.
