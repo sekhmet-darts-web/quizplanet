@@ -150,7 +150,18 @@ export const inspirations=Object.freeze([
   'Ce que tu as annoncé au micro du supermarché pour retrouver tes parents à 35 ans.',
   'La fois où le correcteur de ton téléphone a rebaptisé toute ton équipe.',
   'Pourquoi le serveur t’a demandé de dédicacer la dernière rondelle de saucisson.',
-  'Le jour où tu as gagné une course de canards en plastique sans acheter de canard.'
+  'Le jour où tu as gagné une course de canards en plastique sans acheter de canard.',
+
+  'Pourquoi le bar a gardé une louche derrière le comptoir depuis ton passage.',
+  'Le jour où les pompiers ont dû libérer ton pouce d’une boule de bowling.',
+  'Comment tu as fini par assurer la météo du camping en peignoir.',
+  'Le soir où tu as gagné le respect des habitués avec une simple feuille de salade.',
+  'La fois où tu as confondu le livre d’or du restaurant avec un cahier de doléances.',
+  'Ce que le patron a trouvé en démontant la cible de fléchettes après ton départ.',
+  'Le jour où tu as dû rapporter un rond-point en carton à la mairie.',
+  'La fois où ton baladeur a capté la conversation des voisins au lieu de la radio.',
+  'Pourquoi tu as demandé un deuxième casque pour ton tout premier cours de tricot.',
+  'Comment une erreur de pointure a transformé ta soirée patinoire en sortie cinéma.'
 ]);
 
 // Server-only state. The room supplies the roster, narrator and verified UID.
