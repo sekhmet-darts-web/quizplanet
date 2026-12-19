@@ -727,4 +727,21 @@ for (const [category, question, choices, correct, level] of expansion46) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion47=[
+  ["Nature","Laquelle de ces bêtes en noir et blanc peut te faire regretter d’avoir un nez en projetant un liquide nauséabond ?",["Le panda géant","La mouffette rayée","Le zèbre","Le manchot empereur"],1,1],
+  ["Nature","Quel oiseau fait la roue en déployant une traîne décorée de dizaines de faux yeux ?",["Le paon bleu","Le coq de bruyère","Le héron cendré","Le faisan doré"],0,1],
+  ["Nature","Quel oiseau sort son épuisette intégrée pour pêcher avec la grande poche située sous son bec ?",["Le cormoran","Le martin-pêcheur","La mouette","Le pélican"],3,1],
+  ["Nature","Quel lézard peut surveiller le buffet d’un œil et la piste de danse de l’autre grâce à ses yeux mobiles indépendamment ?",["Le varan","L’iguane vert","Le caméléon","Le lézard des murailles"],2,2],
+  ["Nature","Au karaoké des loups, quel cri repris en chœur par la meute sert aussi à marquer les limites du territoire ?",["Le brame","Le hurlement","Le hennissement","Le gloussement"],1,2],
+  ["Nature","Pour tricoter une paire de chaussettes à une autruche, combien de doigts faut-il prévoir par pied ?",["Deux","Trois","Quatre","Cinq"],0,3],
+  ["Nature","Chez un crocodile à la gueule fermée, quelle dent de la mâchoire inférieure reste typiquement visible de chaque côté, en comptant depuis le milieu ?",["La première","La deuxième","La troisième","La quatrième"],3,4],
+  ["Nature","Quel organe du palais du serpent analyse les molécules rapportées par sa langue fourchue ?",["L’organe de Corti","L’organe de l’émail","L’organe de Jacobson","L’organe de Golgi"],2,4],
+];
+for (const [category, question, choices, correct, level] of expansion47) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
