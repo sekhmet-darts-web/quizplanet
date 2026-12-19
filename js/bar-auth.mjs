@@ -215,6 +215,28 @@ export function copyControl(add,box,field,env=globalThis){
       }finally{share.disabled=false;}
     };
   }
+  const match=/\/(ambiance|comptoir)\.html#(\d{6})$/.exec(field.value);
+  if(match){
+    const digits=add('button','Copier les 6 chiffres',box);
+    digits.type='button';
+    digits.className='alt';
+    digits.onclick=async()=>{
+      if(!digits.isConnected||env.document.hidden||digits.disabled||copy.disabled)return;
+      digits.disabled=copy.disabled=true;
+      status.textContent='';
+      try{
+        await env.navigator.clipboard.writeText(match[2]);
+        if(digits.isConnected&&!env.document.hidden)
+          status.textContent='Code copié. Précise le jeu à tes invités.';
+      }catch{
+        if(digits.isConnected&&!env.document.hidden){
+          field.focus();
+          field.setSelectionRange(field.value.length-6,field.value.length);
+          status.textContent='Copie les six chiffres sélectionnés avec le menu du téléphone.';
+        }
+      }finally{digits.disabled=copy.disabled=false;}
+    };
+  }
   copy.onclick=async()=>{
     if(!copy.isConnected||env.document.hidden||copy.disabled)return;
     copy.disabled=true;
