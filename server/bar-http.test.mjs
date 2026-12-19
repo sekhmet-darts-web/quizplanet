@@ -255,7 +255,7 @@ test('Partage mobile volontaire du seul lien invité, annulation et copie de sec
     const env={document:{hidden:false},location:{href:'https://quiz.example/secret'},
       navigator:{clipboard:{writeText:url=>copies.push(url)}}};
     copyControl(add,{},field,env);
-    assert.equal(nodes.length,2);
+    assert.equal(nodes.length,3);
     nodes.length=0;
     env.navigator.share=async data=>sent.push(data);
     copyControl(add,{},field,env);
@@ -307,4 +307,37 @@ test('Six jeux · cent pseudos locaux valides sans inscription',async t=>{
     assert.notEqual(first,field.value);
   }
   assert.equal(names.size,100);
+});
+
+test('Invitation · copier uniquement les chiffres, zéro initial et sélection manuelle',async()=>{
+  for(const path of ['ambiance','comptoir']){
+    const nodes=[],writes=[];
+    const field={value:'https://quiz.example/'+path+'.html#012345',focus(){this.focused=true;},
+      setSelectionRange(start,end){this.selected=this.value.slice(start,end);}};
+    const env={document:{hidden:false},navigator:{clipboard:{writeText:value=>writes.push(value)}}};
+    copyControl((tag,textContent)=>{
+      const node={tag,textContent,isConnected:true,setAttribute(){}};
+      nodes.push(node);
+      return node;
+    },{},field,env);
+    const [copy,status,digits]=nodes;
+    assert.equal(digits.textContent,'Copier les 6 chiffres');
+    assert.deepEqual(writes,[]);
+    await Promise.all([digits.onclick(),digits.onclick(),copy.onclick()]);
+    assert.deepEqual(writes,['012345']);
+    assert.match(status.textContent,/Code copié/);
+    env.document.hidden=true;
+    await digits.onclick();
+    env.document.hidden=false;
+    digits.isConnected=false;
+    await digits.onclick();
+    assert.deepEqual(writes,['012345']);
+    digits.isConnected=true;
+    delete env.navigator.clipboard;
+    await digits.onclick();
+    assert.ok(field.focused);
+    assert.equal(field.selected,'012345');
+    assert.match(status.textContent,/sélectionnés/);
+    assert.equal(copy.disabled,false);
+  }
 });
