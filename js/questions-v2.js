@@ -690,4 +690,22 @@ for (const [category, question, choices, correct, level] of expansion44) {
   bank.push(item);
   difficulty.push(level);
 }
+const expansion45=[
+  ["Gastronomie","À la boulangerie, tu réclames une Tagada classique. Quel goût fruité attends-tu ?",["Cerise","Fraise","Framboise","Groseille"],1,1],
+  ["Gastronomie","Quel fruit à coque retrouve-t-on dans le pot de Nutella classique vendu en France ?",["L’amande","La noix de cajou","La pistache","La noisette"],3,1],
+  ["Gastronomie","Quel chocolat en forme d’œuf cachait un jouet à découvrir au goûter dès son lancement ?",["Kinder Surprise","Kinder Bueno","Kinder Country","Kinder Maxi"],0,1],
+  ["Gastronomie","Tu regardes une barre de Toblerone classique par le bout. Quelle forme reconnais-tu ?",["Un cercle","Un carré","Un triangle","Un hexagone"],2,2],
+  ["Gastronomie","La boisson qui a inspiré le Banania mêlait du cacao à de la farine de quel fruit ?",["La datte","La banane","La figue","La mangue"],1,2],
+  ["Gastronomie","Dans quelle décennie le Carambar au caramel a-t-il fait son apparition ?",["Les années 1930","Les années 1940","Les années 1950","Les années 1960"],2,3],
+  ["Gastronomie","Combien de plantes composent le mélange original des bonbons suisses Ricola ?",["13","7","16","21"],0,3],
+  ["Gastronomie","Quel procédé mis au point par Rodolphe Lindt en 1879 a rendu le chocolat plus lisse et fondant ?",["Le tempérage","La torréfaction","Le démoulage","Le conchage"],3,4],
+  ["Gastronomie","Dans le nom Haribo, quelle ville allemande se cache derrière les deux dernières lettres ?",["Bochum","Bonn","Bottrop","Borken"],1,4],
+];
+for (const [category, question, choices, correct, level] of expansion45) {
+  const item = [question, choices, correct];
+  categoryIndices[category].push(bank.length);
+  categories[category].push(item);
+  bank.push(item);
+  difficulty.push(level);
+}
 export {bank,categories,categoryIndices,difficulty};
