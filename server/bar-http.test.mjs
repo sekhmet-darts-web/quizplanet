@@ -162,8 +162,8 @@ test('Invitation des six jeux, copie volontaire et sélection manuelle en cas de
   const get=await fixture(t,web);
   for(const path of ['/ambiance.html','/comptoir.html']){
     const html=await (await get(path)).text();
-    assert.match(html,/import \{play,copyControl\}/);
-    assert.match(html,/mount\(token,(renderNew,)?copyControl\)/);
+    assert.match(html,/import \{play,copyControl,nicknameControl\}/);
+    assert.match(html,/mount\(token,(renderNew,)?copyControl,nicknameControl\)/);
   }
   const writes=[],nodes=[];
   const field={value:'https://quiz.example/ambiance.html#123456',focus(){this.focused=true;},select(){this.selected=true;}};
@@ -212,6 +212,13 @@ for(const kind of ['comptoir','a-cote','grand-bluff','qui-de-nous','dilemme','re
     await post('B',{type:'join',code,name:'É\u200Blo'},403);
     await post('B',{type:'join',code,name:'\u2800'},403);
     for(const name of ['B','C','D'])await post(name,{type:'join',code,name});
+    await post('guest',{type:'join',code,name:'Élo'},403);
+    let suggest;
+    const field={value:'Élo'};
+    nicknameControl(field,(_,action)=>{suggest=action;},{},()=>0);
+    suggest();
+    assert.equal((await post('guest',{type:'join',code,name:field.value})).myName,field.value);
+    await post('guest',{type:'leave',code});
     const rename={type:'rename',name:' Bob ',code,uid:'owner',host:true};
     await post('outsider',rename,403);
     for(const name of ['  ','e\u0301LO','x'.repeat(31),null,'Él\u200Do','\u0301','\u202Eabc','Éｌo'])
@@ -273,4 +280,31 @@ test('Partage mobile volontaire du seul lien invité, annulation et copie de sec
     await copy.onclick();
     assert.deepEqual(copies,[field.value]);
   }
+});
+
+import {nicknameControl} from '../js/bar-auth.mjs';
+import {playerName} from './player-name.mjs';
+
+test('Six jeux · cent pseudos locaux valides sans inscription',async t=>{
+  const get=await fixture(t,web);
+  for(const path of ['/ambiance.html','/comptoir.html']){
+    const html=await (await get(path)).text();
+    assert.match(html,/mount\(token,.*copyControl,nicknameControl\)/);
+  }
+  const names=new Set();
+  for(let i=0;i<100;i++){
+    const field={value:'Alice'},notice={};
+    let click;
+    nicknameControl(field,(label,action)=>{
+      assert.equal(label,'Proposer un pseudo');
+      click=action;
+    },notice,()=>(i+0.5)/100);
+    assert.equal(field.value,'Alice');
+    click();
+    const first=playerName(field.value,'a',[]);
+    names.add(first);
+    click();
+    assert.notEqual(first,field.value);
+  }
+  assert.equal(names.size,100);
 });
