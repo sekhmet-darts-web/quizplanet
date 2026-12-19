@@ -348,3 +348,9 @@ Le plan avant ajout proposait cinq faciles, trois intermédiaires et une diffici
 Les ID 1000 à 1008 ajoutent cinq faciles, deux intermédiaires et deux difficiles en Gastronomie selon le plan préalable. Les extraits officiels des fabricants documentent les recettes, les formes et l’histoire de ces confiseries. La question 246 porte sur le beurre de cacao du chocolat blanc, celle sur Lindt sur le conchage. La saveur de la Tagada et la ville qui donne son nom à Haribo constituent deux faits différents.
 
 1 009 entrées, 920 actives (460 faciles, 277 intermédiaires et 183 difficiles), dont 555 vérifiées et 365 en attente. Les 89 archives restent inchangées. Gastronomie atteint 95 actives (48/28/19). Il reste 80 places.
+
+## 19 décembre 2026 — cartes postales de France
+
+Les ID 1009 à 1018 couvrent cinq faciles, trois intermédiaires et deux difficiles, comme proposé par le plan de 50. Les sources consultées sont France.fr, Cannes Tourisme, le Parc naturel régional de Camargue, le Gouffre de Padirac et Tourisme Bretagne. Le passage du Gois vers Noirmoutier est distinct de la passe aux Bœufs vers l’île Madame (901). L’escale à Nice concerne le front de mer et non la recette de la socca (922).
+
+1 019 entrées, 930 actives (465 faciles, 280 intermédiaires et 185 difficiles), dont 565 vérifiées et 365 en attente. Les 89 archives restent inchangées. Géographie atteint 99 actives (49/30/20). Il reste 70 places au total.
